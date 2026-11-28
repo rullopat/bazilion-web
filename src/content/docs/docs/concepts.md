@@ -12,27 +12,28 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.66.0 bundles Pi 1.6.1,
+worker processes and the long-lived browser and MCP connections. Version 0.67.0 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Profiles (Agent templates)
 
-A **Profile** is an Agent template: `SOUL.md`, `IDENTITY.md`, `AGENTS.md`, `TOOLS.md`, an
-optional first-run `BOOTSTRAP.md`, a default model and a skills mode (`all` attaches every
+A **Profile** is an Agent template: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
+an optional first-run `BOOTSTRAP.md`, a default model and a skills mode (`all` attaches every
 installed skill, `selected` a chosen list). The web UI lists them under **Manage → Agent
 templates**; the CLI is `bazilion profile`. Editing a Profile affects future spawns only.
 
 ## Agents
 
 An **Agent** is spawned from a Profile into one Team. Its documents and conversations live in
-`~/.bazilion/agents/<id>/`: it edits its own documents with the `home_*` tools, and
+`~/.bazilion/agents/<id>/`: it edits its own documents with the `home_*` tools (`home_edit`
+changes one passage, so a rule you give it goes under **How you work** in its `SOUL.md`), and
 `BOOTSTRAP.md` stays until the Agent calls `bootstrap_done`. The first-run questions are asked
 only in a conversation you start: a teammate's message or a schedule gets the work done first.
 You can change an Agent's model, reasoning level and skills after spawning, move it to another
 Team, archive it or delete it.
 
 When you add an Agent you can say what it is for (**What is it for?**, or
-`bazilion agent spawn --role "…"`). The role goes on top of its `AGENTS.md` with who added it, and
+`bazilion agent spawn --role "…"`). The role goes on top of its `SOUL.md` with who added it, and
 the Agent starts working instead of asking its name and purpose. Names are unique within a Team,
 whatever their case. An Agent that gave itself another name in its `IDENTITY.md` shows it next
 to its own, teammates reach it by either, and the Agent tab offers to make it its name.

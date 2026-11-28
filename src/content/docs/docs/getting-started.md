@@ -111,7 +111,7 @@ bazilion agent chat <agent-id> --message "say hi"
 ## Upgrade
 
 Run the one-line installer again, which updates Bazilion and, on a Mac, restarts it; or stop the
-daemon, run `npm install -g bazilion@0.66.0` and start Bazilion again. If you installed with npm
+daemon, run `npm install -g bazilion@0.67.0` and start Bazilion again. If you installed with npm
 first and then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -133,9 +133,15 @@ recognised and upgraded from there. Copies in `upgrades/` stay until you delete 
 leave them out.
 
 0.66.0 removed reviewed learning. Upgrading from an earlier release adds each Agent's approved
-private lessons to its `AGENTS.md`, so it keeps following them; lessons for the whole Team stay
-notes in its memory. Lessons waiting for a decision and the history of reviews are dropped, and
+private lessons to its `SOUL.md` (its `AGENTS.md` in 0.66.0), so it keeps following them; lessons
+for the whole Team stay notes in its memory. Lessons waiting for a decision and the history of reviews are dropped, and
 the copy in `upgrades/` keeps them.
+
+0.67.0 removed `AGENTS.md` and `TOOLS.md` from Agents and templates. At its first start the daemon
+moves what they say into `SOUL.md`: the role at the top, approved lessons at the end, and what an
+Agent or you added under **How you work** or **Tools**; the built-in default text is dropped. The
+files as they were, `SOUL.md` included, are kept in `upgrades/agent-files-<time>/`. A home where
+one of them is a link is left as it is until the link is replaced with the file.
 
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop

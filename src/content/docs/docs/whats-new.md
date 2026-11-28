@@ -1,11 +1,71 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.66.0 bundles Pi 1.6.1.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.67.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.67.0
+
+Published **2026-11-28**. Each Agent has one file for who it is and how it works, `SOUL.md`:
+`AGENTS.md` and `TOOLS.md` are gone, and the upgrade moves what they held into it. Background job
+logs no longer keep secrets, Agents can search posts on X through xAI, and an Agent can change one
+passage of its `SOUL.md`. The embedded Pi engine moves to 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.67.0).
+
+### Install or upgrade
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.67.0`. The database schema does not change. At the first start each
+Agent's and template's `AGENTS.md` and `TOOLS.md` move into its `SOUL.md`: the role to the top,
+approved lessons to the end, and what an Agent or you added under **How you work** or **Tools**;
+the files as they were are kept in `upgrades/agent-files-<time>/`
+([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **Search posts on X.** With an xAI key saved under **Setup → Models**, Agents get `x_search`:
+  xAI searches X, reads the posts and answers from them, with the links of the posts it cites and
+  how many it read (what xAI bills). It narrows by accounts and days; **Posts on X** on the
+  **Web search** card turns it off ([posts on X](/docs/tools/#posts-on-x)).
+- **`home_edit`.** An Agent changes one passage of its `SOUL.md` or `IDENTITY.md`, or adds to the
+  end. A rule you give it that should hold from now on goes under **How you work**.
+
+### Changed
+
+- **One file for who an Agent is.** Agent homes and templates have `SOUL.md` and `IDENTITY.md`
+  (and `BOOTSTRAP.md` until the first conversation). `AGENTS.md` and `TOOLS.md`, in every Agent's
+  instructions on every turn, mostly repeated `SOUL.md` and Bazilion's own instructions. A role
+  you give an Agent goes at the top of its `SOUL.md`. `bazilion profile create` no longer takes
+  `--agents-file`, `--skip-agents`, `--tools-file` or `--skip-tools`. A project's own `AGENTS.md`
+  in the Team workspace is read as before ([Agents](/docs/concepts/#agents)).
+- How replies read on Telegram is part of the instructions only for turns whose replies go to the
+  Agent's topic.
+- A command's output, cleaned of secrets as it comes, holds back only an ending that could start
+  one, so a prompt waiting for an answer shows at once.
+- Pi 1.7.0: Kimi K3.1 and GLM 5.3 on Amazon Bedrock follow the chosen thinking level, GitHub
+  Copilot keeps its prompt cache when the thinking level changes, and Qwen Token Plan Individual
+  offers `qwen4-max` in place of the retired `qwen4-max-preview`.
+
+### Fixed
+
+- **No secrets in background job logs.** A job's output reaches its log through the daemon with
+  the saved API keys and the Agent's own secrets replaced by `[REDACTED]`, even when a value is
+  printed in two pieces. A job printing fast no longer slows Bazilion
+  ([background jobs](/docs/coding-environment/#background-jobs)).
+
+### Limits
+
+- An `AGENTS.md` or `TOOLS.md` changed inside its default text moves whole. A home where one of
+  those files is a link is left as it is until the link is replaced with the file.
+- Going back to 0.66.0, Agents work with `SOUL.md` alone until the kept files are copied back.
+- `x_search` was checked against xAI's documentation, not against xAI itself.
+- Job logs written before 0.67.0 keep what they hold.
 
 ## Bazilion 0.66.0
 
@@ -432,58 +492,3 @@ Then reload the Bazilion tabs you had open.
 - It reads only the current conversation, and only its summarized part.
 - Words are matched as written (case ignored), not by meaning.
 - A message longer than about 20,000 characters is cut, even when read alone.
-
-## Bazilion 0.59.0
-
-Published **2026-11-25**. Long conversations keep working: near the end of the model's window,
-older messages are summarized instead of every reply being cut to a few words. The whole
-conversation stays on the page, and the conversation bar says how full the window is. With
-browser attach on, your own Chrome keeps its downloads and its settings. The embedded Pi engine
-stays at 1.6.0. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.59.0)
-and [conversations](/docs/conversations/#compact-and-context).
-
-![Dev's conversation: earlier messages above a line that says they were summarized to make room, the summary open below it, and 1K / 33K beside the model in the bar.](/screenshots/compacted-conversation.webp)
-
-### Upgrade: install and start again
-
-The database schema is unchanged, so a 0.26, 0.27 or 0.50 to 0.58 home opens as it is. Stop the
-daemon, then:
-
-```sh
-npm install -g bazilion@0.59.0
-bazilion dashboard
-```
-
-Then reload the Bazilion tabs you had open. A conversation that is already nearly full is
-summarized during its next turn.
-
-### Added
-
-- **Automatic compaction.** When a conversation comes within about 16,000 tokens of the model's
-  window, the turn summarizes older messages and keeps the last 20,000 tokens or so as they are,
-  and redoes a reply the full window cut short. While it runs, the conversation says so.
-- **The whole conversation stays.** Summarized messages stay on the page above a line that says
-  so; **Show the summary** shows what the Agent reads in their place. It stays one conversation,
-  with its files and follow-ups, and search still finds those messages. `/compact` works the same
-  way.
-- **How full the window is.** The conversation bar shows `41K / 272K`, amber past 80%;
-  `bazilion agent chat-context` prints the same figure.
-
-### Fixed
-
-- **A full conversation no longer cuts every reply to a few words.** Compaction used to run only
-  on `/compact`, so a conversation that filled the window left each reply 16 tokens.
-- **Hand-offs that did not go out say so**, as `not sent`, and a teammate addressed by name shows
-  with its name.
-- **Editing the last message after a summary keeps the summary.**
-- **Browser attach leaves your own Chrome alone.** Your downloads went nowhere while Agents
-  worked in your Chrome, and your tabs were forced to light mode. Now only a download started in
-  an Agent's tab is cancelled.
-
-### Limits
-
-- Each summary is one model request over the conversation, billed like a turn.
-- The size shown is what the model reported for its last reply; right after a summary it is
-  unknown until the next reply.
-- A local server's model is taken to have a 32,768-token window, so its conversations are
-  summarized from about 16,000 tokens.
