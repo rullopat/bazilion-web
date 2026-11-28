@@ -128,7 +128,11 @@ bazilion job show <job-id>      # the end of its output
 bazilion job stop <job-id>
 ```
 
-A daemon stop stops every job; the next start tells their Agents.
+A job's output reaches its log (`agents/<id>/jobs/<job-id>/output.log` in the home) through the
+daemon, with the saved API keys and the Agent's own secrets replaced by `[REDACTED]`, so the file
+never holds them. A job ends when its command does; if a process it started still holds its
+output, the end comes 3 seconds later and that output is still added. A daemon stop stops every
+job; the next start tells their Agents.
 
 ## Dangerous-command approval
 

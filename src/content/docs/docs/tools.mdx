@@ -20,7 +20,7 @@ you something.
 | `job_list`, `job_output`, `job_input`, `job_stop` | Commands started with `bash` in the background: a dev server, a watcher, a long build ([background jobs](/docs/coding-environment/#background-jobs)) |
 | `memory_write`, `memory_read`, `memory_search`, `memory_list` | The Team's shared Markdown memory |
 | `recall` | Searches and rereads the conversation's messages a summary replaced, and the Agent's other conversations ([compact and context](/docs/conversations/#compact-and-context)) |
-| `home_read`, `home_write`, `home_list`, `bootstrap_done` | The Agent's own documents |
+| `home_read`, `home_write`, `home_edit`, `home_list`, `bootstrap_done` | The Agent's own `SOUL.md` and `IDENTITY.md`; `home_edit` changes one passage |
 | `user_md_get`, `user_md_write` | The Team's USER.md |
 | `send_message`, `read_inbox`, `wait_for_reply` | The mailbox, within [Team Policy](/docs/concepts/#team-policy); `to` is a teammate's id or name. A quiet message (`wake: false`) waits without starting a turn; `wait_for_reply` can wait for several replies |
 | `agent_create` | Adds an Agent to its own Team when you ask, in a turn you started ([Agents](/docs/concepts/#agents)) |
@@ -29,6 +29,7 @@ you something.
 | `helper_start`, `helper_wait`, `helper_stop` | [Helpers](#helpers): runs of the same Agent on separate tasks at once |
 | `view_image`, `pdf_read` | Looks at pictures (files, the web, saved results) and reads PDFs page by page ([files in and out](#files-in-and-out)) |
 | `web_fetch`, `web_search` | [Web research](#web-research); `web_fetch` takes request headers, and fills in a secret written `{{secret:NAME}}` only for that secret's hosts |
+| `x_search` | [Posts on X](#posts-on-x), through xAI, while an xAI key is saved |
 | `browser_*`, `browser_use` | The [managed browser](#managed-browser); `browser_use` moves the conversation to [your Chrome or back](#its-own-or-yours-per-conversation) |
 | `mcp__<server>__<tool>`, `tool_search` | Tools from [MCP servers](#mcp-servers), loaded with `tool_search` when a task needs them ([tools found when needed](#tools-found-when-needed)) |
 | `codemode` | Runs one short script that calls several of the Agent's tools and hands back only what matters ([scripts](#scripts)) |
@@ -91,6 +92,16 @@ value in effect and leaves it alone.
 A backend that is chosen but not configured leaves Agents without `web_search`; nothing falls
 back to another one. A query has at most 512 characters and returns up to 10 results. `web_fetch`
 reads at most 3 MiB of a page and returns 20,000 characters by default.
+
+### Posts on X
+
+`x_search` searches posts on X through xAI, while an xAI key is saved under **Setup → Models**. The
+daemon makes the call with the key: Grok searches X, reads the posts and answers from them, and the
+Agent gets that answer, the links of the posts it cites and how many posts it read. It takes
+`handles` (only these accounts) or `exclude_handles`, and `from`/`to` days (`YYYY-MM-DD`; `to` is
+the first day left out). **Posts on X** on the **Web search** card turns it off
+(`BAZILION_X_SEARCH=false`); **X search model** (`BAZILION_X_SEARCH_MODEL`) picks the Grok model,
+`grok-4.7` by default. xAI bills by the posts it reads, on the xAI account.
 
 ## Managed browser
 
