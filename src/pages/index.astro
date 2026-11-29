@@ -157,7 +157,7 @@ const features = [
                   <label class="term__tab" for="hero-curl">curl</label>
                   <label class="term__tab" for="hero-npm">npm</label>
                 </div>
-                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.67.0: what's new">v0.67.0</a>
+                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.68.0: what's new">v0.68.0</a>
               </div>
               <div class="cmd term__panel term__panel--curl">
                 <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$ </span>curl -fsSL https://bazilion.com/install.sh | bash</code>
@@ -455,11 +455,12 @@ newest first. Older releases link to their GitHub release notes.</span>
               </div>
 
               <div class="install-tabs__panel install-tabs__panel--linux">
-<pre class="code" tabindex="0"><code><span class="t-n"># Installs its own Node.js, then bazilion.</span>
+<pre class="code" tabindex="0"><code><span class="t-n"># Installs its own Node.js, then bazilion. With</span>
+<span class="t-n"># systemd, Bazilion then runs in the background.</span>
 <span class="t-p">$</span> <span class="t-c">curl</span> <span class="t-f">-fsSL</span> https://bazilion.com/install.sh | bash
 
-<span class="t-n"># Then open the local web dashboard, signed in.</span>
-<span class="t-p">$</span> <span class="t-c">~/.local/bin/bazilion dashboard</span></code></pre>
+<span class="t-n"># It opens in your browser, signed in. Next time:</span>
+<span class="t-p">$</span> <span class="t-c">~/.local/bin/bazilion open</span></code></pre>
               </div>
 
               <div class="install-tabs__panel install-tabs__panel--npm">

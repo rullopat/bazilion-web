@@ -1,11 +1,83 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.67.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.68.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.68.0
+
+Published **2026-11-29**. Bazilion says when a newer release is out, and updates itself when you
+say so: **Update** shows at the top of every page, and **Update now** under **Setup → System**,
+or `bazilion update` in a terminal, installs the release and starts Bazilion again. A release
+that does not start is replaced by the one before. On Linux, Bazilion can run in the background
+from login on, as the Bazilion app does on a Mac. The embedded Pi engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.68.0).
+
+### Install or upgrade
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.68.0`. The database schema does not change. Releases before this
+one cannot update themselves, so this upgrade is still made by hand; from 0.68.0 on, Bazilion
+offers the next release itself ([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **A notice when a release is out.** When it starts and once a day, Bazilion asks the npm
+  registry for the latest release. When one is newer, **Update** shows at the top of every page,
+  and the Version card under **Setup → System** names it, with a link to this page. **Look for
+  new releases** on the card (`BAZILION_UPDATE_CHECK`) switches that off; **Look now** asks at
+  once. Nothing is installed by itself.
+- **Update now.** After you confirm, Bazilion waits for the turns that are running, installs the
+  release beside the one that runs and starts it. Open pages say **Updating Bazilion** and come
+  back by themselves, in about a minute. **Do not update** gives it up while it still waits.
+- **A release that does not start is put back.** The release before is started again, and when
+  the new one had already upgraded the database, the copy from before that upgrade is put back
+  too; the upgraded one is kept in `upgrades/`. Every page says that the update failed, and the
+  Version card keeps what the release said. Stopping Bazilion while the new release is still
+  starting puts nothing back: the next start goes on with the update. A stop while the release
+  is still being downloaded gives the update up; it can be asked for again.
+- **`bazilion update`** does the same from a terminal; `--check` only asks whether a release is
+  out, `--cancel` gives up an update that is waiting.
+- **Bazilion in the background on Linux.** `bazilion service install` makes a systemd service of
+  yours that runs Bazilion from login on, and again ten seconds after it fails; `bazilion service
+  status` and `bazilion service remove` say how it is and take it away, and `bazilion open` starts
+  it when it is stopped ([install on Linux](/docs/getting-started/#install-on-linux)).
+
+### Changed
+
+- **The one-line installer on Linux** sets that service up where systemd runs services for your
+  user, and opens the browser signed in, or prints the sign-in link on a computer without a
+  desktop. Elsewhere (most containers) it says how to start Bazilion, as before.
+- Where Bazilion cannot replace itself (a source checkout, an install that needs `sudo`, a daemon
+  started alone with `bazilion serve`, a release that needs a newer Node.js), the card and
+  `bazilion update` say why, and give the command to run where there is one.
+- The Bazilion app's service gives Bazilion a minute to stop, as the Linux service does.
+
+### Fixed
+
+- `bazilion dashboard` waits for a daemon that is still starting, and says at once when it has
+  ended. It used to give up after twenty seconds either way: too long for a daemon that had
+  already failed, too short for one upgrading a large database.
+- When the daemon ends by itself, `bazilion dashboard` stops the web UI and ends too, so the
+  Bazilion app's service, or the Linux service, starts both again. It used to leave the web UI
+  running with nothing behind its pages.
+
+### Limits
+
+- Bazilion is away while the release downloads and starts, about a minute. Background jobs
+  still running are stopped and their Agents told, as at any restart; turns are waited for.
+- There are no automatic updates, and Bazilion cannot be updated from Telegram or by an Agent.
+- What a release that failed to start had changed in the home, other than the database, stays;
+  what it wrote to the database it had upgraded is in the copy kept in `upgrades/`.
+- The updates were checked against a stand-in registry, on macOS under the Bazilion app's
+  service and on Linux with and without systemd: 0.68.0 is the first release that can update, so
+  its first real update is to the release after it.
 
 ## Bazilion 0.67.0
 
@@ -455,40 +527,3 @@ bazilion dashboard
 - The model still decides what is worth telling you and which files you should see.
 - Replies that arrived before the upgrade are not replayed: ask the Agent for a result you
   missed.
-
-## Bazilion 0.60.0
-
-Published **2026-11-25**. The Agent can reread what a summary replaced. In a long conversation,
-older messages are summarized to make room; a new `recall` tool lets the Agent search them and
-read them in full when the summary leaves out a detail it needs. The embedded Pi engine stays at
-1.6.0. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.60.0) and
-[conversations](/docs/conversations/#compact-and-context).
-
-![Dev's conversation: asked what was asked first, Dev searched the older messages for dark-mode; the step shows the summarized message it found, then Dev answers.](/screenshots/recall.webp)
-
-### Upgrade: install and start again
-
-The database schema is unchanged, so a 0.26, 0.27 or 0.50 to 0.59 home opens as it is. Stop the
-daemon, then:
-
-```sh
-npm install -g bazilion@0.60.0
-bazilion dashboard
-```
-
-Then reload the Bazilion tabs you had open.
-
-### Added
-
-- **`recall`, in every turn.** It searches the summarized messages of the conversation for
-  every word given, tool output included, and reads them in full by number. The Agent uses it
-  when the summary leaves out an exact value, a link or your own words, instead of guessing or
-  asking you again. Stored credentials are never shown.
-- **The step says what it did:** **Searched older messages for …** or **Reread older
-  messages**. Open it to see what the Agent found.
-
-### Limits
-
-- It reads only the current conversation, and only its summarized part.
-- Words are matched as written (case ignored), not by meaning.
-- A message longer than about 20,000 characters is cut, even when read alone.

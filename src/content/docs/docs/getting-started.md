@@ -29,7 +29,8 @@ creates its home on first start; there is no separate `init` step.
 
 That is the only time you need Terminal. Bazilion keeps running in the background and starts by
 itself when you log in. Next time, open the **Bazilion** app from Applications, Launchpad or
-Spotlight. To update, run the same line again.
+Spotlight. Bazilion says when a newer release is out, and [updates itself](#upgrade) when you say
+so.
 
 ![The Bazilion app's icon: the Bazilion cat on a cream rounded square.](/screenshots/bazilion-app-icon.webp)
 
@@ -42,13 +43,26 @@ Items**. To remove the app and stop it running, `~/.local/bin/bazilion app remov
 
 ## Install on Linux
 
-The same line installs its own Node.js and Bazilion, without an app; then start Bazilion, which
-opens your browser signed in:
+The same line installs its own Node.js and Bazilion, and asks for no password:
 
 ```sh
 curl -fsSL https://bazilion.com/install.sh | bash
-~/.local/bin/bazilion dashboard
 ```
+
+Where systemd runs services for your user, as on most desktops and servers, Bazilion then runs in
+the background, from login on and again ten seconds after it fails. Your browser opens signed in;
+on a computer without a desktop the installer prints the sign-in link. Next time, open it with
+`~/.local/bin/bazilion open`.
+
+- The service is `bazilion.service` in `~/.config/systemd/user`. What it prints is in the journal:
+  `journalctl --user -u bazilion`.
+- `bazilion service status` says whether it runs; `bazilion service remove` stops and removes it,
+  and keeps your data. `bazilion service install` makes it for an install made with npm.
+- Services of a user stop when their last session ends, as when you log out of a server reached
+  over SSH. `loginctl enable-linger` keeps yours running.
+
+Elsewhere, as in most containers, the installer says how to start Bazilion yourself:
+`~/.local/bin/bazilion dashboard`, which opens your browser signed in.
 
 ## Install with npm
 
@@ -61,7 +75,8 @@ bazilion dashboard
 
 `bazilion dashboard` starts the daemon on `127.0.0.1:4321` and the web UI on `127.0.0.1:4322`,
 and opens your browser, signed in (`--no-open` skips that). On a Mac, `bazilion app install`
-gives this install the Bazilion app and runs it in the background. On first start the daemon
+gives this install the Bazilion app and runs it in the background; on Linux,
+`bazilion service install` runs it in the background. On first start the daemon
 creates `~/.bazilion` (or `$BAZILION_HOME`) with its database and a bootstrap token in
 `auth.json`. `bazilion serve` starts only the daemon.
 
@@ -110,9 +125,36 @@ bazilion agent chat <agent-id> --message "say hi"
 
 ## Upgrade
 
-Run the one-line installer again, which updates Bazilion and, on a Mac, restarts it; or stop the
-daemon, run `npm install -g bazilion@0.67.0` and start Bazilion again. If you installed with npm
-first and then ran the installer, the installer's copy runs: remove the old one with
+Since 0.68.0 Bazilion says when a newer release is out. When it starts and once a day it asks the
+npm registry for the latest release; when one is newer, **Update** shows at the top of every
+page, and the Version card under **Setup → System** names it, with a link to
+[what's new](/docs/whats-new/). **Update now** on that card, or `bazilion update` in a terminal,
+installs it:
+
+1. After you confirm, Bazilion waits for the turns that are running; **Do not update**, or
+   `bazilion update --cancel`, gives it up meanwhile. Background jobs are stopped and their
+   Agents told, as at any restart.
+2. It installs the release beside the one that runs and starts it. Open pages say **Updating
+   Bazilion** and come back by themselves, in about a minute.
+3. If the new release does not start, the one before is put back and started, with the database
+   as it was before the update, and every page says so.
+
+Stopping Bazilion while the release is still being downloaded gives the update up; it can be
+asked for again. From then on, stopping it before the new release has answered puts nothing back:
+the next start goes on with the update, with the release before still kept. Nothing is installed
+by itself. **Look for new releases** on the card (`BAZILION_UPDATE_CHECK`)
+switches the daily look off; **Look now** and `bazilion update --check` ask at once.
+
+Bazilion can update itself when it was started by `bazilion dashboard`, as the Bazilion app and
+the Linux service start it, and was installed by the one-line installer or by `npm install -g`
+into a folder you may write. Otherwise the card and `bazilion update` say why and give the
+command: a source checkout, an install that needs `sudo`, a daemon started alone with
+`bazilion serve`, or a release that needs a newer Node.js than this install has.
+
+**By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
+Bazilion and restarts it where it runs in the background; or stop the daemon, run
+`npm install -g bazilion@0.68.0` and start Bazilion again. If you installed with npm first and
+then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
 A Bazilion tab left open across an upgrade shows **Bazilion was updated** once Bazilion is back:
