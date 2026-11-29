@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.67.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.68.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -163,6 +163,7 @@ The settings you are most likely to change:
 | `BAZILION_TRANSCRIPTION_MODEL` | `off` | what turns speech into words: voice notes and audio you send, dictation, `transcribe` ([speech](/docs/tools/#speech)) |
 | `BROWSER_ENABLED` | `true` | the managed browser ([browser](/docs/tools/#managed-browser)) |
 | `BROWSER_ATTACH` | `false` | `true` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
+| `BAZILION_UPDATE_CHECK` | `true` | `false` stops the daily look for a newer release ([upgrade](/docs/getting-started/#upgrade)) |
 
 Read only from the process environment:
 
