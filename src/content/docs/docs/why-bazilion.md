@@ -25,7 +25,7 @@ message each other through a mailbox, and run on schedules, all on your own mach
 ### Teams with a shared place to work
 
 Every Agent belongs to one **Team**. The Team has one workspace directory (or a link to a real
-project), one `USER.md` about you, one shared memory and a simple policy for who may message whom.
+project), its notes about you, one shared memory and a simple policy for who may message whom.
 A **Team template** spawns a whole Team at once.
 
 ### Memory that is shared and searchable

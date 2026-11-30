@@ -1,11 +1,94 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.69.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.70.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.70.0
+
+Published **2026-11-30**. Agents write skills for themselves: what one has worked out how to do,
+it writes down, and its next turn has it. What your Agents are told about you is written once,
+for every Team, with each Team's own notes beside it. The embedded Pi engine stays at 1.7.0. See
+the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.70.0).
+
+### Install or upgrade
+
+From 0.68.0 or 0.69.0, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.70.0`. The database is upgraded when 0.70.0 first starts, with a
+copy from before kept in `upgrades/`:
+
+- **The Default Team's USER.md becomes About you**, and that Team's own notes start empty, so
+  its Agents are told what they were told before. The Default Team is the one whose ID is
+  `default`, whatever it is called now.
+- **Every other Team keeps its text as its notes**, and is told About you beside them from now
+  on. Lines that both hold are said twice until you or an Agent tidy them. Switch **Read About
+  you** off for a Team that should not be told what the Default Team's USER.md said.
+- 0.69.0 refuses a home that 0.70.0 has run; to go back, put the copy in place
+  ([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **Agents write skills for themselves.** When an Agent has worked out how to do something that
+  will come back (a deploy, a report, the quirks of an API), it writes that down as a skill:
+  when you say "remember how to do this", or on its own. Nobody is asked first, and its next
+  turn has it. This replaces the reviewed learning removed in 0.66.0
+  ([skills](/docs/concepts/#skills)).
+  - The conversation says **Wrote the skill** with its name.
+  - The skill is its author's alone. A teammate gets it when you switch it on in that Agent's
+    **Skills** sheet, and templates that take all skills leave it out.
+  - An Agent rewrites only skills it wrote, and only while nobody else has them: a skill you
+    gave to another Agent, or named in a template, is yours to change from then on.
+  - It cannot take a name that a skill has, or that another Agent or a template still points
+    at.
+  - It passes the scan imported skills get. A skill with findings is not saved, and the Agent
+    is told which lines.
+- **Manage → Skills says who wrote what**, and opens any skill. A skill an Agent wrote is marked
+  **Written by an Agent**, with the Agent, its Team and when. **Read and edit…** in a row's
+  menu opens the `SKILL.md` of any skill, imported ones included; `bazilion skill show <name>`
+  and `bazilion skill set <name> --file <SKILL.md>` do the same from a terminal.
+- **About you, written once for every Team.** **Setup → About you**, or `bazilion about-you
+  set`, holds what is true of you everywhere, and the Agents of every Team are told it on every
+  turn. Each Team keeps its own notes beside it, for your role there: **About you in this
+  Team** in the Team tab. What an Agent learns about you goes to About you, from whichever Team
+  it is in, and reaches the others at their next turn
+  ([About you](/docs/concepts/#about-you-and-memory)).
+- **A Team can leave About you out.** The switch **Read About you** on its card, or `bazilion
+  team about-you <team> off`, is for a Team that works for someone else: its Agents are then
+  told its own notes only, and can neither read nor change About you.
+
+### Changed
+
+- Removing a skill detaches it from every Agent that had it. Before, their instructions went on
+  naming it as unavailable.
+- Templates that take all skills attach every imported skill, not the ones Agents wrote.
+- The skill scan finds more characters a reader does not see (tags, fillers, soft hyphens). An
+  import that holds them needs your yes, as any finding does.
+- `bazilion skill show`, `about-you show` and `team user-md show` print control characters
+  escaped, so that a text an Agent wrote cannot drive your terminal; `--raw` prints it as it is.
+- The Team tab says **About you in this Team** where it said **About you · USER.md**.
+
+### Limits
+
+- What an Agent reads can end in a skill that steers its later turns. The scan reads patterns,
+  not meaning; such a skill stays with its author until you attach it elsewhere, and is listed
+  with who wrote it ([security](/docs/security/#what-steers-an-agent)).
+- A skill an Agent writes is one `SKILL.md` of plain text. Scripts it needs stay in the Team's
+  folder.
+- A skill cannot be shared with every Agent at once; you attach it Agent by Agent.
+- Every Agent that reads About you can rewrite all of it, and there is no history of it. A
+  backup has the text of its day.
+- About you and a Team's notes hold at most 12,000 bytes each.
+- A Team made from a Team template reads About you, also when the Team it was saved from did
+  not.
 
 ## Bazilion 0.69.0
 
@@ -515,48 +598,3 @@ has loaded it: before a first turn on a model that is not loaded, set its window
   front: replies are cut.
 - Two Agents that keep asking each other new, different things are not stopped by Bazilion: they
   judge it, and you can stop it. A reworded repeat is not caught.
-
-## Bazilion 0.61.0
-
-Published **2026-11-25**. Bazilion installs with one line and nothing installed first, and on a
-Mac it then opens like any app. The installer brings its own Node.js, adds the **Bazilion** app
-to Applications, keeps Bazilion running in the background from login on, and opens it in your
-browser, already signed in. The embedded Pi engine stays at 1.6.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.61.0) and
-[getting started](/docs/getting-started/#install-on-a-mac).
-
-![The Bazilion app's icon: the Bazilion cat on a cream rounded square.](/screenshots/bazilion-app-icon.webp)
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-The database schema is unchanged, so a 0.26, 0.27 or 0.50 to 0.60 home opens as it is. Stop a
-`bazilion dashboard` you run in a terminal first: the app's Bazilion uses the same ports. The line
-installs its own copy beside one you installed with npm or the earlier installer; keep using
-that one instead (`npm install -g bazilion@0.61.0`, then `bazilion app install` for the app), or
-remove it with `npm uninstall -g bazilion`.
-
-### Added
-
-- **One line, nothing else first.** The installer downloads Node.js 26.12.1 from nodejs.org,
-  checks it against the published checksums, and installs it and Bazilion in
-  `~/.local/share/bazilion`, with a `bazilion` command in `~/.local/bin`. It no longer uses Volta,
-  changes no shell settings and asks for no password. Running it again updates.
-- **The Bazilion app on a Mac.** Opening it starts Bazilion when it is not running and opens it in
-  your browser, signed in. Bazilion runs in the background from login on, and starts again if it
-  fails. `bazilion app install`, `app status` and `app remove` manage it.
-- **Signed in without a token.** The installer, the app, `bazilion dashboard` and the new
-  `bazilion open` open the browser with a link that works once, for two minutes. A token is
-  needed only on another device; the login page says so.
-
-### Limits
-
-- Terminal is still needed once, for the line. A downloadable app needs Apple's notarization and
-  is not available yet.
-- Windows is not supported. On Linux the installer installs Bazilion but adds no app.
-- Updates are not automatic: run the same line again.
-- The background Bazilion does not see your shell's variables, such as provider keys: keep keys in
-  **Setup**.

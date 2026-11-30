@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Pi's agent engine, Profiles, Agents, Teams, Team templates, Team Policy, USER.md, shared memory, the mailbox, triggers and skills.
+description: Pi's agent engine, Profiles, Agents, Teams, Team templates, Team Policy, About you, shared memory, the mailbox, triggers and skills.
 ---
 
 Bazilion is built from a few concepts. The CLI, the HTTP API and the web UI all work on the same
@@ -12,14 +12,14 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.69.0 bundles Pi 1.7.0,
+worker processes and the long-lived browser and MCP connections. Version 0.70.0 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Profiles (Agent templates)
 
 A **Profile** is an Agent template: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
 an optional first-run `BOOTSTRAP.md`, a default model and a skills mode (`all` attaches every
-installed skill, `selected` a chosen list). The web UI lists them under **Manage → Agent
+imported skill, `selected` a chosen list). The web UI lists them under **Manage → Agent
 templates**; the CLI is `bazilion profile`. Editing a Profile affects future spawns only.
 
 ## Agents
@@ -49,7 +49,7 @@ A **Team** is where Agents work together. It has:
 
 - a workspace directory at `~/.bazilion/teams/<slug>/`, or a symlink to an existing project
   (`bazilion team add my-app --link /path/to/my-app`);
-- a `USER.md` about you, added to every member's system prompt;
+- its own notes about you, told to every member beside [About you](#about-you-and-memory);
 - a shared memory;
 - its members and its policy.
 
@@ -99,11 +99,24 @@ Connections view edits it on a map or in a table
 ([the web interface](/docs/web-interface/#connections)). `bazilion team messages <team>` lists what
 a Team's Agents said to each other.
 
-## USER.md and memory
+## About you and memory
 
-Each Team has one `USER.md` for stable context about you and the project. You edit it under
-**Team** in the workspace's side panel or with `bazilion team user-md set`; Agents read and update
-it with `user_md_get` and `user_md_write`.
+What your Agents are told about you is in two parts, both in the instructions of every turn:
+
+- **About you** belongs to the installation: who you are, how you like to be addressed, your
+  time zone, preferences that hold in all your work. The Agents of every Team read it. You
+  write it under **Setup → About you** or with `bazilion about-you set`.
+- **A Team's own notes** hold what is true there only: your role in that Team and what the Team
+  is for. They are under **Team** in the workspace's side panel (**About you in this Team**),
+  or `bazilion team user-md set <team>`.
+
+Agents keep both as they learn about you, with `user_md_get` and `user_md_write`: a fact about
+you goes to About you, from whichever Team the Agent is in, and reaches the others at their
+next turn. Two writers never overwrite each other: the second is told to read again.
+
+A Team that works for someone else can leave About you out: the switch **Read About you** on its
+card, or `bazilion team about-you <team> off`. Its Agents are then told its own notes only, and
+can neither read nor change About you. Each text holds at most 12,000 bytes.
 
 Memory is **Team-shared** Markdown notes in `<team>/memory/`, searched with
 [qmd](https://github.com/tobilu/qmd) (BM25). Agents use the `memory_*` tools; keys are Markdown
@@ -152,6 +165,25 @@ A **skill** is an OpenClaw-style `SKILL.md` in `~/.bazilion/skills/<name>/`. Its
 to the system prompt of the Agents it is attached to, and its scripts run through `bash`. Import
 skills from a local OpenClaw install, a directory or a `.zip` with `bazilion skill import --from
 …` or the **Skills** page; imported skills are scanned for suspicious text.
+
+**Agents also write skills for themselves.** When an Agent has worked out how to do something
+that will come back (a deploy, a report, the quirks of an API), it writes that down with
+`skill_write`, when you say "remember how to do this" or on its own. Nobody is asked first:
+
+- The skill is saved in the library and attached to its author, so its next turn has it. The
+  conversation says **Wrote the skill** with its name.
+- It is its author's alone. A teammate gets it when you switch it on in that Agent's **Skills**
+  sheet, and templates that take all skills leave it out.
+- An Agent rewrites only skills it wrote, and only while nobody else has them: a skill you gave
+  to another Agent, or named in a template, is yours to change from then on.
+- It cannot take a name that a skill has, or that another Agent or a template still points at.
+- It passes the same scan; a skill with findings is not saved, and the Agent is told which lines.
+- It is one `SKILL.md` of plain text: scripts the procedure needs stay in the Team's folder.
+
+**Manage → Skills** says which skills an Agent wrote, who and when. **Read and edit…** there, or
+`bazilion skill show <name>` and `bazilion skill set <name> --file <SKILL.md>`, read and change
+any skill; removing one detaches it from every Agent. What an Agent reads can end in a skill
+that steers its later turns: see [Security](/docs/security/#what-steers-an-agent).
 
 ## Turns
 

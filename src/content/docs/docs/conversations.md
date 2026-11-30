@@ -67,7 +67,7 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   is a model call, like each automatic summary.
 - The bar above the conversation says how full the window is (`41K / 272K`, amber past 80%).
 - `/context`, or `bazilion agent chat-context <agent>`, shows what the next turn would carry:
-  prompt sections, tools, skills, USER.md and history size, and how full the window is.
+  prompt sections, tools, skills, what is written about you and history size, and how full the window is.
 - `bazilion agent chat-trim <agent> --keep N` keeps the first N messages for the next turn.
 
 ## API
