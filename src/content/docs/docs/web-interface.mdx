@@ -275,9 +275,10 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
 - **Agents** (`/agents`): every Agent, grouped by Team. Find one by name, creature or vibe; show
   current, archived or all. Each row says its template and the model it answers with. Archive,
   restore, move to another Team, delete, and **Add an Agent**.
-- **Teams** (`/teams`): **Create a Team** asks for a name and where its files are: a new folder in
-  `~/.bazilion/teams/<id>/`, or a project folder it links to. A Team can be removed once it has
-  no Agents; removing it removes only the link to a project folder.
+- **Teams** (`/teams`): **Create a Team** asks for a name, where its files are (a new folder in
+  `~/.bazilion/teams/<id>/`, or a project folder it links to) and whether its Agents are told
+  [About you](/docs/concepts/#about-you-and-memory). A Team can be removed once it has no
+  Agents; removing it removes only the link to a project folder.
 - **Agent templates** (`/templates/agents`): what a new Agent starts with. A template's page has a
   **Settings** card (name, default model, skills at spawn) and a **Files** card for `SOUL.md`
   (who the Agent is and how it works), `IDENTITY.md` and `BOOTSTRAP.md`, each card saved with one

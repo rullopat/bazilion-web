@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.70.0 bundles Pi 1.7.0,
+worker processes and the long-lived browser and MCP connections. Version 0.70.1 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Profiles (Agent templates)
@@ -59,8 +59,9 @@ Every Agent belongs to exactly one Team. The Team directory is the Agents' worki
 
 A **Team template** is a reusable roster: one slot (Profile and Agent name, with optional model
 and reasoning) per Agent, plus allow edges between slots and a policy mode. Spawning a template
-creates its Agents and edges; an unknown Team slug creates the Team. You can also save a live Team
-as a new template.
+creates its Agents and edges; an unknown Team slug creates the Team, with the template's notes
+about you and its answer to whether the Team reads [About you](#about-you-and-memory). You can
+also save a live Team as a new template.
 
 ```sh
 bazilion team-template spawn <template> <team>
@@ -114,9 +115,11 @@ Agents keep both as they learn about you, with `user_md_get` and `user_md_write`
 you goes to About you, from whichever Team the Agent is in, and reaches the others at their
 next turn. Two writers never overwrite each other: the second is told to read again.
 
-A Team that works for someone else can leave About you out: the switch **Read About you** on its
-card, or `bazilion team about-you <team> off`. Its Agents are then told its own notes only, and
-can neither read nor change About you. Each text holds at most 12,000 bytes.
+A Team that works for someone else can leave About you out, with the switch **Read About you**:
+when you make it (**Create a Team** asks; `bazilion team add <team> --no-about-you`), or later
+on its card (`bazilion team about-you <team> off`). Its Agents are then told its own notes only,
+and can neither read nor change About you. A Team template keeps the switch for the Teams made
+from it. Each text holds at most 12,000 bytes.
 
 Memory is **Team-shared** Markdown notes in `<team>/memory/`, searched with
 [qmd](https://github.com/tobilu/qmd) (BM25). Agents use the `memory_*` tools; keys are Markdown

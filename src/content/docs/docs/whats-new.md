@@ -1,11 +1,55 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.70.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.70.1 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.70.1
+
+Published **2026-11-30**. Making a Team now asks whether it reads About you, and a Team template
+keeps the answer. Setup pages no longer ask for what is closed during first run. The embedded Pi
+engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.70.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.70.1`. The database gains one column, with a copy from before kept
+in `upgrades/`. The Team templates there are go on making Teams that read About you
+([upgrading](/docs/getting-started/#upgrade)).
+
+### Changed
+
+- **Making a Team asks whether it reads About you.** In 0.70.0 the switch could be set only
+  after a Team was made, so a Team for someone else's work was told About you until you opened
+  its card. **Create a Team** now has **Read About you**, on unless you turn it off, and
+  `bazilion team add <team> --no-about-you` does the same from a terminal
+  ([About you](/docs/concepts/#about-you-and-memory)).
+- **A Team template keeps the switch.** Saved from a Team, it is as that Team is; its page has
+  it; a Team made from it starts that way. The dialog that uses a template, and `bazilion
+  team-template spawn <template> <team> --about-you` or `--no-about-you`, say otherwise for
+  that one Team.
+- The CLI does not trust an older daemon with the switch: against one from before 0.70.1, it
+  turns the switch off itself after making the Team, or says that a template cannot keep it.
+
+### Fixed
+
+- **Setup → Tools during first run.** The card **Commands allowed without asking** said "That
+  did not work." before the first-run question was answered: it asked for the list of Agents,
+  which Bazilion does not answer until then. It now says **None yet**.
+- Setup pages no longer fill the browser's console with refusals during first run: the page
+  header waits for first run before asking for the Attention count, the live feed and the
+  lists of **Jump to**. The voices of a speech model chosen under **Setup → Models** can be
+  listed then.
 
 ## Bazilion 0.70.0
 
@@ -547,54 +591,3 @@ nothing. Homes from 0.26 on are upgraded. To go back to 0.62.0, put that copy ba
   request to do something, and a picture still being made, are lost on a restart.
 - SearXNG takes no dates or country, and the model's own search no dates or exclusions.
 - A sign-in in the Agent's own headless browser needs a visible window or your running Chrome.
-
-## Bazilion 0.62.0
-
-Published **2026-11-26**. Bazilion stops assuming two numbers: how many tokens a model reads, and
-how long Agents may talk to each other. A local model's context window comes from its server or
-from you, and an exchange between Agents lasts as long as the work needs. **Setup → System** shows
-the version Bazilion runs. The embedded Pi engine stays at 1.6.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.62.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.62.0`. The database schema is unchanged, so a 0.26, 0.27 or 0.50 to
-0.61 home opens as it is. A local model on LM Studio or Ollama has its window once the server
-has loaded it: before a first turn on a model that is not loaded, set its window on
-**Setup → Models**, or load the model first.
-
-### Added
-
-- **Context windows from the server, or from you.** Each turn asks the local server the window
-  it loaded the model with: llama.cpp, LM Studio 0.4 or later and Ollama say it. When the server
-  does not, set it on the model's row on **Setup → Models**, or with
-  `bazilion provider window <provider:model> <tokens>`. A turn on a model whose window nothing says
-  is refused at once, saying where to set it ([context windows](/docs/configuration/#context-windows)).
-- **Exchanges between Agents without a length limit.** An exchange stops when its Agents go round
-  in circles (one sends another the same message again: it is not delivered, and the Agent tells
-  you where the work stands) or when you stop it. A woken Agent reads the exchange so far and ends
-  it when it no longer moves the first request forward. While one goes on, **Connections** shows
-  it under **Going on now**, with how many messages, what it used and **Stop**
-  ([mailbox](/docs/concepts/#mailbox)).
-- **The version in Setup → System**, first on the page; `bazilion doctor` prints it too.
-
-### Changed and fixed
-
-- A local model on a 32k llama.cpp server stopped answering a few seconds into a reply: every
-  local model was taken to read 32,768 tokens, and its conversation was summarized again on every
-  turn, so the prompt cache never held and the reply had almost no room. Summaries are now sized
-  to the window, and a reply may use what the window leaves.
-- The **Messages between Agents** setting (`BAZILION_AGENT_LOOP_MAX_HOPS`) is gone, and
-  `bazilion inbox loop-breaks` is now `bazilion inbox stopped`.
-
-### Limits
-
-- LM Studio and Ollama say nothing about a model before it is loaded.
-- A window too small for Bazilion's instructions and tools (about 9,500 tokens) is not refused up
-  front: replies are cut.
-- Two Agents that keep asking each other new, different things are not stopped by Bazilion: they
-  judge it, and you can stop it. A reworded repeat is not caught.
