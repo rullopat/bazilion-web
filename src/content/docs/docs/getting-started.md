@@ -86,11 +86,22 @@ The installer, the Bazilion app, `bazilion dashboard` and `bazilion open` open t
 signed in, with a link that works once. Another browser or device signs in with a token:
 `bazilion token show-local` prints the bootstrap token, and the CLI reads it by itself.
 
-Until one provider is connected, every page leads to the first-run screen (`/welcome`). It is
-one step: choose a provider, paste its API key (or sign in with ChatGPT, or use a model server
-found **On this computer**), keep the suggested models and press **Connect and test**. The test
-asks the cheapest chosen model for a short reply, which the provider may bill, and nothing is
-saved unless it answers. Bazilion then creates a `default` Profile and a `default` Team.
+Until first run is done, every page leads to its screen (`/welcome`). Choose a provider, paste
+its API key (or sign in with ChatGPT, or use a model server found **On this computer**), keep the
+suggested models and press **Connect and test**. The test asks the cheapest chosen model for a
+short reply, which the provider may bill, and nothing is saved unless it answers. Bazilion then
+creates a `default` Profile and a `default` Team.
+
+The screen then asks where your Agents run commands, and chooses neither for you:
+
+- **On this computer:** commands run as you, with nothing isolated. An Agent can read, change
+  and delete what you can, and use the network.
+- **In a Docker container:** every command gets a fresh container without network that sees the
+  Team's folder and nothing else of your computer. It needs Docker and an image; the screen says
+  whether they are there.
+
+You can change it later on the Commands card under **Setup → Tools**.
+[Security](/docs/security/) says what each choice leaves an Agent able to reach.
 
 ![The first-run screen: tiles for a ChatGPT account, OpenAI, Anthropic, Google Gemini, a model server on this computer and another provider.](/screenshots/first-run.webp)
 
@@ -101,6 +112,8 @@ bazilion provider connect anthropic     # asks for the key, without echo
 bazilion provider connect lmstudio      # a model server at its usual address
 # A ChatGPT plan: sign in, then connect.
 bazilion auth openai login && bazilion provider connect openai-codex
+# Where commands run: docker, or off for your computer.
+bazilion config set BAZILION_BASH_SANDBOX docker
 ```
 
 `bazilion auth openai login` opens a browser and waits for the callback on `localhost:1455`; use
@@ -153,7 +166,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.68.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.69.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

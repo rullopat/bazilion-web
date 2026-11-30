@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.68.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.69.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -135,7 +135,7 @@ Settings are environment-variable-shaped keys. Set them under **Setup** (the too
 bazilion config list                              # every setting, and what is in effect
 bazilion config set BAZILION_BASH_SANDBOX docker
 bazilion config set BROWSER_ATTACH=true BROWSER_ATTACH_URL=http://127.0.0.1:9222
-bazilion config rm BAZILION_BASH_SANDBOX          # back to its default
+bazilion config rm BROWSER_ATTACH                 # back to its default
 ```
 
 A value is checked before it is stored, on the page and by `config set`: a choice must be one of
@@ -151,7 +151,7 @@ The settings you are most likely to change:
 
 | Key | Default | |
 | --- | --- | --- |
-| `BAZILION_BASH_SANDBOX` | `off` | `docker` runs each `bash` command in a fresh network-less container ([coding](/docs/coding-environment/)) |
+| `BAZILION_BASH_SANDBOX` | asked at first run | `docker` runs each `bash` command in a fresh network-less container, `off` on your computer as you ([coding](/docs/coding-environment/#host-or-docker)) |
 | `BAZILION_BASH_SANDBOX_IMAGE` | `debian:bookworm-slim` | the local Docker image |
 | `BAZILION_BASH_APPROVAL` | `off` | `dangerous` pauses flagged shell commands for approval in chat |
 | `BAZILION_WEB_SEARCH_ROUTE` | `auto` | `brave`, `searxng`, `native` or `off` ([web research](/docs/tools/#web-research)) |
@@ -179,14 +179,19 @@ Read only from the process environment:
 
 ## Access tokens
 
-The bootstrap token in `auth.json` is created on first start. The CLI uses it by itself, the web
-login accepts it, and it cannot be revoked. Give every other browser, phone or remote CLI its own
-device token, on **Setup → Access** (`/config/access`) or:
+The bootstrap token in `auth.json` is created on first start. The CLI uses it by itself, and the
+web login accepts it. It cannot be revoked, but it can be replaced when it has leaked: **Replace**
+on its row under **Setup → Access**, or `bazilion token replace`. The old one stops signing in at
+once, the browsers signed in with it are signed out (other than the one that asked), and the
+saved secrets are encrypted again with the new one ([security](/docs/security/#when-something-leaked)).
+Give every other browser, phone or remote CLI its own device token, on **Setup → Access**
+(`/config/access`) or:
 
 ```sh
 bazilion token create personal-laptop          # --expires-days 90 for one that expires
 bazilion token list
 bazilion token revoke <id>
+bazilion token replace                         # a new bootstrap token in auth.json
 bazilion session list
 bazilion session revoke <id>
 ```

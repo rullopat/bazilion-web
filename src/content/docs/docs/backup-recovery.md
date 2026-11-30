@@ -62,7 +62,8 @@ Do not run two copies of a home against the same Telegram bot.
 
 A restored home is the home as it was when the backup was taken, access included: tokens and
 browser sessions revoked after the backup are valid again, so revoke them again
-(`bazilion token revoke`, `bazilion session revoke`). Follow-ups still waiting in the backup run
+(`bazilion token revoke`, `bazilion session revoke`). A bootstrap token replaced after the
+backup is the old one again: replace it again (`bazilion token replace`). Follow-ups still waiting in the backup run
 again, and Attention notices sent after the backup may be sent again. Restore only archives you
 trust: the configuration it brings (MCP server commands, skills, Agent documents) runs as you.
 

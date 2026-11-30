@@ -1,11 +1,76 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.68.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.69.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.69.0
+
+Published **2026-11-30**. A new installation is asked where its Agents run commands, on your
+computer or in a Docker container, instead of running them on your computer without asking. The
+token in `auth.json` can be replaced when it has leaked. A new [Security](/docs/security/) guide
+says what Bazilion protects and what it does not. The embedded Pi engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.69.0).
+
+### Install or upgrade
+
+From 0.68.0, press **Update now** under **Setup → System**, or run `bazilion update`. From an
+earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.69.0`. The database schema does not change. A home that already
+has Agents is not asked where commands run: the first time 0.69.0 starts on it, it stores what
+the home lived with (your computer), and you change that on the Commands card
+([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **First run asks where commands run.** After the provider is connected, the first-run page
+  asks: **On this computer**, where commands run as you with nothing isolated, or **In a Docker
+  container**, a fresh one without network for every command. It says what Docker would meet on
+  your computer, and chooses neither for you. Until you answer, no Agent can be made. From a
+  terminal, `bazilion config set BAZILION_BASH_SANDBOX docker` (or `off`) answers it. Once said,
+  it can be changed but not removed ([host or Docker](/docs/coding-environment/#host-or-docker)).
+- **The bootstrap token can be replaced.** **Replace** on its row under **Setup → Access**, or
+  `bazilion token replace`, writes a new token to `auth.json`. The old one stops signing in at
+  once, the browsers signed in with it are signed out (other than the one that asked), and every
+  saved secret is encrypted again with the new one. The file and the database change together or
+  not at all, also across a power cut, and a backup always holds the `auth.json` its database
+  goes with ([access tokens](/docs/configuration/#access-tokens)).
+- **A Security guide:** who can reach Bazilion, what the home holds, what an Agent can reach on
+  your computer and in Docker, and what to do after a leak ([security](/docs/security/)).
+
+### Changed
+
+- The **Commands** card under **Setup → Tools** says **Not chosen yet** on a new installation,
+  with neither place chosen.
+- `bazilion config rm BAZILION_BASH_SANDBOX` is refused: set it to `off` or `docker`.
+- Telegram's `/spawn` and `/spawn_team` refuse until it has been said where commands run.
+
+### Fixed
+
+- **The Bazilion home is closed to the other users of the computer.** It was meant to be yours
+  alone, but a new home got the mode of any new folder, so other users of the same computer
+  could list it and read Agent documents, Team workspaces and skills. `auth.json`, the database
+  and the conversations were closed already. A new home is now made closed. An existing one is
+  closed once, the first time 0.69.0 starts on it; a home you open again on purpose afterwards
+  is left as you made it.
+
+### Limits
+
+- The question is about commands. MCP servers and the browser run on your computer in both
+  modes, and an Agent in Docker can still send what it has read to the internet.
+- A backup made before the token was replaced brings the old token back when it is restored.
+- Whoever had the old token and a copy of the database could read the secrets in that copy:
+  replace those keys where they come from too.
+- Other users of the same computer can reach, without a token, the debugging port and the proxy
+  of an Agent's browser. That was so before this release; the Security guide now says it.
 
 ## Bazilion 0.68.0
 
@@ -495,35 +560,3 @@ remove it with `npm uninstall -g bazilion`.
 - Updates are not automatic: run the same line again.
 - The background Bazilion does not see your shell's variables, such as provider keys: keep keys in
   **Setup**.
-
-## Bazilion 0.60.1
-
-Published **2026-11-25**. An Agent tells you what a teammate brought back. The embedded Pi engine
-stays at 1.6.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.60.1) and the
-[mailbox](/docs/concepts/#mailbox).
-
-### Upgrade: install and start again
-
-The database schema is unchanged, so a 0.26, 0.27 or 0.50 to 0.60 home opens as it is. Stop the
-daemon, then:
-
-```sh
-npm install -g bazilion@0.60.1
-bazilion dashboard
-```
-
-### Fixed
-
-- **A teammate's answer reaches you.** When an Agent handed out work and the teammate replied,
-  the Agent was told that no response was required, and it sometimes ended its turn without a
-  word. What the teammate found then stayed in a closed **Update from …** line in the
-  conversation, and the file it named never reached Files. Now the Agent still sends nothing
-  back to the teammate, but tells you in a few lines what came back and delivers the files the
-  reply names, so they show in Files. A reply that only acknowledges gets one line.
-
-### Limits
-
-- The model still decides what is worth telling you and which files you should see.
-- Replies that arrived before the upgrade are not replayed: ask the Agent for a result you
-  missed.
