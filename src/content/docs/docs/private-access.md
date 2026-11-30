@@ -70,7 +70,10 @@ elsewhere use the two environment variables.
 
 Revoke its token with `bazilion token revoke <id>` or on the Tokens page; every browser session
 opened with it ends at once. A single session can be revoked with `bazilion session revoke <id>`.
-The bootstrap token cannot be revoked.
+The bootstrap token cannot be revoked, but it can be replaced: **Replace** on its row under
+**Setup → Access**, or `bazilion token replace` on the server. The old one stops signing in at
+once, and `bazilion token show-local` prints the new one on the server. A remote CLI that used
+the old one signs in again ([security](/docs/security/#when-something-leaked)).
 
 ## Troubleshooting
 

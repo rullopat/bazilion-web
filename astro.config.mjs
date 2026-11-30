@@ -177,6 +177,7 @@ export default defineConfig({
           items: [
             { label: 'Core concepts', slug: 'docs/concepts' },
             { label: 'Configuration', slug: 'docs/configuration' },
+            { label: 'Security', slug: 'docs/security' },
           ],
         },
       ],

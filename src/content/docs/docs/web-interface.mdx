@@ -14,15 +14,17 @@ Sign in on `/login` with the bootstrap token (`bazilion token show-local` prints
 token. The daemon gives the browser a session cookie; the token itself is not stored. A session
 ends after 30 days without use.
 
-Until one provider is connected, every page leads to `/welcome`. Choose a provider, paste its
-API key (or sign in with ChatGPT, or use a model server found on this computer) and press
+Until first run is done, every page leads to `/welcome`. Choose a provider, paste its API key
+(or sign in with ChatGPT, or use a model server found on this computer) and press
 **Connect and test**: nothing is saved unless a model answers. Bazilion then creates a `default`
-Profile and a `default` Team, and **Start chatting** opens your first Agent
+Profile and a `default` Team, and asks where your Agents run commands, on this computer or in a
+Docker container. **Start chatting** then opens your first Agent
 ([getting started](/docs/getting-started/#sign-in-and-connect-a-provider)).
 
 <Aside type="tip">
 Create a token per browser or phone under **Setup → Access**. Revoking a token ends the browser
-sessions opened with it. The bootstrap token cannot be revoked.
+sessions opened with it. The bootstrap token cannot be revoked; **Replace** on its row puts a
+new one in its place.
 </Aside>
 
 ## The workspace (`/`)
