@@ -130,11 +130,12 @@ bar hides it.
   Agent belongs to; rename, archive and delete; and the ways into its schedules,
   mailbox, skills, Telegram topic and managed browser. The model is chosen by name, under its
   provider, with how much it reads and whether it sees images.
-- **Team**: the members with their states (left out beside a Team's own overview), **About you**
-  (`USER.md`), the shared memory with a search, and settings (the workspace folder and its
-  commands in Docker, Telegram topic names, **Save as a Team template**), and the Team folder
-  behind **Show the folder**. A new Team's `USER.md`
-  starts empty: write it, or let its Agents fill it in as they learn about you.
+- **Team**: the members with their states (left out beside a Team's own overview), **About you
+  in this Team** (the Team's own notes, with the switch that leaves
+  [About you](/docs/concepts/#about-you-and-memory) out), the shared memory with a search, and
+  settings (the workspace folder and its commands in Docker, Telegram topic names, **Save as a
+  Team template**), and the Team folder behind **Show the folder**. A new Team's notes start
+  empty: its Agents are told About you, and add what holds in that Team only.
 - **Connections**: the exchanges between its Agents going on now, each with how many messages,
   what it used and **Stop**; whether everyone can message everyone or only along connections,
   who may message whom, and the latest messages between its Agents
@@ -285,9 +286,11 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
 - **Team templates** (`/templates/teams`): rosters, one Agent per slot from an Agent template, and
   the connections between them. Arrange them as a map or a matrix; **Spawn** creates them in a new
   Team or one that exists.
-- **Skills** (`/skills`): **Import skills** from OpenClaw, a folder or a `.zip`. A risky scan
-  finding or a `SKILL.md` that cannot be read is shown under the skill. Attach skills through a
-  template or under **Skills** in an Agent's side panel.
+- **Skills** (`/skills`): **Import skills** from OpenClaw, a folder or a `.zip`. The skills your
+  Agents wrote for themselves are here too, marked **Written by an Agent** with who and when.
+  **Read and edit…** in a row's menu opens its `SKILL.md`. A risky scan finding or a `SKILL.md`
+  that cannot be read is shown under the skill. Attach skills through a template or under
+  **Skills** in an Agent's side panel ([skills](/docs/concepts/#skills)).
 - **Usage** (`/usage`): what your Agents' model calls used, today or over 7, 30 or 90 days or
   everything. The money spent on providers paid per use leads; the tokens of subscriptions (a
   ChatGPT plan, Copilot, a token plan) and of models on your computer are counted apart, at no
@@ -305,6 +308,8 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   connects one in a single step that tests it before anything is saved; **Add models** searches
   every connected provider, and **Set** gives the context window of a model whose server does not
   say it ([providers and models](/docs/configuration/#providers-and-models)).
+- **About you** (`/config/about-you`): what the Agents of every Team are told about you, and
+  which Teams read it ([About you](/docs/concepts/#about-you-and-memory)).
 - **Tools** (`/config/tools`): web search, the page reader, the browser and how commands run,
   one card each. A card says what is in effect and is saved whole
   ([setting the tools](/docs/tools/#setting-the-tools)).

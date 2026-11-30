@@ -166,7 +166,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.69.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.70.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -197,6 +197,13 @@ moves what they say into `SOUL.md`: the role at the top, approved lessons at the
 Agent or you added under **How you work** or **Tools**; the built-in default text is dropped. The
 files as they were, `SOUL.md` included, are kept in `upgrades/agent-files-<time>/`. A home where
 one of them is a link is left as it is until the link is replaced with the file.
+
+0.70.0 made [About you](/docs/concepts/#about-you-and-memory) the installation's. At its first
+start the USER.md of the Default Team (the one whose ID is `default`, whatever it is called now)
+becomes About you, which every Team reads from then on, and that Team's own notes start empty, so
+its Agents are told what they were told before. Every other Team keeps its text as its notes. A
+line that both then hold is said twice to those Agents until you or an Agent tidy it; a Team
+that should not be told About you has a switch for that.
 
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop
