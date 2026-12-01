@@ -31,8 +31,8 @@ do not get `ask_user` or `secret_request`.
 - **Web:** the card appears under the chat the moment it is asked, the Agent's line in the list
   says `Waiting for you: a question` (or `needs you to do something`), and it is the first item of
   **Attention**, with the time a question stops waiting. With
-  [desktop notifications](/docs/web-interface/#live-and-notifications) on, the browser shows one
-  when no Bazilion tab has the focus. A card of one question answers with one click on a choice;
+  [notifications](/docs/private-access/#notifications) on, your devices show one when no
+  Bazilion page has the focus. A card of one question answers with one click on a choice;
   in a card of several you pick for each, then **Send answers**, or **Skip all**. Your own words
   go in each question's field. An action has **Done** and **Can't** and a field for a note.
 - **Terminal chat:** `bazilion agent chat` asks the card's questions one by one: a number

@@ -9,8 +9,9 @@ restart, and failed background turns (see
 [Daily operations](/docs/operations/#attention)). Bazilion can post new items to the
 [Telegram](/docs/telegram/) bot's service topic, so they reach your phone. This is off by default.
 Questions and commands waiting for approval are not posted here: they go to the Agent's own topic
-(see [Telegram](/docs/telegram/)), and the web UI can show a
-[desktop notification](/docs/web-interface/#live-and-notifications) for them.
+(see [Telegram](/docs/telegram/)), and your devices are
+[notified](/docs/private-access/#notifications) of them while no Bazilion page has the focus,
+also while Bazilion is closed.
 
 Each new open item of a selected kind is sent once, with its title, Agent and Team. When the web UI
 is published at `BAZILION_PUBLIC_ORIGIN` the notice links to the item; otherwise open
