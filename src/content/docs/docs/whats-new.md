@@ -1,11 +1,97 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.70.1 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.71.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.71.0
+
+Published **2026-12-01**. Bazilion goes on a phone's or tablet's home screen and notifies you
+there while it is closed, and makes backups by itself on a schedule. An Agent's browser no longer
+opens a debugging port that anyone on the computer can use, and there is a private way to report
+a vulnerability. The embedded Pi engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.71.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.71.0`. The database gains one table, with a copy from before kept
+in `upgrades/`. Nothing is notified and nothing is backed up until you switch it on
+([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **Bazilion on a phone or tablet.** Opened through
+  [private access](/docs/private-access/#phones-and-tablets), it is added to the home screen
+  (Safari: **Share**, **Add to Home Screen**; Chrome on Android: **Install app**) and runs in
+  its own window.
+- **Notifications that arrive while Bazilion is closed.** **Notify me on this device**, in the
+  person menu, turns them on for that device. It is told when an Agent starts waiting for you (a
+  question, a secret or an action it asks for, a command or a tool call to approve), and when an
+  Agent ends a turn of a conversation with you, with the start of its reply or why it stopped.
+  That covers what the Agent goes on with by itself for that work: a background job, a helper
+  or a picture that ended, a teammate's reply to what it asked. A schedule, a Telegram turn and
+  a request from another Agent notify no device.
+- **Nothing is sent while a Bazilion page has the focus, on any device.** An Agent that still
+  waits when you stop looking is announced then; a turn that ended in front of you is not.
+- **Setup → Access** lists the devices that are notified, with **Send a test** and **Remove**
+  for each; `bazilion notification devices`, `test` and `remove-device` do the same
+  ([notifications](/docs/private-access/#notifications)).
+- **Backups on a schedule.** The **Backup** card under **Setup → System** has **Off**, **Every
+  day** and **Every week**, a folder, how many archives are kept (7 unless you say) and an age
+  recipient to encrypt them to; from a terminal, `bazilion config set BACKUP_DIR <folder>`, then
+  `BACKUP_SCHEDULE daily`. The first backup is made the moment the schedule is on, and a
+  computer that was asleep catches up when it wakes. `bazilion backup restore` restores one,
+  and `bazilion backup status` says what is there and why one failed
+  ([backup](/docs/backup-recovery/#on-a-schedule)).
+- **A private way to report a vulnerability:** the repository's **Security** tab, **Report a
+  vulnerability** ([security](/docs/security/#reporting-a-vulnerability)).
+
+### Changed
+
+- **An Agent's browser no longer opens a debugging port.** Before, each Agent's Chrome listened
+  on a port of this computer that answered anyone: another user of the same computer could
+  attach to it and use its pages and logins. The daemon now drives the browser over a pipe, and
+  the one address it opens for that answers only to a secret that never leaves its memory
+  ([security](/docs/security/#who-can-reach-bazilion)).
+- The person menu says **Notify me on this device** where it said **Notify me on this
+  computer**. A browser that had desktop notifications on keeps them as they were: nothing of
+  it goes through a push service until you press **Also while Bazilion is closed** on the card
+  under **Setup → Access**.
+- `bazilion doctor` exits 1 when a scheduled backup failed.
+
+### Fixed
+
+- A backup that met a file it could not read (one in a Team folder that its owner may not read,
+  a folder removed while the archive was being made) could end the daemon. The backup now fails
+  and names the file; an archive that leaves a file out is never handed over as whole.
+
+### Limits
+
+- Notifications travel through the push service of the device's browser (Google, Apple or
+  Mozilla), encrypted for that one browser: the service sees that a message goes to it, when
+  and how large, and none of what it says
+  ([what leaves your computer](/docs/private-access/#what-leaves-your-computer)).
+- Not tried on a real phone or tablet: a notification was sent for real through Google's push
+  service to Chrome on a Mac. An iPhone, an iPad and an Android phone have not received one
+  yet, and neither Apple's nor Mozilla's push service was tried.
+- A browser that never used its push service before takes about half a minute to sign on to
+  it. A phone locked without a word is believed to be looking for up to 75 seconds: what is due
+  in that time arrives that much later.
+- No notification for failed schedules and background turns or for a new release, and no quiet
+  hours of Bazilion's own.
+- A scheduled archive holds the Team folders, so it can be large, and is plain unless you name
+  an age recipient. One file that cannot be read fails the backup. Two Bazilion homes must not
+  share one backup folder.
 
 ## Bazilion 0.70.1
 
@@ -530,64 +616,3 @@ and its runs are kept. To go back to 0.63.0, put that copy back first
   and only its exact value is taken out of output.
 - Scanned PDFs have no text, and there is no OCR. A transcription is not counted in Usage.
 - Helpers and waiting secret requests live in the daemon's memory: a restart stops them.
-
-## Bazilion 0.63.0
-
-Published **2026-11-27**. Upgrades keep your home: the daemon migrates the database when it starts,
-so a 0.62 home moves to 0.63 without a reset. Agents get better tools: commands that keep running,
-approvals that remember, search filters, a browser for checking web apps, questions in one card,
-recall across conversations and pictures from pictures. The embedded Pi engine moves to 1.6.1.
-See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.63.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.63.0`. The database schema changes (one new table, for remembered
-command rules). When it first starts, the daemon copies the database to `upgrades/` in the home,
-migrates it in one transaction and checks the result before it commits; a failed upgrade changes
-nothing. Homes from 0.26 on are upgraded. To go back to 0.62.0, put that copy back first
-([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Commands that keep running.** An Agent can start a dev server, a watcher or a long build in
-  the background. The daemon keeps it past the turn, the Agent reads its output, types into it or
-  stops it, and is woken when it ends. **Background jobs** in the Agent's panel and
-  `bazilion job list|show|stop` show them, with Stop.
-- **Approvals that remember.** **Always for this Agent** keeps a rule for the start of a dangerous
-  command, such as `git push`: on the card, in a terminal chat or on Telegram. The rules are on
-  the Tools page and in `bazilion approval rules`. **A review model first** lets a model you
-  choose allow or refuse each dangerous command, or pass it to you.
-- **File tools in Docker mode**, and `apply_patch`, which changes several files in one step.
-- **Search filters**: how recent, which sites, a country and a language. **Tavily** and **Exa**
-  join the search backends. A page longer than what `web_fetch` returns is saved whole for the
-  Agent to read on.
-- **A browser for checking web apps**: page errors, failed requests, the page's text, waiting,
-  a phone, dark mode, a locale or a time zone, screenshots of one element and PDFs. Files a page
-  downloads in an Agent's own browser are saved with its uploads.
-- **Questions in one card.** An Agent can ask several questions at once, a question can take
-  several choices, and it can ask you to do something only you can do, such as signing in: your
-  **Done** or **Can't** starts its next turn ([questions](/docs/questions/)).
-- **Quiet messages** between Agents, which wait in the inbox without starting a turn.
-- **Recall across conversations**: the Agent searches and reads its own earlier conversations.
-- **Pictures from pictures**: `image_generate` starts from pictures in the workspace or uploads,
-  and can make one in the background, waking the Agent to show it.
-- **Files in MCP tool results** reach the Agent: text as text, others saved with its uploads.
-
-### Changed and fixed
-
-- **Dangerous commands** on the Commands card is a choice: off, ask you, or a review model first.
-- With Pi 1.6.1, more temporary provider failures are retried, ChatGPT GPT-6 turns use the
-  Agent's reasoning level instead of medium, very long conversations load again, and MCP servers
-  that send request ids back as strings no longer time out.
-
-### Limits
-
-- A remembered rule covers one simple command: no chains, pipes or redirections.
-- A job still running at a restart wakes its Agent when the daemon comes back; an unanswered
-  request to do something, and a picture still being made, are lost on a restart.
-- SearXNG takes no dates or country, and the model's own search no dates or exclusions.
-- A sign-in in the Agent's own headless browser needs a visible window or your running Chrome.

@@ -37,7 +37,7 @@ pages of their own.
 
 The top bar has **Jump to** (Ctrl+K, or ⌘K on a Mac), then three places: **Attention**, with the
 number of open items, kept current on every page; **Manage**; and **Setup**. The person icon at the
-end holds the theme (the same as the computer, light or dark), desktop notifications and **Log
+end holds the theme (the same as the computer, light or dark), notifications on this device and **Log
 out**. The browser tab names the page and counts what waits for you, as in `(1) Quill · Launch —
 bazilion`.
 
@@ -170,12 +170,16 @@ conversation (a teammate's message, Telegram, a schedule, a follow-up) shows at 
 that turn runs, and flashes for a moment; if you had scrolled up, **New messages ↓** takes you
 down.
 
-**Notify me on this computer**, in the menu at the end of the top bar, turns on desktop
-notifications for this browser, after the browser asks you. When an Agent starts waiting for you
-and no Bazilion tab has the focus, a notification names the Agent and its question or command;
-clicking it opens the conversation. Browsers offer notifications on `https://` addresses and on
-this computer (`127.0.0.1`, `localhost`) only. If a browser blocks them for the site, the menu
-says so. They come with the live updates: while those are down, none are shown.
+**Notify me on this device**, in the menu at the end of the top bar, turns on notifications for
+this browser, after the browser asks you. When an Agent starts waiting for you, or ends a turn
+of a conversation with you, and no Bazilion page has the focus on any device, a notification
+names the Agent and its question, its command or the start of its reply; clicking it opens the
+conversation. They arrive also while Bazilion is closed, sent through the browser's push
+service ([phones and tablets](/docs/private-access/#notifications) says what that means, and
+lists the devices). Browsers offer notifications on `https://` addresses and on this computer
+(`127.0.0.1`, `localhost`) only. If a browser blocks them for the site, the menu says so. A
+browser without a push service is notified by an open tab instead, for what waits for you:
+these come with the live updates, so none are shown while those are down.
 
 When you are not at the computer, [Telegram](/docs/telegram/) reaches you: every question is
 posted in the Agent's topic, and a command still waiting for approval after half a minute too.
@@ -317,11 +321,13 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
 - **MCP** (`/config/mcp`): stdio and Streamable HTTP servers ([MCP](/docs/tools/#mcp-servers)).
 - **Telegram** (`/config/telegram`): Telegram credentials, preflight, pairing, the allowlist
   and Attention notifications ([Telegram](/docs/telegram/)).
-- **Access** (`/config/access`): device tokens and browser sessions.
+- **Access** (`/config/access`): device tokens, browser sessions and the devices that are
+  notified, with a test for each ([phones and tablets](/docs/private-access/#notifications)).
 - **System** (`/config/system`): first the version Bazilion runs and the newest release, with
   **Update now** when one is out ([upgrade](/docs/getting-started/#upgrade)); then the
-  installation's health, how Agents run commands, and **Download backup**, which saves an archive
-  of the home.
+  installation's health, how Agents run commands, and **Backup**: **Download backup** saves an
+  archive of the home, and a schedule has Bazilion make one by itself, every day or every week
+  ([backup](/docs/backup-recovery/#on-a-schedule)).
 
 ![Setup, Models: six chat models with their size, price and who uses them, the image model, and three providers that each say when they were last tested.](/screenshots/models.webp)
 
