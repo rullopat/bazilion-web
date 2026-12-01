@@ -1,11 +1,73 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.71.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.71.1 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.71.1
+
+Published **2026-12-01**. Bazilion can be opened on a phone however it was installed: the address
+other devices use is now a setting, and the computer Bazilion runs on keeps its own address beside
+it. The "Bazilion was updated" notice no longer comes back after the reload, and what comes in
+through Tailscale Funnel is refused. The embedded Pi engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.71.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.71.1`. The database does not change
+([upgrading](/docs/getting-started/#upgrade)).
+
+### Fixed
+
+- **The address other devices open Bazilion at is a setting.** Reaching Bazilion from a phone
+  through Tailscale Serve needed `BAZILION_PUBLIC_ORIGIN` in the environment Bazilion was started
+  in, which the Bazilion app on macOS and the Linux service cannot be given: after the installer
+  there was no way to open Bazilion on a phone. The address is now saved under **Setup →
+  Access**, **From other devices**, or with `bazilion config set BAZILION_PUBLIC_ORIGIN
+  https://<name>.ts.net`, and holds from the next request, with nothing restarted. The variable
+  still works, and wins ([private access](/docs/private-access/#set-up)).
+- **This computer keeps its own address.** Once the address for other devices was set,
+  `http://127.0.0.1:4322` answered "not found", so `bazilion open` and the Bazilion app stopped
+  working on the computer Bazilion runs on. Both addresses now answer, each with sessions of its
+  own.
+- **"Bazilion was updated. Reload" came back after the reload.** After an update, a page that had
+  been reloaded, and so ran the new release, was told to reload again whenever it showed a saved
+  file it had shown before the update, for up to an hour, and reloading changed nothing. The
+  browser keeps the start of a saved file for an hour, and the page read in that kept answer
+  which release had sent it.
+- `bazilion login --server http://127.0.0.1:4321` was refused on a home that has an address for
+  other devices.
+- Under **Setup → Access**, a device whose push service answered while the page was refreshing
+  its list stayed off the list until the page was loaded again.
+
+### Changed
+
+- A device that reaches Bazilion at a name it does not answer at is told so, and where to set the
+  address, where it read "loopback development only" or "not found".
+- **Nothing that came in through Tailscale Funnel is answered.** Funnel opens the address Serve
+  gives Bazilion to the whole internet, which this guide always said not to use. Bazilion now
+  refuses it at every address, signed in or not.
+- **What a proxy passed on is not answered at `127.0.0.1`.** A request that names this computer
+  and carries a proxy's headers (`X-Forwarded-For`, `-Host`, `-Proto`, `Forwarded`) is refused:
+  Tailscale Serve puts them on everything it forwards, and that is how Bazilion tells another
+  device from its own computer. A tunnel that rewrites the host to `127.0.0.1` and adds those
+  headers no longer reaches Bazilion; give Bazilion the tunnel's HTTPS address instead.
+
+### Limits
+
+- **Not tried through Tailscale itself.** The two addresses were tried in a browser through a
+  stand-in that forwards as Tailscale Serve does (the same headers, HTTPS under another name).
+  A real tailnet, and a real phone, have not been tried by us yet.
 
 ## Bazilion 0.71.0
 
@@ -564,55 +626,3 @@ copy back first ([upgrading](/docs/getting-started/#upgrade)).
 - What is made is saved like any result, at most 25 MiB a file; making, speaking and transcribing
   are not counted in Usage.
 - A canvas has no network, so it cannot load libraries from a CDN.
-
-## Bazilion 0.64.0
-
-Published **2026-11-27**. Agents set their own schedules, ask for secrets without seeing them,
-read pictures, PDFs and voice notes, and split work among helpers. The embedded Pi engine stays at
-1.6.1. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.64.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.64.0`. The database schema changes (schedules gain a one-time kind,
-the conversation they run in and who set them). As with 0.63.0, the daemon copies the database to
-`upgrades/` in the home when it first starts, then migrates it in one transaction; every schedule
-and its runs are kept. To go back to 0.63.0, put that copy back first
-([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Schedules an Agent sets.** Ask "remind me on Friday at nine" or "check the deploy again in two
-  hours", in chat or on Telegram, and the Agent sets the schedule itself: once, every few minutes
-  or a cron expression. It runs in the conversation it was set in. Schedules can now run
-  **once**, and you can **change** any schedule; the ones an Agent set are marked with its name
-  ([schedules](/docs/operations/#schedules)).
-- **Secrets an Agent asks for.** When an Agent needs a token, it asks for it by name and you type
-  it into a masked field (on Telegram, a link to it; in a terminal,
-  `bazilion agent secret set`). The Agent never sees the value: its commands get it as an
-  environment variable, and `web_fetch` sends it only to the hosts you allowed. Each Agent has a
-  **Secrets** sheet ([questions](/docs/questions/#secrets-an-agent-asks-for)).
-- **Pictures, PDFs and voice notes.** `view_image` shows the Agent several pictures at once, from
-  files, the web or its saved results; `pdf_read` reads a PDF page by page. With a model chosen
-  under **Transcription** on **Setup → Models**, voice notes and audio you send are turned into
-  words before the turn ([files in and out](/docs/tools/#files-in-and-out)).
-- **Helpers.** An Agent can run copies of itself on separate tasks at once and wait for their
-  answers, which keeps each task's pages out of its own context. Each helper works in a
-  conversation of its own, listed on the Agent's **Helpers** sheet with **Stop**
-  ([tools](/docs/tools/#helpers)).
-
-### Changed
-
-- Tool output reaches the model and the transcript with secrets and Bazilion's own credentials
-  taken out, not only what the chat shows.
-- `web_fetch` takes request headers, for APIs that need a key.
-
-### Limits
-
-- A secret is kept out of the conversation, not sandboxed: a command can still send it elsewhere,
-  and only its exact value is taken out of output.
-- Scanned PDFs have no text, and there is no OCR. A transcription is not counted in Usage.
-- Helpers and waiting secret requests live in the daemon's memory: a restart stops them.

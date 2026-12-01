@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.71.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.71.1 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -165,6 +165,7 @@ The settings you are most likely to change:
 | `BROWSER_ATTACH` | `false` | `true` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
 | `BAZILION_UPDATE_CHECK` | `true` | `false` stops the daily look for a newer release ([upgrade](/docs/getting-started/#upgrade)) |
 | `BACKUP_SCHEDULE` | `off` | `daily` or `weekly`: Bazilion backs itself up into `BACKUP_DIR`, keeps `BACKUP_KEEP` archives (7) and encrypts them to `BACKUP_RECIPIENT` when one is named ([backup](/docs/backup-recovery/#on-a-schedule)) |
+| `BAZILION_PUBLIC_ORIGIN` | none | the HTTPS address other devices open Bazilion at, through Tailscale Serve ([private access](/docs/private-access/#set-up)) |
 
 Read only from the process environment:
 
@@ -173,7 +174,6 @@ Read only from the process environment:
 | `BAZILION_HOME` | the home directory (default `~/.bazilion`) |
 | `HOST`, `PORT` | the daemon listener (default `127.0.0.1:4321`) |
 | `WEB_HOST`, `WEB_PORT` | the web UI listener when run as its own service (default `127.0.0.1:4322`) |
-| `BAZILION_PUBLIC_ORIGIN` | the [private gateway](/docs/private-access/) origin |
 | `BAZILION_SCHEDULER=off` | no triggers or inbox wakes |
 | `BAZILION_SCHEDULER_TICK_MS` | the scheduler tick (default 5000) |
 | `BAZILION_SERVER`, `BAZILION_TOKEN` | point the CLI at another daemon |
