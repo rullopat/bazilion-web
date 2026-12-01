@@ -13,9 +13,9 @@ Questions and commands waiting for approval are not posted here: they go to the 
 [notified](/docs/private-access/#notifications) of them while no Bazilion page has the focus,
 also while Bazilion is closed.
 
-Each new open item of a selected kind is sent once, with its title, Agent and Team. When the web UI
-is published at `BAZILION_PUBLIC_ORIGIN` the notice links to the item; otherwise open
-**Attention** in the web UI. A notice resolves nothing.
+Each new open item of a selected kind is sent once, with its title, Agent and Team. When Bazilion
+has an address for other devices ([private access](/docs/private-access/)) the notice links to the
+item; otherwise open **Attention** in the web UI. A notice resolves nothing.
 
 ## Failed background turns
 
