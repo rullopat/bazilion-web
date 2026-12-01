@@ -1,11 +1,52 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.71.1 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.71.2 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.71.2
+
+Published **2026-12-01**. Your running Chrome asks you to allow Bazilion once, not every time an
+Agent starts browsing again. The embedded Pi engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.71.2).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.71.2`. The database does not change
+([upgrading](/docs/getting-started/#upgrade)).
+
+### Fixed
+
+- **Chrome asked again each time an Agent started browsing after a pause.** Chrome asks you to
+  allow every new connection to your running Chrome and keeps no answer, and Bazilion let go of
+  its connection whenever no Agent had used the browser for a while (15 minutes by default).
+  Bazilion now keeps the connection you allowed until Chrome quits, Bazilion stops (an update
+  restarts it) or another browser is set, so Chrome asks once after each start of either
+  ([your running browser](/docs/tools/#your-running-browser)).
+
+### Changed
+
+- Chrome's "controlled by automated test software" banner stays while the connection is open,
+  which is now as long as Chrome and Bazilion both run after you allowed it.
+- After that first **Allow**, Agents work in your Chrome without Chrome asking again. Bazilion
+  still asks you before a conversation moves to your Chrome, unless your Chrome is the default.
+
+### Limits
+
+- **Not tried with Chrome's own dialog.** The tests count the connections that reach a browser
+  started with a debugging port, which never asks. Chrome's dialog on your own profile has not
+  been tried by us yet.
+- A connection that stops answering is kept until Chrome or Bazilion restarts.
 
 ## Bazilion 0.71.1
 
@@ -575,54 +616,3 @@ with the browser: a tab still running 0.65.0 cannot tell you yet.
   the message field.
 - **The list's handles show.** The edge that resizes the list is a faint line with a grip at its
   middle, and a Team or Agent row you point at shows a grip, to drag it into place.
-
-## Bazilion 0.65.0
-
-Published **2026-11-27**. Agents make videos, music and sound, speak and hear, and work in the
-workspace with you; the list on the left takes your order and width, and what arrives from
-elsewhere shows at once. The embedded Pi engine stays at 1.6.1. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.65.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.65.0`. The database schema changes (Teams and Agents get a place in
-the list, numbered in the order they had). The daemon copies the database to `upgrades/` in the
-home when it first starts, then migrates it in one transaction. To go back to 0.64.0, put that
-copy back first ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Videos, music and sound.** Choose a model on the new **Video** and **Music and sound** cards
-  (Grok Imagine Video, Gemini Omni Flash, MiniMax H3; ElevenLabs, Lyria) and Agents make short
-  clips from a prompt or a picture, songs, jingles and sound effects. They play in the chat and
-  under Files, and go to Telegram. ElevenLabs is a new account for media only
-  ([video and sound](/docs/tools/#video-and-sound)).
-- **Speech, both ways.** A **Speech** card with the provider's voices and a sample; `speak`;
-  **Read aloud** on every Agent message; voice notes on Telegram answered by voice. With a
-  Transcription model, dictation in the composer and `transcribe` for recordings, now through
-  Gemini, xAI, Groq, Mistral and ElevenLabs besides OpenAI ([speech](/docs/tools/#speech)).
-- **The Agent in the workspace.** It opens the Changes or Files tab, a view or its schedules for
-  you, switches the theme when asked, keeps one progress card per long task (one edited message
-  on Telegram), and shows small HTML pages and SVG drawings in the chat in a sealed frame
-  ([web interface](/docs/web-interface/#the-conversation)).
-- **The list in your order and width.** Drag Teams and Agents, or Move up and Move down; the order
-  is kept for every browser and the CLI (`bazilion team order`, `agent order`). Drag the list's
-  edge to resize it ([the list](/docs/web-interface/#the-list)).
-
-### Changed
-
-- What a teammate, Telegram, a schedule or a follow-up adds to the open conversation shows at
-  once and flashes for a moment, instead of waiting behind **Show it**. A teammate's message shows
-  open, with who wrote it.
-
-### Limits
-
-- Not offered because their providers shut them down: OpenAI's Sora and speech endpoint, and Veo
-  on the Gemini API.
-- What is made is saved like any result, at most 25 MiB a file; making, speaking and transcribing
-  are not counted in Usage.
-- A canvas has no network, so it cannot load libraries from a CDN.
