@@ -36,7 +36,7 @@ command for this computer:
 ![The From other devices card on a Mac: the Tailscale command to run, and the address it printed, saved.](/screenshots/access.webp)
 
 On a Mac with Tailscale's app, the command starts with the app's own path, as above; on Linux it
-is `tailscale serve …`. Your computer keeps opening Bazilion at `http://127.0.0.1:4322` as before.
+is `tailscale serve …`. Your computer keeps opening Bazilion at `http://127.0.0.1:22945` as before.
 
 ## 4. A token for the phone
 

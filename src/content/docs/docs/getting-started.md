@@ -73,12 +73,18 @@ npm install -g bazilion
 bazilion dashboard
 ```
 
-`bazilion dashboard` starts the daemon on `127.0.0.1:4321` and the web UI on `127.0.0.1:4322`,
+`bazilion dashboard` starts the daemon on `127.0.0.1:22946` and the web UI on `127.0.0.1:22945`,
 and opens your browser, signed in (`--no-open` skips that). On a Mac, `bazilion app install`
 gives this install the Bazilion app and runs it in the background; on Linux,
 `bazilion service install` runs it in the background. On first start the daemon
 creates `~/.bazilion` (or `$BAZILION_HOME`) with its database and a bootstrap token in
 `auth.json`. `bazilion serve` starts only the daemon.
+
+Bazilion listens on this computer only, on ports that developer tools leave alone: 22945 for the
+web UI and 22946 for the daemon (4322 and 4321 before 0.73.0). `--port` and `--daemon-port` choose
+others, and the app and the service keep the ones you chose. An app or a service installed before
+0.73.0 moves to the new ports when it is installed again: `bazilion app install`,
+`bazilion service install`, or the installer.
 
 ## Sign in and connect a provider
 
@@ -166,7 +172,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.72.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.73.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -235,7 +241,7 @@ git clone https://github.com/rullopat/bazilion && cd bazilion
 mise install                                  # Node 26.12.1 and pnpm 12.15.0 from mise.toml
 pnpm install
 pnpm tsx apps/cli/src/index.ts serve          # the daemon from source, no build step
-cd apps/web && pnpm dev                       # the web UI on http://127.0.0.1:4322
+cd apps/web && pnpm dev                       # the web UI on http://127.0.0.1:22945
 ```
 
 From a checkout every `bazilion <cmd>` is `pnpm tsx apps/cli/src/index.ts <cmd>`. After switching
