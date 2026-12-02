@@ -28,7 +28,25 @@ const url = new URL(path, 'https://bazilion.com').href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/baziu.svg" />
-    <meta name="theme-color" content="#F5F0E8" />
+    <meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2A241F" media="(prefers-color-scheme: dark)" />
+    <!-- Before the page draws: the theme the docs' picker saved, else this computer's (as the
+         docs choose it), and again when this computer's changes while nothing is saved. -->
+    <script is:inline>
+      (() => {
+        const light = window.matchMedia('(prefers-color-scheme: light)');
+        const apply = () => {
+          let saved = null;
+          try {
+            saved = localStorage.getItem('starlight-theme');
+          } catch {}
+          const theme = saved === 'light' || saved === 'dark' ? saved : light.matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+        };
+        apply();
+        light.addEventListener('change', apply);
+      })();
+    </script>
 
     <title>{title}</title>
     <meta name="description" content={description} />
