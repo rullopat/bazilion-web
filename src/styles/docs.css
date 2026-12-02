@@ -13,18 +13,18 @@
 ------------------------------------------------------------------ */
 
 :root {
-  /* brand palette (mirrors src/styles/global.css) */
-  --bz-cream: #f5f0e8;
+  /* brand palette: the app's light theme (apps/web/src/styles.css :root), as global.css */
+  --bz-cream: #f4f1eb;
   --bz-ivory: #faf8f4;
-  --bz-frost: #e8e2d8;
-  --bz-fawn: #d4cab8;
-  --bz-chocolate: #3d2b1f;
-  --bz-charcoal: #2a1f16;
-  --bz-mocha: #7a6555;
-  --bz-mocha-light: #9e8e7e;
-  --bz-sapphire: #4a7c9b;
-  --bz-sapphire-deep: #3a6580;
-  --bz-sapphire-light: #6ba3c2;
+  --bz-frost: #ded7cd;
+  --bz-fawn: #c9beb1;
+  --bz-chocolate: #342820;
+  --bz-charcoal: #241c16;
+  --bz-mocha: #6f6054;
+  --bz-mocha-light: #776a60;
+  --bz-sapphire: #356e8f;
+  --bz-sapphire-deep: #2f617d;
+  --bz-sapphire-light: #72a9c5;
   --bz-rose: #c4878a;
   --bz-snow: #ffffff;
 
@@ -43,90 +43,104 @@
   --bz-radius: 14px;
 }
 
-/* ---------- DARK theme (default): warm chocolate paper ---------- */
+/* ---------- DARK theme (Starlight's default): the app's dark theme ----------
+   Bazilion's :root.dark in apps/web/src/styles.css: page #2a241f, cards #37302a, borders
+   #4b4038, text #f5f0e8 and #cfc1b4, sapphire #8cc3de. */
 :root {
-  --sl-color-white: #faf6ef;
-  --sl-color-gray-1: #ece3d6;
-  --sl-color-gray-2: #ddd2c2;
-  --sl-color-gray-3: #b6a593;
-  --sl-color-gray-4: #8a7866;
-  --sl-color-gray-5: #574739;
-  --sl-color-gray-6: #352720;
-  --sl-color-black: #211810;
+  color-scheme: dark;
+  --bz-dk-page: #2a241f;
+  --bz-dk-muted: #302923;
+  --bz-dk-card: #37302a;
+  --bz-dk-border: #4b4038;
+  --bz-dk-sapphire: #8cc3de;
+  --bz-dk-sapphire-light: #acd5e8;
+  --bz-dk-rose: #d89a9d;
+  --bz-dk-ink: #f5f0e8;
 
-  --sl-color-accent-low: color-mix(in srgb, var(--bz-sapphire) 22%, var(--bz-charcoal));
-  --sl-color-accent: var(--bz-sapphire-light);
-  --sl-color-accent-high: color-mix(in srgb, var(--bz-sapphire-light) 35%, var(--bz-ivory));
+  --sl-color-white: #faf8f4; /* highest-contrast text (headings) */
+  --sl-color-gray-1: #f5f0e8;
+  --sl-color-gray-2: #d6c7b6;
+  --sl-color-gray-3: #cfc1b4;
+  --sl-color-gray-4: #8a7a6c;
+  --sl-color-gray-5: #4b4038;
+  --sl-color-gray-6: #37302a;
+  --sl-color-black: #2a241f;
 
-  --sl-color-text: #e6dccd;
-  --sl-color-text-accent: color-mix(in srgb, var(--bz-sapphire-light) 75%, var(--bz-ivory));
-  --sl-color-text-invert: var(--bz-charcoal);
-  --sl-color-bg: #211810;
-  --sl-color-bg-nav: #211810;
-  --sl-color-bg-sidebar: #211810;
-  --sl-color-bg-inline-code: #352720;
-  --sl-color-bg-accent: var(--bz-sapphire-light);
+  --sl-color-accent-low: color-mix(in srgb, #7bb4d2 18%, var(--bz-dk-page));
+  --sl-color-accent: var(--bz-dk-sapphire);
+  --sl-color-accent-high: var(--bz-dk-sapphire-light);
 
-  --sl-color-hairline: #352720;
-  --sl-color-hairline-light: #3d2b1f;
-  --sl-color-hairline-shade: #2a1f16;
+  --sl-color-text: var(--bz-dk-ink);
+  --sl-color-text-accent: var(--bz-dk-sapphire);
+  --sl-color-text-invert: #0f0a07;
+  --sl-color-bg: var(--bz-dk-page);
+  --sl-color-bg-nav: var(--bz-dk-page);
+  --sl-color-bg-sidebar: var(--bz-dk-page);
+  --sl-color-bg-inline-code: var(--bz-dk-card);
+  --sl-color-bg-accent: var(--bz-dk-sapphire);
+
+  --sl-color-hairline: var(--bz-dk-border);
+  --sl-color-hairline-light: var(--bz-dk-border);
+  --sl-color-hairline-shade: var(--bz-dk-muted);
 
   /* aside / badge scales, kept inside the palette */
-  --sl-color-blue-low: color-mix(in srgb, var(--bz-sapphire) 22%, var(--bz-charcoal));
-  --sl-color-blue: var(--bz-sapphire-light);
-  --sl-color-blue-high: color-mix(in srgb, var(--bz-sapphire-light) 40%, var(--bz-ivory));
+  --sl-color-blue-low: color-mix(in srgb, #7bb4d2 18%, var(--bz-dk-page));
+  --sl-color-blue: var(--bz-dk-sapphire);
+  --sl-color-blue-high: var(--bz-dk-sapphire-light);
   --sl-color-purple-low: var(--sl-color-blue-low);
   --sl-color-purple: var(--sl-color-blue);
   --sl-color-purple-high: var(--sl-color-blue-high);
   --sl-color-green-low: var(--sl-color-blue-low);
   --sl-color-green: var(--sl-color-blue);
   --sl-color-green-high: var(--sl-color-blue-high);
-  --sl-color-orange-low: color-mix(in srgb, var(--bz-rose) 18%, var(--bz-charcoal));
-  --sl-color-orange: var(--bz-rose);
-  --sl-color-orange-high: color-mix(in srgb, var(--bz-rose) 45%, var(--bz-ivory));
-  --sl-color-red-low: color-mix(in srgb, var(--bz-rose) 26%, var(--bz-charcoal));
-  --sl-color-red: var(--bz-rose);
-  --sl-color-red-high: color-mix(in srgb, var(--bz-rose) 35%, var(--bz-ivory));
+  --sl-color-orange-low: color-mix(in srgb, var(--bz-dk-rose) 16%, var(--bz-dk-page));
+  --sl-color-orange: var(--bz-dk-rose);
+  --sl-color-orange-high: color-mix(in srgb, var(--bz-dk-rose) 45%, var(--bz-dk-ink));
+  --sl-color-red-low: color-mix(in srgb, var(--bz-dk-rose) 22%, var(--bz-dk-page));
+  --sl-color-red: var(--bz-dk-rose);
+  --sl-color-red-high: color-mix(in srgb, var(--bz-dk-rose) 35%, var(--bz-dk-ink));
 
-  --bz-card-bg: color-mix(in srgb, var(--bz-chocolate) 55%, #211810);
-  --bz-card-border: #3d2b1f;
-  --bz-current-bg: color-mix(in srgb, var(--bz-sapphire) 24%, #211810);
-  --bz-current-text: color-mix(in srgb, var(--bz-sapphire-light) 70%, var(--bz-ivory));
-  --bz-heading: var(--bz-cream);
+  --bz-card-bg: var(--bz-dk-card);
+  --bz-card-border: var(--bz-dk-border);
+  --bz-current-bg: color-mix(in srgb, #7bb4d2 18%, var(--bz-dk-page));
+  --bz-current-text: var(--bz-dk-sapphire-light);
+  --bz-heading: #faf8f4;
+  --bz-scrollbar-thumb: #6f6053;
 }
 
-/* ---------- LIGHT theme: the cream homepage look ---------- */
+/* ---------- LIGHT theme: the app's light theme ---------- */
 :root[data-theme='light'] {
-  --sl-color-white: #2a1f16; /* highest-contrast text (headings) */
-  --sl-color-gray-1: #3d2b1f;
-  --sl-color-gray-2: #3d2b1f;
-  --sl-color-gray-3: #7a6555;
-  --sl-color-gray-4: #9e8e7e;
-  --sl-color-gray-5: #c9bca9;
-  --sl-color-gray-6: #e8e2d8;
-  --sl-color-gray-7: #f0eae0;
-  --sl-color-black: #f5f0e8;
+  color-scheme: light;
+  --sl-color-white: var(--bz-charcoal); /* highest-contrast text (headings) */
+  --sl-color-gray-1: var(--bz-chocolate);
+  --sl-color-gray-2: var(--bz-chocolate);
+  --sl-color-gray-3: var(--bz-mocha);
+  --sl-color-gray-4: var(--bz-mocha-light);
+  --sl-color-gray-5: var(--bz-fawn);
+  --sl-color-gray-6: var(--bz-frost);
+  --sl-color-gray-7: #ebe6de;
+  --sl-color-black: var(--bz-cream);
 
-  --sl-color-accent-low: color-mix(in srgb, var(--bz-sapphire) 14%, var(--bz-ivory));
+  --sl-color-accent-low: color-mix(in srgb, var(--bz-sapphire) 12%, var(--bz-ivory));
   --sl-color-accent: var(--bz-sapphire);
-  --sl-color-accent-high: color-mix(in srgb, var(--bz-sapphire-deep) 70%, var(--bz-charcoal));
+  --sl-color-accent-high: var(--bz-sapphire-deep);
 
-  --sl-color-text: #3d2b1f;
-  --sl-color-text-accent: #3a6580;
+  --sl-color-text: var(--bz-chocolate);
+  --sl-color-text-accent: var(--bz-sapphire-deep);
   --sl-color-text-invert: var(--bz-snow);
-  --sl-color-bg: #f5f0e8; /* cream paper */
-  --sl-color-bg-nav: #f5f0e8;
-  --sl-color-bg-sidebar: #f5f0e8;
-  --sl-color-bg-inline-code: #e8e2d8;
-  --sl-color-bg-accent: #3a6580;
+  --sl-color-bg: var(--bz-cream); /* cream paper */
+  --sl-color-bg-nav: var(--bz-cream);
+  --sl-color-bg-sidebar: var(--bz-cream);
+  --sl-color-bg-inline-code: #ebe6de;
+  --sl-color-bg-accent: var(--bz-sapphire-deep);
 
-  --sl-color-hairline: #e1d8cb;
-  --sl-color-hairline-light: #e1d8cb;
-  --sl-color-hairline-shade: #ece5da;
+  --sl-color-hairline: var(--bz-frost);
+  --sl-color-hairline-light: var(--bz-frost);
+  --sl-color-hairline-shade: #ebe6de;
 
   --sl-color-blue-low: color-mix(in srgb, var(--bz-sapphire) 10%, var(--bz-ivory));
   --sl-color-blue: var(--bz-sapphire);
-  --sl-color-blue-high: color-mix(in srgb, var(--bz-sapphire-deep) 80%, var(--bz-charcoal));
+  --sl-color-blue-high: var(--bz-sapphire-deep);
   --sl-color-purple-low: var(--sl-color-blue-low);
   --sl-color-purple: var(--sl-color-blue);
   --sl-color-purple-high: var(--sl-color-blue-high);
@@ -140,12 +154,16 @@
   --sl-color-red: var(--bz-rose);
   --sl-color-red-high: color-mix(in srgb, var(--bz-rose) 40%, var(--bz-charcoal));
 
-  --bz-card-bg: color-mix(in srgb, var(--bz-ivory) 60%, var(--bz-snow));
-  --bz-card-border: #e1d8cb;
+  --bz-card-bg: var(--bz-snow);
+  --bz-card-border: var(--bz-frost);
   --bz-current-bg: color-mix(in srgb, var(--bz-sapphire) 12%, var(--bz-ivory));
   --bz-current-text: var(--bz-sapphire-deep);
   --bz-heading: var(--bz-charcoal);
+  --bz-scrollbar-thumb: var(--bz-fawn);
 }
+
+/* Scrollbars in the theme's colours, as in the app. */
+html { scrollbar-color: var(--bz-scrollbar-thumb) transparent; }
 
 /* ---------- typography ---------- */
 .sl-markdown-content :is(h1, h2, h3, h4),
@@ -198,7 +216,7 @@ h1#_top {
 }
 
 ::selection {
-  background: rgba(74, 124, 155, 0.2);
+  background: rgba(53, 110, 143, 0.2);
   color: var(--sl-color-text-accent);
 }
 

@@ -3,32 +3,46 @@
    Neva Masquerade palette, transplanted from apps/web/src/styles.css.
    Cream paper and chocolate ink; sapphire is the cat's eye colour and is
    kept for links, focus and the "i" of the wordmark; rose is kept for
-   the memorial. The one dark moment on the page is the terminal band.
+   the memorial. The light and dark themes are the app's own (its
+   :root and :root.dark), so the site and Bazilion look alike in either.
+   The terminal band and the code boxes are dark in both (--night-*).
 ------------------------------------------------------------------ */
 
 :root {
-  --cream:           #F5F0E8;
+  color-scheme: light;
+  --cream:           #F4F1EB;
   --ivory:           #FAF8F4;
-  --frost:           #E8E2D8;
-  --fawn:            #D4CAB8;
-  --chocolate:       #3D2B1F;
-  --charcoal:        #2A1F16;
-  --mocha:           #7A6555;
-  --mocha-light:     #9E8E7E;
-  --sapphire:        #4A7C9B;
-  --sapphire-deep:   #3A6580;
-  --sapphire-light:  #6BA3C2;
-  --sapphire-glow:   rgba(74, 124, 155, 0.12);
+  --frost:           #DED7CD;
+  --fawn:            #C9BEB1;
+  --chocolate:       #342820;
+  --charcoal:        #241C16;
+  --mocha:           #6F6054;
+  --mocha-light:     #776A60;
+  --sapphire:        #356E8F;
+  --sapphire-deep:   #2F617D;
+  --sapphire-light:  #72A9C5;
+  --sapphire-glow:   rgba(53, 110, 143, 0.12);
   --rose:            #C4878A;
   --snow:            #FFFFFF;
+
+  /* the terminal band and the code boxes: the same in both themes */
+  --night:           #241C16;
+  --night-band:      #342820;
+  --night-ink:       #F4F1EB;
+  --night-snow:      #FFFFFF;
+  --night-frost:     #DED7CD;
+  --night-fawn:      #C9BEB1;
+  --night-muted:     #A89789;
+  --night-accent:    #8CC3DE;
+  --scrollbar-thumb: #C9BEB1;
 
   /* derived tints and shades — no new hues */
   --line:            color-mix(in srgb, var(--fawn) 70%, var(--frost));
   --paper-raised:    color-mix(in srgb, var(--ivory) 60%, var(--snow));
   --ink-soft:        color-mix(in srgb, var(--chocolate) 78%, var(--mocha));
   --sapphire-tint:   color-mix(in srgb, var(--sapphire) 10%, var(--ivory));
-  --night-line:      color-mix(in srgb, var(--fawn) 14%, var(--charcoal));
-  --night-text:      color-mix(in srgb, var(--fawn) 82%, var(--charcoal));
+  --night-line:      color-mix(in srgb, var(--night-fawn) 14%, var(--night));
+  --night-text:      color-mix(in srgb, var(--night-fawn) 82%, var(--night));
 
   --font-display: 'DM Serif Display', 'Hoefler Text', Georgia, serif;
   --font-body:    'DM Sans', 'Helvetica Neue', system-ui, sans-serif;
@@ -47,6 +61,34 @@
   --shadow-lg: 0 24px 60px -28px rgba(42, 31, 22, 0.35);
 }
 
+/* The app's dark theme. data-theme is set before the page draws (Site.astro): the choice saved
+   with the docs' theme picker, else this computer's. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cream:           #2A241F;
+  --ivory:           #302923;
+  --frost:           #4B4038;
+  --fawn:            #6F6053;
+  --chocolate:       #F5F0E8;
+  --charcoal:        #FAF8F4;
+  --mocha:           #D6C7B6;
+  --mocha-light:     #C2B3A6;
+  --sapphire:        #8CC3DE;
+  --sapphire-deep:   #7AB3CF;
+  --sapphire-light:  #ACD5E8;
+  --sapphire-glow:   rgba(123, 180, 210, 0.18);
+  --rose:            #D89A9D;
+  --snow:            #37302A;
+  --scrollbar-thumb: #6F6053;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px -28px rgba(0, 0, 0, 0.6);
+}
+/* What is drawn for one theme only (the workspace picture). */
+:root:not([data-theme='dark']) .theme-dark-only,
+:root[data-theme='dark'] .theme-light-only { display: none; }
+
 /* ---------- reset (light) ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -64,6 +106,7 @@ html {
   background: var(--cream);
   color: var(--chocolate);
   scrollbar-gutter: stable;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
 }
 body {
   font-family: var(--font-body);
@@ -350,7 +393,7 @@ code {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  background: var(--charcoal);
+  background: var(--night);
   border-radius: var(--radius-md);
   padding: 0.5rem 0.5rem 0.5rem 1.1rem;
   box-shadow: var(--shadow-md);
@@ -360,19 +403,19 @@ code {
   min-width: 0;
   background: none;
   padding: 0.45rem 0;
-  color: var(--cream);
+  color: var(--night-ink);
   font-size: 0.92rem;
   white-space: nowrap;
   overflow-x: auto;
   overflow-wrap: normal;
   scrollbar-width: none;
 }
-.cmd__prompt { color: var(--mocha-light); user-select: none; }
+.cmd__prompt { color: var(--night-muted); user-select: none; }
 .cmd__copy {
   flex: none;
   border: 1px solid var(--night-line);
-  background: color-mix(in srgb, var(--snow) 6%, var(--charcoal));
-  color: var(--cream);
+  background: color-mix(in srgb, var(--night-snow) 6%, var(--night));
+  color: var(--night-ink);
   font-size: 0.82rem;
   font-weight: 500;
   padding: 0.4rem 0.8rem;
@@ -380,12 +423,12 @@ code {
   cursor: pointer;
   transition: background .2s ease;
 }
-.cmd__copy:hover { background: color-mix(in srgb, var(--snow) 14%, var(--charcoal)); }
-.cmd__copy:focus-visible { outline-color: var(--sapphire-light); }
+.cmd__copy:hover { background: color-mix(in srgb, var(--night-snow) 14%, var(--night)); }
+.cmd__copy:focus-visible { outline-color: var(--night-accent); }
 
 /* The hero's install box: curl or npm, and the release they install. */
 .term {
-  background: var(--charcoal);
+  background: var(--night);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-md);
 }
@@ -408,36 +451,36 @@ code {
 .term__tab {
   padding: 0.2rem 0.7rem;
   border-radius: 999px;
-  color: var(--mocha-light);
+  color: var(--night-muted);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   cursor: pointer;
   transition: background .2s ease, color .2s ease;
 }
-.term__tab:hover { color: var(--cream); }
+.term__tab:hover { color: var(--night-ink); }
 #hero-curl:checked ~ .term__head label[for="hero-curl"],
 #hero-npm:checked ~ .term__head label[for="hero-npm"] {
-  background: color-mix(in srgb, var(--snow) 12%, var(--charcoal));
-  color: var(--cream);
+  background: color-mix(in srgb, var(--night-snow) 12%, var(--night));
+  color: var(--night-ink);
 }
 #hero-curl:focus-visible ~ .term__head label[for="hero-curl"],
 #hero-npm:focus-visible ~ .term__head label[for="hero-npm"] {
-  outline: 2px solid var(--sapphire-light);
+  outline: 2px solid var(--night-accent);
   outline-offset: 1px;
 }
 .hero__release {
-  color: var(--mocha-light);
+  color: var(--night-muted);
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--mocha-light) 45%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--night-muted) 45%, transparent);
   text-underline-offset: 3px;
   padding: 0.2rem 0.35rem;
   border-radius: 6px;
 }
-.hero__release:hover { color: var(--cream); text-decoration-color: currentColor; }
-.hero__release:focus-visible { outline-color: var(--sapphire-light); }
+.hero__release:hover { color: var(--night-ink); text-decoration-color: currentColor; }
+.hero__release:focus-visible { outline-color: var(--night-accent); }
 .term .cmd { background: none; box-shadow: none; border-radius: 0 0 var(--radius-md) var(--radius-md); }
 .term__panel { display: none; }
 #hero-curl:checked ~ .term__panel--curl,
@@ -834,8 +877,8 @@ code {
 
 /* ---------- terminal band ---------- */
 .session {
-  background: var(--chocolate);
-  color: var(--frost);
+  background: var(--night-band);
+  color: var(--night-frost);
   padding: var(--section-space) 0;
 }
 .session__inner {
@@ -849,7 +892,7 @@ code {
   gap: 1.25rem 4rem;
   align-items: end;
 }
-.session .section__title { color: var(--cream); max-width: 15ch; }
+.session .section__title { color: var(--night-ink); max-width: 15ch; }
 .session__notes p {
   color: var(--night-text);
   max-width: 46ch;
@@ -863,13 +906,13 @@ code {
   text-underline-offset: 4px;
   text-decoration-thickness: 1px;
 }
-.session .text-link { color: var(--sapphire-light); }
-.session .text-link:hover { color: var(--cream); }
-.session :focus-visible { outline-color: var(--sapphire-light); }
+.session .text-link { color: var(--night-accent); }
+.session .text-link:hover { color: var(--night-ink); }
+.session :focus-visible { outline-color: var(--night-accent); }
 
 .terminal {
   min-width: 0;
-  background: var(--charcoal);
+  background: var(--night);
   border-radius: var(--radius-lg);
   box-shadow:
     0 0 0 1px var(--night-line),
@@ -896,7 +939,7 @@ code {
   font-family: var(--font-mono);
   font-style: normal;
   font-size: 0.75rem;
-  color: var(--mocha-light);
+  color: var(--night-muted);
 }
 .terminal__body {
   padding: 1.4rem 1.5rem 1.6rem;
@@ -919,14 +962,14 @@ code {
 }
 
 /* shell colours, shared by the terminal and the install snippets */
-.t-p { color: var(--mocha-light); user-select: none; }
-.t-c { color: var(--snow); font-weight: 500; }
-.t-f { color: var(--sapphire-light); }
+.t-p { color: var(--night-muted); user-select: none; }
+.t-c { color: var(--night-snow); font-weight: 500; }
+.t-f { color: var(--night-accent); }
 .t-o { color: var(--night-text); }
-.t-n { color: var(--mocha-light); font-style: italic; }
-.t-a { color: var(--cream); }
-.terminal .t-o { color: var(--mocha-light); }
-.terminal .t-a { color: var(--frost); }
+.t-n { color: var(--night-muted); font-style: italic; }
+.t-a { color: var(--night-ink); }
+.terminal .t-o { color: var(--night-muted); }
+.terminal .t-a { color: var(--night-frost); }
 
 @media (max-width: 800px) {
   .session__intro { grid-template-columns: minmax(0, 1fr); }
@@ -1050,7 +1093,7 @@ code {
 }
 
 .code {
-  background: var(--charcoal);
+  background: var(--night);
   color: var(--night-text);
   border-radius: var(--radius-md);
   padding: 1.25rem 1.4rem;
@@ -1061,7 +1104,7 @@ code {
   overflow-x: auto;
   box-shadow: var(--shadow-md);
 }
-.code:focus-visible, .terminal__body:focus-visible { outline-color: var(--sapphire-light); outline-offset: -3px; }
+.code:focus-visible, .terminal__body:focus-visible { outline-color: var(--night-accent); outline-offset: -3px; }
 
 @media (max-width: 900px) {
   .install { grid-template-columns: minmax(0, 1fr); }

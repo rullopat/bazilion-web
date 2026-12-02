@@ -237,7 +237,7 @@ const features = [
 
         <figure class="shot">
           <a class="shot__frame" href="/screenshots/workspace-2x.webp">
-            <picture>
+            <picture class="theme-light-only">
               <!-- A phone gets the phone layout, which it can read. -->
               <source
                 media="(max-width: 640px)"
@@ -254,6 +254,25 @@ const features = [
               loading="lazy"
               decoding="async"
               alt="The Bazilion workspace: a list of Teams and Agents with what each is doing, a conversation that shows the steps an Agent took and the files it wrote, and a panel with the diff of those files."
+            />
+            </picture>
+            <!-- The same in the dark theme, shown when the page is dark (a hidden one is not loaded). -->
+            <picture class="theme-dark-only">
+              <source
+                media="(max-width: 640px)"
+                srcset="/screenshots/phone-chat.webp"
+                width="780"
+                height="1688"
+              />
+            <img
+              src="/screenshots/workspace-dark.webp"
+              srcset="/screenshots/workspace-dark.webp 1440w, /screenshots/workspace-dark-2x.webp 2880w"
+              sizes="(min-width: 1200px) 1100px, 92vw"
+              width="1440"
+              height="900"
+              loading="lazy"
+              decoding="async"
+              alt="The Bazilion workspace in the dark theme: a list of Teams and Agents with what each is doing, a conversation that shows the steps an Agent took and the files it wrote, and a panel with the diff of those files."
             />
             </picture>
           </a>
