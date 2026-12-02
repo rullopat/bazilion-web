@@ -1,0 +1,107 @@
+---
+// The frame of the site's own pages (the docs have Starlight's): the head, the menu and the
+// footer. A page gives its title and descriptions, the links to its own sections (the homepage
+// has them) and which page of the menu it is.
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** What a link preview says, when it differs from the description. */
+  shareDescription?: string;
+  /** The page's path, for link previews. */
+  path: string;
+  /** Links to the page's own sections, before the site's pages in the menu. */
+  sections?: { href: string; label: string }[];
+  /** The page of the menu this is. */
+  current?: 'use-cases';
+}
+
+const { title, description, shareDescription = description, path, sections = [], current } =
+  Astro.props;
+const url = new URL(path, 'https://bazilion.com').href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/baziu.svg" />
+    <meta name="theme-color" content="#F5F0E8" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={shareDescription} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content="https://bazilion.com/baziu.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- On the homepage it stays at the top while scrolling (on a phone, only the row of sections
+         does) once its script marks it; the link of the section in view is marked as the current
+         one. -->
+    <div class="page site-nav" data-site-nav>
+      <nav class="nav" aria-label="Main">
+        <a href="/" class="nav__mark" aria-label="Bazilion home">
+          <img src="/baziu.svg" alt="" width="34" height="34" />
+          <span>Baz<span class="ink-eye">i</span>lion</span>
+        </a>
+        <div class="nav__menu">
+          {sections.length > 0 && (
+            <ul role="list" class="nav__links nav__links--sections">
+              {sections.map((section) => (
+                <li><a href={section.href}>{section.label}</a></li>
+              ))}
+            </ul>
+          )}
+          <ul role="list" class="nav__links nav__links--site">
+            <li>
+              <a href="/use-cases/" aria-current={current === 'use-cases' ? 'page' : undefined}>
+                Use cases
+              </a>
+            </li>
+            <li><a href="/docs/">Docs</a></li>
+            <li>
+              <a class="nav__icon" href="https://github.com/rullopat/bazilion" rel="noreferrer" aria-label="GitHub" title="GitHub">
+                <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer page">
+      <div class="footer__mark">Baz<span class="ink-eye">i</span>lion</div>
+      <div class="footer__meta">
+        <div class="footer__row">
+          <a href="/use-cases/">Use cases</a>
+          <a href="/docs/">Docs</a>
+          <a href="https://github.com/rullopat/bazilion" rel="noreferrer">GitHub</a>
+          <a href="/#manifesto">Why</a>
+          <a href="https://www.patriziorullo.com/" rel="noreferrer">Built by Patrizio Rullo</a>
+        </div>
+        <div>© 2026 Patrizio Rullo · MIT licensed · <span class="imo">made slowly, in memory of a cat.</span></div>
+      </div>
+    </footer>
+
+    <slot name="end" />
+  </body>
+</html>

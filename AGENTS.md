@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a small static Astro marketing site. The main page lives in `src/pages/index.astro`; shared styling lives in `src/styles/global.css`. Static assets belong in `public/`. Build output goes to `dist/` and should not be edited by hand.
+This is a small static Astro marketing site. The main page lives in `src/pages/index.astro` and the use cases, for readers who do not write code, in `src/pages/use-cases.astro`; both are framed by `src/layouts/Site.astro` (the head, the menu and the footer). Shared styling lives in `src/styles/global.css`. Static assets belong in `public/`. Build output goes to `dist/` and should not be edited by hand.
 
 Release notes live on one permanent `/docs/whats-new/` page, with at most the latest ten releases,
 newest first. Update it in place; do not add version-specific content pages or sidebar entries.
@@ -41,7 +41,7 @@ for every future release. Update release references from confirmed public releas
 
 For documentation changes, run `pnpm check:docs` and inspect the affected pages with `pnpm preview` or `pnpm dev`. For visual edits, check desktop and mobile widths. Match command examples and flags to the released CLI's `--help`, and environment variables to the released code. Describe only shipped features, plainly and briefly.
 
-The only public installer is `public/install.sh` (Linux and macOS). Platform lines on the site say only: Linux is the tested platform; macOS runs commands on the host and is untested.
+The only public installer is `public/install.sh` (Linux and macOS). Platform lines on the site say only: tested on Linux and macOS; the Docker sandbox on Linux only.
 
 ## Commit & Pull Request Guidelines
 

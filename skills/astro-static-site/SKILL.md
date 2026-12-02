@@ -23,7 +23,9 @@ metadata:
 
 ## Project Map
 
-- `src/pages/index.astro`: the single rendered page and page-local content data.
+- `src/pages/index.astro`: the homepage and its page-local content data.
+- `src/pages/use-cases.astro`: what Bazilion does for someone who does not write code; shipped features only.
+- `src/layouts/Site.astro`: the head, the menu and the footer of both pages.
 - `src/styles/global.css`: design tokens, layout, responsive rules, and animations.
 - `public/`: files served as static assets.
 - `dist/`: generated build output; do not edit by hand.

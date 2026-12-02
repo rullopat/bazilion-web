@@ -12,8 +12,8 @@ creates its home on first start; there is no separate `init` step.
   **Node.js `^26.12.1`** (26.12.1 or a later 26.x); the CLI refuses any other Node version.
 - **A model provider**: a ChatGPT account, an API key (OpenAI, Anthropic, Google and many others)
   or a local server (LM Studio, Ollama, llama.cpp).
-- **macOS or Linux.** Linux is the tested platform; macOS runs commands on the host. Windows is
-  not supported yet.
+- **macOS or Linux**, both tested; the Docker sandbox is tested on Linux only. Windows is not
+  supported yet.
 
 ## Install on a Mac
 
@@ -166,7 +166,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.71.2` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.72.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import Site from '../layouts/Site.astro';
 
 const steps = [
   {
@@ -71,68 +71,18 @@ const features = [
 ];
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/baziu.svg" />
-    <meta name="theme-color" content="#F5F0E8" />
-
-    <title>Bazilion — your own team of AI agents, on your machine</title>
-    <meta
-      name="description"
-      content="Bazilion is Patrizio Rullo's MIT-licensed, local multi-agent runtime for one person, built on Pi's coding agent. Spawn Agents into Teams with a shared workspace, memory and inbox, and talk to them from a web UI, the CLI and Telegram."
-    />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Bazilion — your own team of AI agents, on your machine" />
-    <meta
-      property="og:description"
-      content="An MIT-licensed, local multi-agent runtime for one person, built on Pi's coding agent. Teams of Agents with a shared workspace, memory and inbox, schedules, and coding on the host or in Docker."
-    />
-    <meta property="og:url" content="https://bazilion.com" />
-    <meta property="og:image" content="https://bazilion.com/baziu.svg" />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Stays at the top while scrolling (on a phone, only the row of sections does) once the
-         script below marks it; the link of the section in view is marked as the current one. -->
-    <div class="page site-nav" data-site-nav>
-      <nav class="nav" aria-label="Main">
-        <a href="/" class="nav__mark" aria-label="Bazilion home">
-          <img src="/baziu.svg" alt="" width="34" height="34" />
-          <span>Baz<span class="ink-eye">i</span>lion</span>
-        </a>
-        <div class="nav__menu">
-          <ul role="list" class="nav__links nav__links--sections">
-            <li><a href="#workspace">Interface</a></li>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#library">Features</a></li>
-            <li><a href="#install">Install</a></li>
-          </ul>
-          <ul role="list" class="nav__links nav__links--site">
-            <li><a href="/docs/">Docs</a></li>
-            <li>
-              <a class="nav__icon" href="https://github.com/rullopat/bazilion" rel="noreferrer" aria-label="GitHub" title="GitHub">
-                <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </nav>
-    </div>
-
-    <main id="main">
+<Site
+  title="Bazilion — your own team of AI agents, on your machine"
+  description="Bazilion is Patrizio Rullo's MIT-licensed, local multi-agent runtime for one person, built on Pi's coding agent. Spawn Agents into Teams with a shared workspace, memory and inbox, and talk to them from a web UI, the CLI and Telegram."
+  shareDescription="An MIT-licensed, local multi-agent runtime for one person, built on Pi's coding agent. Teams of Agents with a shared workspace, memory and inbox, schedules, and coding on the host or in Docker."
+  path="/"
+  sections={[
+    { href: '#workspace', label: 'Interface' },
+    { href: '#how', label: 'How it works' },
+    { href: '#library', label: 'Features' },
+    { href: '#install', label: 'Install' },
+  ]}
+>
       <!-- ───────────── hero ───────────── -->
       <header class="hero page">
         <div class="hero__text">
@@ -157,7 +107,7 @@ const features = [
                   <label class="term__tab" for="hero-curl">curl</label>
                   <label class="term__tab" for="hero-npm">npm</label>
                 </div>
-                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.71.2: what's new">v0.71.2</a>
+                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.72.0: what's new">v0.72.0</a>
               </div>
               <div class="cmd term__panel term__panel--curl">
                 <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$ </span>curl -fsSL https://bazilion.com/install.sh | bash</code>
@@ -183,9 +133,11 @@ const features = [
             </a>
           </div>
 
+          <a class="text-link" href="/use-cases/" data-reveal="5">Not a developer? What it can do for you, in plain words</a>
+
           <p class="hero__platform" data-reveal="5">
-            MIT licensed, built on Pi's coding agent. Linux is the tested platform; macOS runs commands on the
-            host and is untested.
+            MIT licensed, built on Pi's coding agent. Tested on Linux and macOS; the Docker sandbox on
+            Linux only.
           </p>
         </div>
 
@@ -425,8 +377,8 @@ newest first. Older releases link to their GitHub release notes.</span>
               and opens it in your browser, signed in; Bazilion then keeps running from login on.
             </p>
             <p class="install__note">
-              macOS and Linux; Windows is not supported yet. Linux is the tested platform; macOS
-              runs commands on the host. Upgrading from 0.26 or later? Run the line again, or
+              macOS and Linux, both tested; Windows is not supported yet. The Docker sandbox is
+              tested on Linux only. Upgrading from 0.26 or later? Run the line again, or
               install the new version with npm and start it again: the home is upgraded in place.
             </p>
           </div>
@@ -536,22 +488,7 @@ newest first. Older releases link to their GitHub release notes.</span>
           <div class="sig">in memoriam · Baziu · the original local agent</div>
         </div>
       </section>
-    </main>
-
-    <!-- ───────────── footer ───────────── -->
-    <footer class="footer page">
-      <div class="footer__mark">Baz<span class="ink-eye">i</span>lion</div>
-      <div class="footer__meta">
-        <div class="footer__row">
-          <a href="/docs/">Docs</a>
-          <a href="https://github.com/rullopat/bazilion" rel="noreferrer">GitHub</a>
-          <a href="#manifesto">Why</a>
-          <a href="https://www.patriziorullo.com/" rel="noreferrer">Built by Patrizio Rullo</a>
-        </div>
-        <div>© 2026 Patrizio Rullo · MIT licensed · <span class="imo">made slowly, in memory of a cat.</span></div>
-      </div>
-    </footer>
-
+  <Fragment slot="end">
     <script is:inline>
       // The menu stays at the top while scrolling and marks the section in view. Without this
       // script it stays where it is, at the top of the page, as a plain menu.
@@ -619,5 +556,5 @@ newest first. Older releases link to their GitHub release notes.</span>
         });
       })();
     </script>
-  </body>
-</html>
+  </Fragment>
+</Site>
