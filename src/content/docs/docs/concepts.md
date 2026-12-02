@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Pi's agent engine, Profiles, Agents, Teams, Team templates, Team Policy, About you, shared memory, the mailbox, triggers and skills.
+description: Pi's agent engine, Profiles, Agents, Teams, Team templates, Team Policy, About you, shared memory, the mailbox, schedules and skills.
 ---
 
 Bazilion is built from a few concepts. The CLI, the HTTP API and the web UI all work on the same
@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.73.0 bundles Pi 1.7.0,
+worker processes and the long-lived browser and MCP connections. Version 0.74.0 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Profiles (Agent templates)
@@ -20,7 +20,7 @@ with Pi's own discovery of extensions, skills, prompt templates and context file
 A **Profile** is an Agent template: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
 an optional first-run `BOOTSTRAP.md`, a default model and a skills mode (`all` attaches every
 imported skill, `selected` a chosen list). The web UI lists them under **Manage → Agent
-templates**; the CLI is `bazilion profile`. Editing a Profile affects future spawns only.
+templates**; the CLI is `bazilion agent-template`. Editing a Profile affects future spawns only.
 
 ## Agents
 
@@ -109,7 +109,7 @@ What your Agents are told about you is in two parts, both in the instructions of
   write it under **Setup → About you** or with `bazilion about-you set`.
 - **A Team's own notes** hold what is true there only: your role in that Team and what the Team
   is for. They are under **Team** in the workspace's side panel (**About you in this Team**),
-  or `bazilion team user-md set <team>`.
+  or `bazilion team about-you set <team>`.
 
 Agents keep both as they learn about you, with `user_md_get` and `user_md_write`: a fact about
 you goes to About you, from whichever Team the Agent is in, and reaches the others at their
@@ -117,7 +117,7 @@ next turn. Two writers never overwrite each other: the second is told to read ag
 
 A Team that works for someone else can leave About you out, with the switch **Read About you**:
 when you make it (**Create a Team** asks; `bazilion team add <team> --no-about-you`), or later
-on its card (`bazilion team about-you <team> off`). Its Agents are then told its own notes only,
+on its card (`bazilion team about-you read <team> off`). Its Agents are then told its own notes only,
 and can neither read nor change About you. A Team template keeps the switch for the Teams made
 from it. Each text holds at most 12,000 bytes.
 
@@ -148,20 +148,20 @@ While an exchange goes on, **Connections** shows it under **Going on now**, with
 `bazilion inbox stopped <agent>`. From outside the loop: `bazilion send`, `bazilion inbox` and
 **Mailbox** in the Agent's side panel.
 
-## Triggers
+## Schedules
 
-A **trigger** wakes an Agent on an interval (`--every <seconds>`) or a 5-field cron expression
+A **schedule** wakes an Agent on an interval (`--every <seconds>`) or a 5-field cron expression
 (daemon local time) with a stored message:
 
 ```sh
-bazilion trigger add <agent> --cron '0 9 * * 1-5' --message 'Summarise yesterday'
-bazilion trigger history <trigger-id>
+bazilion schedule add <agent> --cron '0 9 * * 1-5' --message 'Summarise yesterday'
+bazilion schedule history <schedule-id>
 ```
 
 Each occurrence runs at most once. A busy Agent leaves it pending, and nothing is retried; a
-failure shows in Attention and in the trigger history. A minute missed while the daemon was down
-is not caught up. The end of a run notifies your devices unless the trigger is quiet
-(`bazilion trigger notify <trigger-id> off`, or **Stop notifying me** in its menu under
+failure shows in Attention and in the schedule's history. A minute missed while the daemon was down
+is not caught up. The end of a run notifies your devices unless the schedule is quiet
+(`bazilion schedule notify <schedule-id> off`, or **Stop notifying me** in its menu under
 **Schedules**; [notifications](/docs/private-access/#notifications)).
 
 ## Skills
@@ -192,7 +192,7 @@ that steers its later turns: see [Security](/docs/security/#what-steers-an-agent
 
 ## Turns
 
-Every turn, whether it comes from web or CLI chat, a follow-up, Telegram, a trigger or an inbox
+Every turn, whether it comes from web or CLI chat, a follow-up, Telegram, a schedule or an inbox
 wake, runs the same way in a short-lived worker process and gets the same tools. Only two things
 depend on someone being there: `ask_user` questions, and dangerous-command approval, which is
 denied when nobody can answer. See [Tools & integrations](/docs/tools/).

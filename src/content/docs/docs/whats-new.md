@@ -1,11 +1,82 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.73.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.74.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.74.0
+
+Published **2026-12-02**. Bazilion settles its names before 1.0: commands, flags, environment
+variables and settings now say what the web UI says. The dark theme is lighter, and scrollbars
+take Bazilion's colours. A menu no longer takes the focus from Jump to. The embedded Pi engine
+stays at 1.7.0; the database moves to schema 11, which renames the settings it stores. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.74.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.74.0`. Then change your scripts and your environment once:
+
+| Before | Now |
+| --- | --- |
+| `bazilion profile …` | `bazilion agent-template …` |
+| `bazilion agent spawn --profile <id>` | `bazilion agent spawn --template <id>` |
+| `bazilion trigger …` | `bazilion schedule …` |
+| `bazilion team user-md show\|set\|clear <team>` | `bazilion team about-you show\|set\|clear <team>` |
+| `bazilion team about-you <team> [on\|off]` | `bazilion team about-you read <team> [on\|off]` |
+| `bazilion auth openai login\|logout\|status` | `bazilion provider chatgpt login\|logout\|status` |
+| `HOST`, `PORT` (the daemon) | `BAZILION_DAEMON_HOST`, `BAZILION_DAEMON_PORT` |
+| `WEB_HOST`, `WEB_PORT` (the web server) | `BAZILION_HOST`, `BAZILION_PORT` |
+| `BROWSER_*` | `BAZILION_BROWSER_*` |
+| `BACKUP_DIR`, `BACKUP_SCHEDULE`, `BACKUP_KEEP`, `BACKUP_RECIPIENT` | `BAZILION_BACKUP_…` |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | `BAZILION_TELEGRAM_BOT_TOKEN`, `BAZILION_TELEGRAM_CHAT_ID` |
+
+The settings your home stores (Setup, `bazilion config set`) move to their new names by
+themselves, with their values. `bazilion dashboard`, the Bazilion app and the Linux service set
+the port variables from their flags, so they need nothing. A setting you put in the environment
+under an old name is no longer read: give it its new name.
+
+### Changed
+
+- **Names, once, before 1.0.** A `PORT` or `HOST` exported in your shell for another project
+  moved `bazilion serve` there, and a `TELEGRAM_BOT_TOKEN` set for another bot replaced
+  Bazilion's. The CLI's words now follow the web UI's: **Agent templates**, **Schedules**,
+  **About you in this Team** with its **Read About you** switch, and ChatGPT under the providers.
+  A Telegram bot token left under its old name is still kept from the Agents' commands.
+- **A lighter dark theme.** The dark theme was nearly black: the page, the cards and the lists
+  are now a lighter, warm dark grey-brown that sets them apart from each other, and every text
+  keeps the contrast WCAG AA asks for ([web interface](/docs/web-interface/)).
+- **Scrollbars in Bazilion's colours,** in both themes (in Chrome, Edge and Firefox), instead of
+  the browser's grey, which was light in the dark theme. The browser also draws its own controls
+  dark in the dark theme, Safari's scrollbars among them.
+
+### Fixed
+
+- **A menu took the focus from Jump to.** Picking from a menu (the person menu, a row's
+  **More**, the conversations, **New**, an Agent's or a Team's) and pressing ⌘K at once could
+  leave Jump to open without the focus. The menu now leaves it with a dialog that has it, as the
+  lists already did.
+- **A change from the CLI or another tab could go unseen.** Bazilion looked for such changes once
+  a second, so a Team moved and moved back within that second left an open page showing the order
+  in between. Every change made through Bazilion now tells the open pages straight away.
+
+### Limits
+
+- Old names give no hint: `bazilion trigger` is an unknown command, and a variable under an old
+  name is quietly not read.
+- Only the CLI and the environment changed. The HTTP API keeps its paths (`/api/profiles`,
+  `/api/triggers`), and Agents keep their tools (`schedule_add`, `user_md_write`).
+- The database moves to schema 11, with a copy from before in `upgrades/`. 0.73.0 refuses the
+  upgraded home untouched; to go back, put that copy back.
 
 ## Bazilion 0.73.0
 
@@ -576,64 +647,3 @@ offers the next release itself ([upgrading](/docs/getting-started/#upgrade)).
 - The updates were checked against a stand-in registry, on macOS under the Bazilion app's
   service and on Linux with and without systemd: 0.68.0 is the first release that can update, so
   its first real update is to the release after it.
-
-## Bazilion 0.67.0
-
-Published **2026-11-28**. Each Agent has one file for who it is and how it works, `SOUL.md`:
-`AGENTS.md` and `TOOLS.md` are gone, and the upgrade moves what they held into it. Background job
-logs no longer keep secrets, Agents can search posts on X through xAI, and an Agent can change one
-passage of its `SOUL.md`. The embedded Pi engine moves to 1.7.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.67.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.67.0`. The database schema does not change. At the first start each
-Agent's and template's `AGENTS.md` and `TOOLS.md` move into its `SOUL.md`: the role to the top,
-approved lessons to the end, and what an Agent or you added under **How you work** or **Tools**;
-the files as they were are kept in `upgrades/agent-files-<time>/`
-([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Search posts on X.** With an xAI key saved under **Setup → Models**, Agents get `x_search`:
-  xAI searches X, reads the posts and answers from them, with the links of the posts it cites and
-  how many it read (what xAI bills). It narrows by accounts and days; **Posts on X** on the
-  **Web search** card turns it off ([posts on X](/docs/tools/#posts-on-x)).
-- **`home_edit`.** An Agent changes one passage of its `SOUL.md` or `IDENTITY.md`, or adds to the
-  end. A rule you give it that should hold from now on goes under **How you work**.
-
-### Changed
-
-- **One file for who an Agent is.** Agent homes and templates have `SOUL.md` and `IDENTITY.md`
-  (and `BOOTSTRAP.md` until the first conversation). `AGENTS.md` and `TOOLS.md`, in every Agent's
-  instructions on every turn, mostly repeated `SOUL.md` and Bazilion's own instructions. A role
-  you give an Agent goes at the top of its `SOUL.md`. `bazilion profile create` no longer takes
-  `--agents-file`, `--skip-agents`, `--tools-file` or `--skip-tools`. A project's own `AGENTS.md`
-  in the Team workspace is read as before ([Agents](/docs/concepts/#agents)).
-- How replies read on Telegram is part of the instructions only for turns whose replies go to the
-  Agent's topic.
-- A command's output, cleaned of secrets as it comes, holds back only an ending that could start
-  one, so a prompt waiting for an answer shows at once.
-- Pi 1.7.0: Kimi K3.1 and GLM 5.3 on Amazon Bedrock follow the chosen thinking level, GitHub
-  Copilot keeps its prompt cache when the thinking level changes, and Qwen Token Plan Individual
-  offers `qwen4-max` in place of the retired `qwen4-max-preview`.
-
-### Fixed
-
-- **No secrets in background job logs.** A job's output reaches its log through the daemon with
-  the saved API keys and the Agent's own secrets replaced by `[REDACTED]`, even when a value is
-  printed in two pieces. A job printing fast no longer slows Bazilion
-  ([background jobs](/docs/coding-environment/#background-jobs)).
-
-### Limits
-
-- An `AGENTS.md` or `TOOLS.md` changed inside its default text moves whole. A home where one of
-  those files is a link is left as it is until the link is replaced with the file.
-- Going back to 0.66.0, Agents work with `SOUL.md` alone until the kept files are copied back.
-- `x_search` was checked against xAI's documentation, not against xAI itself.
-- Job logs written before 0.67.0 keep what they hold.
-

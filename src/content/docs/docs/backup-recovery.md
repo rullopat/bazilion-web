@@ -36,10 +36,10 @@ It is off until you switch it on: on the **Backup** card under **Setup → Syste
 terminal:
 
 ```sh
-bazilion config set BACKUP_DIR /mnt/backups/bazilion   # a folder outside the Bazilion home
-bazilion config set BACKUP_SCHEDULE daily               # or weekly; off stops it
-bazilion config set BACKUP_KEEP 14                      # how many are kept (7 unless you say)
-bazilion config set BACKUP_RECIPIENT age1…              # encrypt them (plain unless you say)
+bazilion config set BAZILION_BACKUP_DIR /mnt/backups/bazilion   # a folder outside the Bazilion home
+bazilion config set BAZILION_BACKUP_SCHEDULE daily               # or weekly; off stops it
+bazilion config set BAZILION_BACKUP_KEEP 14                      # how many are kept (7 unless you say)
+bazilion config set BAZILION_BACKUP_RECIPIENT age1…              # encrypt them (plain unless you say)
 bazilion backup status                                  # the schedule, the last archive, the next
 ```
 
@@ -53,14 +53,14 @@ bazilion backup status                                  # the schedule, the last
   the folder works, and a computer that was asleep catches up when it wakes. The daemon looks
   every ten minutes, and at once when one of these settings is saved.
 - **The files** are called `bazilion-scheduled-<UTC time>.tar.gz`, plus `.age` when encrypted,
-  and only you can read them. After a new one is written, the oldest beyond `BACKUP_KEEP` are
+  and only you can read them. After a new one is written, the oldest beyond `BAZILION_BACKUP_KEEP` are
   removed. Nothing else in the folder is touched, the archives you made by hand included.
 - **Restoring** one is the same `bazilion backup restore <file>`, with `--identity` for an
   encrypted one.
-- **Without `BACKUP_RECIPIENT` the archives are not encrypted:** each holds every stored
+- **Without `BAZILION_BACKUP_RECIPIENT` the archives are not encrypted:** each holds every stored
   credential, with the `auth.json` that decrypts them.
 - **Size.** Each archive holds the Team folders too (not a project a Team links to), so it can
-  be large, and the folder holds `BACKUP_KEEP` of them.
+  be large, and the folder holds `BAZILION_BACKUP_KEEP` of them.
 - **When a backup fails** (the folder is gone, the disk is full), the Backup card and the Health
   card of **Setup → System** say why, as do `bazilion backup status` and `bazilion doctor`.
   Bazilion tries again at its next look. A run that fails removes no older archive.
@@ -88,11 +88,11 @@ later release is refused: restore it with that release. A 0.25 or older archive 
 by 0.26 or later; keep the release that wrote it if you need its data.
 
 To try a restore without touching your home, restore into an empty directory and start it with
-the scheduler off, so no trigger or inbox turn runs:
+the scheduler off, so no schedule or inbox turn runs:
 
 ```sh
 bazilion backup restore home.tar.gz.age --identity key.txt --home /tmp/bazilion-check
-BAZILION_HOME=/tmp/bazilion-check BAZILION_SCHEDULER=off PORT=4331 bazilion serve
+BAZILION_HOME=/tmp/bazilion-check BAZILION_SCHEDULER=off bazilion serve --port 4331
 ```
 
 Do not run two copies of a home against the same Telegram bot.

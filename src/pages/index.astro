@@ -92,7 +92,7 @@ const features = [
   {
     title: 'Work on a schedule',
     body: 'Every morning, every two hours, every Friday: a schedule wakes an Agent with what to do, and your phone hears how it went. A run that fails shows under Attention with the real error.',
-    tells: ['bazilion trigger add'],
+    tells: ['bazilion schedule add'],
   },
   {
     title: 'Coding, on your computer or in Docker',
@@ -148,7 +148,7 @@ const features = [
                   <label class="term__tab" for="hero-curl">curl</label>
                   <label class="term__tab" for="hero-npm">npm</label>
                 </div>
-                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.73.0: what's new">v0.73.0</a>
+                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.74.0: what's new">v0.74.0</a>
               </div>
               <div class="cmd term__panel term__panel--curl">
                 <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$ </span>curl -fsSL https://bazilion.com/install.sh | bash</code>
@@ -416,7 +416,7 @@ anthropic: connected
 <span class="t-p">$</span> <span class="t-c">bazilion team add site</span> <span class="t-f">--link /home/you/code/site</span>
 <span class="t-o">registered team site at /home/you/.bazilion/teams/site</span>
 
-<span class="t-p">$</span> <span class="t-c">bazilion agent spawn</span> <span class="t-f">--profile default --name scout --team site</span>
+<span class="t-p">$</span> <span class="t-c">bazilion agent spawn</span> <span class="t-f">--template default --name scout --team site</span>
 <span class="t-o">spawned agent 7c41e0b2-5d8a-4f3e-9a61-2b0c8d4e7f15 (scout)
 dir: /home/you/.bazilion/agents/7c41e0b2-5d8a-4f3e-9a61-2b0c8d4e7f15</span>
 
@@ -426,7 +426,7 @@ dir: /home/you/.bazilion/agents/7c41e0b2-5d8a-4f3e-9a61-2b0c8d4e7f15</span>
 <span class="t-a">We decided on one rolling changelog page with the latest four releases,
 newest first. Older releases link to their GitHub release notes.</span>
 
-<span class="t-p">$</span> <span class="t-c">bazilion trigger add 7c41</span> <span class="t-f">--cron "0 9 * * 1-5" --message "Triage new issues"</span>
+<span class="t-p">$</span> <span class="t-c">bazilion schedule add 7c41</span> <span class="t-f">--cron "0 9 * * 1-5" --message "Triage new issues"</span>
 <span class="t-o">0b9e3f6a-21c4-4d7e-8f5a-6c2d1e9b4a70	cron "0 9 * * 1-5"	enabled</span></code></pre>
           </figure>
         </div>
