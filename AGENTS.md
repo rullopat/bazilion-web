@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a small static Astro marketing site. The main page lives in `src/pages/index.astro` and the use cases, for readers who do not write code, in `src/pages/use-cases.astro`; both are framed by `src/layouts/Site.astro` (the head, the menu and the footer). Shared styling lives in `src/styles/global.css`. Static assets belong in `public/`. Build output goes to `dist/` and should not be edited by hand.
+This is a small static Astro marketing site. The main page lives in `src/pages/index.astro` and the use cases, for readers who do not write code, in `src/pages/use-cases.astro`. The homepage speaks to both readers: plain words and a few of the use cases first (each linked to its longer version), the technical detail and the terminal session further down. Both pages are framed by `src/layouts/Site.astro` (the head, the menu and the footer). Shared styling lives in `src/styles/global.css`. Static assets belong in `public/`. Build output goes to `dist/` and should not be edited by hand.
 
 Release notes live on one permanent `/docs/whats-new/` page, with at most the latest ten releases,
 newest first. Update it in place; do not add version-specific content pages or sidebar entries.

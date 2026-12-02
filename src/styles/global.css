@@ -1255,6 +1255,23 @@ code {
   object-position: top;
 }
 
+/* On the homepage: a few of the cases, three to a row, each leading to its longer version. */
+.cases--home { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cases--home .case { gap: 0.85rem; }
+.cases--home .case:not(.case--wide):not(.case--phone) .case__title { font-size: 1.3rem; }
+.cases--home .case__ask p { font-size: 1.08rem; }
+.cases--home .case__happens { font-size: 0.96rem; }
+.case__more {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--sapphire-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cases--home + .text-link { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+
 .needs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1274,10 +1291,12 @@ code {
 .needs + .hero__actions { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 
 @media (max-width: 960px) {
-  .needs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .needs,
+  .cases--home { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 800px) {
-  .cases { grid-template-columns: minmax(0, 1fr); }
+  .cases,
+  .cases--home { grid-template-columns: minmax(0, 1fr); }
   .case--wide,
   .case--phone,
   .case--flip.case--wide,
