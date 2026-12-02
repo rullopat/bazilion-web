@@ -60,10 +60,10 @@ as above, marks everything it forwards (`X-Forwarded-Host` and the like), and Ba
 forwarding, is not supported.
 
 `BAZILION_PUBLIC_ORIGIN` in the daemon's environment does the same and wins over the saved
-address; the daemon then does not start on a `HOST` other than loopback. A saved address is left
-aside by a daemon or a web server that listens beyond loopback. When the two run as separate
-services (`bazilion serve` with `HOST`/`PORT`, the web server with `WEB_HOST`/`WEB_PORT`), only
-the daemon needs it.
+address; the daemon then does not start on a `BAZILION_DAEMON_HOST` other than loopback. A saved
+address is left aside by a daemon or a web server that listens beyond loopback. When the two run
+as separate services (`bazilion serve` with `BAZILION_DAEMON_HOST`/`BAZILION_DAEMON_PORT`, the
+web server with `BAZILION_HOST`/`BAZILION_PORT`), only the daemon needs it.
 
 Check from another machine that ports 22945 and 22946 are not reachable and that the HTTPS name does
 not resolve off the tailnet. See the
@@ -119,7 +119,7 @@ A device is notified when:
   do, a teammate's reply to what it asked;
 - **a schedule's run ends:** every schedule, whoever set it, unless it is made quiet: **Stop
   notifying me** in its menu under Schedules, the switch when adding or changing it, or
-  `bazilion trigger notify <id> off`. What the run starts in the background tells you too.
+  `bazilion schedule notify <id> off`. What the run starts in the background tells you too.
 
 The notification starts with what the Agent said, or says why it stopped. Not: a turn you
 stopped, a Telegram turn (its reply is in Telegram), a quiet schedule, a request from another
@@ -207,7 +207,7 @@ the old one signs in again ([security](/docs/security/#when-something-leaked)).
 
 - **"Bazilion is not set to answer at this address":** give Bazilion the address the device used,
   exactly as Tailscale Serve prints it, under **Setup → Access** on the host. If the card there
-  reads **Not in use**, Bazilion was told to listen beyond the host (`HOST` or `WEB_HOST`): have
+  reads **Not in use**, Bazilion was told to listen beyond the host (`BAZILION_DAEMON_HOST` or `BAZILION_HOST`): have
   it listen on `127.0.0.1` again.
 - **"Its daemon does not answer":** Bazilion is restarting; try again in a moment.
 - **Origin or CSRF error:** use the exact HTTPS address Bazilion was given. When the address is

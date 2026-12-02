@@ -11,7 +11,7 @@ where commands run, which a new installation is asked on its first-run page.
 ## Who can reach Bazilion
 
 - **The daemon and the web UI listen on this computer only** (`127.0.0.1:22946` and `:22945`).
-  They can be told to listen elsewhere (`HOST`, `bazilion dashboard --host` and
+  They can be told to listen elsewhere (`BAZILION_DAEMON_HOST`, `bazilion dashboard --host` and
   `--daemon-host`); Bazilion warns and goes on, so do not: a token would be all that stands
   between your network and your Agents. From another device, use the [private access](/docs/private-access/) (Tailscale Serve):
   the web UI then answers for that one HTTPS host as well as for this computer, takes nothing
@@ -59,7 +59,7 @@ file as well; the other files rely on the home being closed.
 - **A backup holds every saved credential**, with the `auth.json` that opens them, and is plain
   unless made with `--recipient` ([backup](/docs/backup-recovery/)). Browser profiles, which hold site
   logins, are left out. A scheduled backup is a file only you can read, in the folder you name,
-  and plain unless `BACKUP_RECIPIENT` names an age recipient. A folder Bazilion makes is closed
+  and plain unless `BAZILION_BACKUP_RECIPIENT` names an age recipient. A folder Bazilion makes is closed
   to other users; one that was already there keeps its own rights.
 
 ## What an Agent can reach
@@ -100,7 +100,7 @@ Docker mode confines commands and files, not the other tools:
 - **Web fetch and search** have the network. A fetch refuses loopback, private and link-local
   addresses, also behind a name or a redirect ([web research](/docs/tools/#web-research)).
 - **The browser** is a Chrome on this computer with a profile of its own, behind a proxy with
-  the same refusals (unless `BROWSER_ALLOW_PRIVATE_NETWORK` takes them away). In
+  the same refusals (unless `BAZILION_BROWSER_ALLOW_PRIVATE_NETWORK` takes them away). In
   [your running browser](/docs/tools/#your-running-browser) the Agent acts as you, with
   your logins, and the checks are weaker; a conversation that moves there asks first, unless
   you made it where conversations start.

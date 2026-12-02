@@ -117,12 +117,12 @@ The same from a terminal:
 bazilion provider connect anthropic     # asks for the key, without echo
 bazilion provider connect lmstudio      # a model server at its usual address
 # A ChatGPT plan: sign in, then connect.
-bazilion auth openai login && bazilion provider connect openai-codex
+bazilion provider chatgpt login && bazilion provider connect openai-codex
 # Where commands run: docker, or off for your computer.
 bazilion config set BAZILION_BASH_SANDBOX docker
 ```
 
-`bazilion auth openai login` opens a browser and waits for the callback on `localhost:1455`; use
+`bazilion provider chatgpt login` opens a browser and waits for the callback on `localhost:1455`; use
 `--device-code` on a remote or headless machine. `provider connect` also takes `--key`, but a key
 on the command line can land in your shell history; its prompt and the web page avoid that.
 [Providers and models](/docs/configuration/#providers-and-models) has the other providers, how
@@ -135,7 +135,7 @@ its conversation. From the workspace, use **Add the first Agent** or **New**, an
 for so it starts working at once; or:
 
 ```sh
-bazilion agent spawn --profile default --name first --role "Answers questions about my notes"
+bazilion agent spawn --template default --name first --role "Answers questions about my notes"
 bazilion agent chat <agent-id> --message "say hi"
 ```
 
@@ -172,7 +172,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.73.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.74.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

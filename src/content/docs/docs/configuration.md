@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.73.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.74.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -34,7 +34,7 @@ bazilion provider connect anthropic       # asks for the key, without echo
 bazilion provider connect openai --key sk-… --models gpt-6.2-sol,gpt-6-luna
 bazilion provider connect lmstudio --url http://127.0.0.1:1234/v1
 # A ChatGPT plan: sign in, then connect.
-bazilion auth openai login && bazilion provider connect openai-codex
+bazilion provider chatgpt login && bazilion provider connect openai-codex
 ```
 
 Connecting asks the cheapest chosen model for a short reply first. Only when it answers are the
@@ -47,7 +47,7 @@ testing** (`--no-test`) skips the request and leaves the provider "Not tested ye
 
 | Provider | Id | Connects with |
 | --- | --- | --- |
-| ChatGPT (a Plus, Pro or Team plan) | `openai-codex` | **Sign in**, or `bazilion auth openai login` (`--device-code` when headless) |
+| ChatGPT (a Plus, Pro or Team plan) | `openai-codex` | **Sign in**, or `bazilion provider chatgpt login` (`--device-code` when headless) |
 | OpenAI | `openai` | `OPENAI_API_KEY` |
 | Anthropic | `anthropic` | `ANTHROPIC_API_KEY` |
 | Google Gemini | `google` | `GEMINI_API_KEY` |
@@ -123,7 +123,7 @@ you pick another. Saving a provider's list without a model that a Profile defaul
 Profile to the provider's first remaining model (or to the first available model of another
 provider when none remains), and the save reports each move. A Profile on a model that was never
 listed and an Agent's own model override are not rewritten; change them with
-`bazilion profile update <id> --model …`, under **Agent** in the side panel or with
+`bazilion agent-template update <id> --model …`, under **Agent** in the side panel or with
 `bazilion agent edit <id> --model …`.
 
 ## Settings and secrets
@@ -134,8 +134,8 @@ Settings are environment-variable-shaped keys. Set them under **Setup** (the too
 ```sh
 bazilion config list                              # every setting, and what is in effect
 bazilion config set BAZILION_BASH_SANDBOX docker
-bazilion config set BROWSER_ATTACH=true BROWSER_ATTACH_URL=http://127.0.0.1:9222
-bazilion config rm BROWSER_ATTACH                 # back to its default
+bazilion config set BAZILION_BROWSER_ATTACH=true BAZILION_BROWSER_ATTACH_URL=http://127.0.0.1:9222
+bazilion config rm BAZILION_BROWSER_ATTACH                 # back to its default
 ```
 
 A value is checked before it is stored, on the page and by `config set`: a choice must be one of
@@ -161,10 +161,10 @@ The settings you are most likely to change:
 | `BAZILION_SPEECH_MODEL` | `off` | the speech model and account ([speech](/docs/tools/#speech)) |
 | `BAZILION_SPEECH_VOICE` | the model's first voice | the speech model's voice id (`bazilion speech voices` lists them; changing the model forgets it) |
 | `BAZILION_TRANSCRIPTION_MODEL` | `off` | what turns speech into words: voice notes and audio you send, dictation, `transcribe` ([speech](/docs/tools/#speech)) |
-| `BROWSER_ENABLED` | `true` | the managed browser ([browser](/docs/tools/#managed-browser)) |
-| `BROWSER_ATTACH` | `false` | `true` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
+| `BAZILION_BROWSER_ENABLED` | `true` | the managed browser ([browser](/docs/tools/#managed-browser)) |
+| `BAZILION_BROWSER_ATTACH` | `false` | `true` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
 | `BAZILION_UPDATE_CHECK` | `true` | `false` stops the daily look for a newer release ([upgrade](/docs/getting-started/#upgrade)) |
-| `BACKUP_SCHEDULE` | `off` | `daily` or `weekly`: Bazilion backs itself up into `BACKUP_DIR`, keeps `BACKUP_KEEP` archives (7) and encrypts them to `BACKUP_RECIPIENT` when one is named ([backup](/docs/backup-recovery/#on-a-schedule)) |
+| `BAZILION_BACKUP_SCHEDULE` | `off` | `daily` or `weekly`: Bazilion backs itself up into `BAZILION_BACKUP_DIR`, keeps `BAZILION_BACKUP_KEEP` archives (7) and encrypts them to `BAZILION_BACKUP_RECIPIENT` when one is named ([backup](/docs/backup-recovery/#on-a-schedule)) |
 | `BAZILION_PUBLIC_ORIGIN` | none | the HTTPS address other devices open Bazilion at, through Tailscale Serve ([private access](/docs/private-access/#set-up)) |
 
 Read only from the process environment:
@@ -172,9 +172,9 @@ Read only from the process environment:
 | Variable | |
 | --- | --- |
 | `BAZILION_HOME` | the home directory (default `~/.bazilion`) |
-| `HOST`, `PORT` | the daemon listener (default `127.0.0.1:22946`) |
-| `WEB_HOST`, `WEB_PORT` | the web UI listener when run as its own service (default `127.0.0.1:22945`) |
-| `BAZILION_SCHEDULER=off` | no triggers or inbox wakes |
+| `BAZILION_DAEMON_HOST`, `BAZILION_DAEMON_PORT` | the daemon listener (default `127.0.0.1:22946`) |
+| `BAZILION_HOST`, `BAZILION_PORT` | the web UI listener when run as its own service (default `127.0.0.1:22945`) |
+| `BAZILION_SCHEDULER=off` | no schedules or inbox wakes |
 | `BAZILION_SCHEDULER_TICK_MS` | the scheduler tick (default 5000) |
 | `BAZILION_SERVER`, `BAZILION_TOKEN` | point the CLI at another daemon |
 
