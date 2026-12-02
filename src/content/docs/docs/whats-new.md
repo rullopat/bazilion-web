@@ -65,6 +65,9 @@ under an old name is no longer read: give it its new name.
   **More**, the conversations, **New**, an Agent's or a Team's) and pressing ⌘K at once could
   leave Jump to open without the focus. The menu now leaves it with a dialog that has it, as the
   lists already did.
+- **A change from the CLI or another tab could go unseen.** Bazilion looked for such changes once
+  a second, so a Team moved and moved back within that second left an open page showing the order
+  in between. Every change made through Bazilion now tells the open pages straight away.
 
 ### Limits
 
