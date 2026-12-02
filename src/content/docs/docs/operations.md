@@ -38,11 +38,15 @@ bazilion trigger edit <trigger-id> --cron '0 9 * * 1-5' --message 'Weekday check
 bazilion trigger enable <trigger-id>
 bazilion trigger history <trigger-id>
 bazilion trigger disable <trigger-id>
+bazilion trigger notify <trigger-id> off       # quiet: its runs notify no device
 ```
 
 On the web, open **Schedules** in the Agent's side panel; it and `bazilion trigger list` say when
 each schedule runs next. A schedule runs every few minutes, at times a cron expression gives, or
-**once**, and then shows as done. **Change…** edits its timing or message.
+**once**, and then shows as done. **Change…** edits its timing or message. When a run ends, your
+[phone and other devices](/docs/private-access/#notifications) are told what the Agent said,
+unless the schedule is quiet: **Stop notifying me** in its menu, or `--no-notify` on
+`trigger add`.
 
 An Agent sets schedules itself when you ask ("remind me on Friday at nine", "check the deploy
 again in two hours"): they run in the conversation they were set in, are marked with the Agent's

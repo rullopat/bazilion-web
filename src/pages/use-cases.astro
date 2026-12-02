@@ -1,0 +1,229 @@
+---
+import Site from '../layouts/Site.astro';
+
+// What Bazilion does for someone who does not write code, in their words. Only what has shipped:
+// each case names the parts it needs, and links to the guide that sets them up.
+const cases = [
+  {
+    id: 'briefing',
+    title: 'A morning briefing on your phone',
+    ask: 'Every weekday at 9, look at what’s new on the subreddits and news sites I follow, and give me the five things worth my time.',
+    happens:
+      'The Agent sets up the schedule itself. Each morning it searches, reads the pages and writes you a short summary with the links. Your phone shows it when it is ready, and it waits for you in Bazilion too.',
+    needs: [
+      { text: 'Web search', href: '/docs/tools/#web-research' },
+      { text: 'Your phone set up', href: '/docs/phone/' },
+    ],
+  },
+  {
+    id: 'watch',
+    title: 'Keep an eye on something',
+    ask: 'Twice a day, check whether this coffee machine is back in stock at these three shops, and at what price.',
+    happens:
+      'Each check ends with a short note on your phone: in stock or not, and where it costs least. When you no longer need it, say “stop checking”, or turn its switch off under Schedules.',
+    needs: [{ text: 'Your phone set up', href: '/docs/phone/' }],
+  },
+  {
+    id: 'research',
+    title: 'Research that ends in a document',
+    ask: 'Find out what our three competitors charge for delivery, and write it up as a one-page comparison I can send.',
+    happens:
+      'The Agent searches, reads each site and writes the comparison into a file. You read it in the conversation, find it again under Files and download it.',
+    needs: [{ text: 'Web search', href: '/docs/tools/#web-research' }],
+  },
+  {
+    id: 'browser',
+    title: 'Errands on websites',
+    ask: 'Open the courier’s site and tell me where my parcel is.',
+    happens:
+      'Each Agent has a browser of its own that keeps its sign-ins. When you say “use my Chrome”, it works in the Chrome you have open, signed in as you, after asking you first.',
+    needs: [{ text: 'Chrome, Brave or Edge', href: '/docs/tools/#managed-browser' }],
+  },
+  {
+    id: 'media',
+    title: 'Pictures, voices and music',
+    ask: 'Make a cover picture for this post, 1200 × 630, in warm colours. Then read the post aloud.',
+    happens:
+      'What it makes shows in the conversation and is kept under Files, where you open it, compare two versions and download them.',
+    needs: [{ text: 'An account that makes them', href: '/docs/tools/#image-generation' }],
+    note: 'A ChatGPT sign-in makes pictures; voices, music and video take an account with a service that makes them, such as ElevenLabs or Google.',
+    image: {
+      src: '/screenshots/files.webp',
+      height: 900,
+      alt: 'The Files gallery with a picture open: who delivered it, when, and its size.',
+    },
+  },
+  {
+    id: 'decide',
+    title: 'Decisions come to you',
+    ask: 'Before you send it, ask me which headline to use.',
+    happens:
+      'When an Agent needs you, for a choice, a command to allow or a password it needs, it asks and waits. Your phone tells you; you answer there, and it carries on.',
+    needs: [{ text: 'Your phone set up', href: '/docs/phone/' }],
+    phone: {
+      src: '/screenshots/phone-waiting.webp',
+      height: 1200,
+      alt: 'On a phone: a Waiting for you strip with an Agent and its question above the list of Teams.',
+    },
+  },
+  {
+    id: 'team',
+    title: 'A small team that shares the work',
+    ask: 'Draft this week’s newsletter.',
+    happens:
+      'You ask the writer. It asks the researcher for the week’s news, then hands the draft to the editor, who checks it. They message each other on their own, share a folder and notes, and you see who asked whom for what.',
+    needs: [{ text: 'A Team of Agents', href: '/docs/concepts/#teams' }],
+    image: {
+      src: '/screenshots/connections.webp',
+      height: 900,
+      alt: 'The map of a Team: four Agents with lines between those who talk, and the messages of one pair.',
+    },
+  },
+  {
+    id: 'website',
+    title: 'Changes to your website, reviewed like a document',
+    ask: 'Add a dark mode to my site.',
+    happens:
+      'The Agent edits the files in your project’s folder. You see each change side by side, the old next to the new, write a comment on a line, and send your comments back in one go.',
+    needs: [{ text: 'A folder for the Team', href: '/docs/coding-environment/' }],
+    image: {
+      src: '/screenshots/changes.webp',
+      height: 900,
+      alt: 'Changes side by side, with two comments on lines and the review about to be sent.',
+    },
+  },
+];
+
+// The cases with a picture put it on alternate sides.
+let pictured = 0;
+const flips = cases.map((item) => (item.image || item.phone ? pictured++ % 2 === 1 : false));
+
+const always = [
+  {
+    title: 'It remembers you',
+    body: 'Tell it once about you, your work and how you like things done, under About you, and your Agents know it from then on. What a Team decides goes into its notes, and is found again later.',
+  },
+  {
+    title: 'Wherever you are',
+    body: 'In the browser on your computer, on your phone, in Telegram, where each Agent has a chat of its own, or in Terminal.',
+  },
+  {
+    title: 'On your computer, with your accounts',
+    body: 'Conversations and files are kept on your computer. What leaves it is what the work needs: what an Agent sends to the AI service you chose and to the sites it visits, and what goes through what you connect, such as Telegram or your phone’s notifications.',
+  },
+];
+---
+
+<Site
+  title="What you can do with Bazilion"
+  description="What Bazilion’s Agents do for you, in plain words: a morning briefing on your phone, checks on a timetable, research written up, pictures and voices, a small team that shares the work, and decisions that come to you."
+  path="/use-cases/"
+  current="use-cases"
+>
+  <header class="cases-hero page">
+    <h1 class="hero__title">What your Agents can do for you</h1>
+    <p class="hero__lede">
+      Bazilion gives you AI assistants, called Agents, that live on your own computer. Each has a
+      name, a job and a memory. They look things up, write, make pictures, work to a timetable and
+      tell your phone when they have finished. You ask in plain words, as you would ask a person.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/#install">Install Bazilion</a>
+      <a class="btn btn--ghost" href="/docs/getting-started/">Getting started</a>
+    </div>
+  </header>
+
+  <section class="section page" aria-labelledby="cases-title">
+    <h2 class="visually-hidden" id="cases-title">Use cases</h2>
+    <ol class="cases" role="list">
+      {cases.map((item, index) => (
+        <li
+          class:list={[
+            'case',
+            { 'case--wide': item.image, 'case--phone': item.phone, 'case--flip': flips[index] },
+          ]}
+          id={item.id}
+        >
+          <div class="case__text">
+            <h3 class="case__title">{item.title}</h3>
+            <blockquote class="case__ask">
+              <span class="case__label">You ask</span>
+              <p>“{item.ask}”</p>
+            </blockquote>
+            <p class="case__happens">{item.happens}</p>
+            {item.note && <p class="case__note">{item.note}</p>}
+            <p class="case__needs">
+              <span class="case__label">It takes</span>
+              {item.needs.map((need) => <a href={need.href}>{need.text}</a>)}
+            </p>
+          </div>
+          {item.image && (
+            <a class="case__frame" href={item.image.src}>
+              <img src={item.image.src} alt={item.image.alt} width="1440" height={item.image.height} loading="lazy" decoding="async" />
+            </a>
+          )}
+          {item.phone && (
+            <a class="case__frame case__frame--phone" href={item.phone.src}>
+              <img src={item.phone.src} alt={item.phone.alt} width="780" height={item.phone.height} loading="lazy" decoding="async" />
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="section page" aria-labelledby="always-title">
+    <div class="section__head">
+      <h2 class="section__title" id="always-title">In every case</h2>
+    </div>
+    <ul class="library" role="list">
+      {always.map((item) => (
+        <li class="library__item">
+          <h3 class="library__title">{item.title}</h3>
+          <p class="library__desc">{item.body}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section page" aria-labelledby="need-title">
+    <div class="section__head">
+      <h2 class="section__title" id="need-title">What you need</h2>
+    </div>
+    <ul class="needs" role="list">
+      <li>
+        <h3>A Mac or a Linux computer</h3>
+        <p>
+          It works while the computer is on. A daily run that falls while it is off or asleep is
+          skipped.
+        </p>
+      </li>
+      <li>
+        <h3>An AI account</h3>
+        <p>
+          Sign in with ChatGPT, or use a key from Anthropic, OpenAI, Google and many others, or a
+          model that runs on your computer.
+        </p>
+      </li>
+      <li>
+        <h3>Ten minutes</h3>
+        <p>
+          One line in Terminal installs it; on a Mac it then opens like any app.
+          <a href="/docs/getting-started/">Getting started</a> shows each step, and
+          <a href="/docs/phone/">On your phone</a> adds your phone.
+        </p>
+      </li>
+      <li>
+        <h3>Nothing to pay for Bazilion</h3>
+        <p>
+          It is free and open source. The AI service bills you as usual, or the work counts against
+          your ChatGPT plan when you sign in with it.
+        </p>
+      </li>
+    </ul>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="/#install">Install Bazilion</a>
+      <a class="btn btn--ghost" href="/docs/phone/">On your phone</a>
+    </div>
+  </section>
+</Site>

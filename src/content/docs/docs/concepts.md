@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.71.2 bundles Pi 1.7.0,
+worker processes and the long-lived browser and MCP connections. Version 0.72.0 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Profiles (Agent templates)
@@ -160,7 +160,9 @@ bazilion trigger history <trigger-id>
 
 Each occurrence runs at most once. A busy Agent leaves it pending, and nothing is retried; a
 failure shows in Attention and in the trigger history. A minute missed while the daemon was down
-is not caught up.
+is not caught up. The end of a run notifies your devices unless the trigger is quiet
+(`bazilion trigger notify <trigger-id> off`, or **Stop notifying me** in its menu under
+**Schedules**; [notifications](/docs/private-access/#notifications)).
 
 ## Skills
 

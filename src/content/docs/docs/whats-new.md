@@ -1,11 +1,71 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.71.2 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.72.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.72.0
+
+Published **2026-12-02**. A schedule's run tells your phone and your other devices when it ends,
+unless you make that schedule quiet. A run that the provider refused once and then answered is no
+longer listed as failed, and on a Mac, **Setup → Access** shows the Tailscale command that works
+there. The embedded Pi engine stays at 1.7.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.72.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.72.0`. The database gains one column, with a copy from before kept
+in `upgrades/`. **Every schedule you have notifies after the upgrade**, so make the ones you do
+not want to hear from quiet ([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **A schedule's run notifies your devices when it ends**, as a turn of a conversation with you
+  does: with what the Agent said, or why it stopped. That covers every schedule, the ones you set
+  and the ones Agents set themselves, and what a run starts in the background. Nothing is sent
+  while a Bazilion page is in front of you ([notifications](/docs/private-access/#notifications)).
+- **Quiet schedules.** **Stop notifying me** in a schedule's menu under **Schedules**, the
+  **Notify my devices when it ends** switch when adding or changing one, or from a terminal
+  `bazilion trigger notify <id> off` (and `--no-notify` on `bazilion trigger add`). A quiet
+  schedule reads **No notification**. An Agent asked for a quiet schedule sets it so.
+- **[On your phone](/docs/phone/)**, a new guide: from installing Tailscale to the first
+  notification, step by step, with pictures.
+
+### Fixed
+
+- **A background turn that recovered was listed as failed.** When a provider refused a request
+  and Bazilion's retry was answered, a scheduled run, a turn for new mail, a background update, a
+  helper or a queued follow-up was recorded as failed with the first error, and **Attention** listed it. The reply
+  that followed now decides; a turn that did fail gives the last thing that went wrong.
+- **On a Mac, the Tailscale command on Setup → Access failed with "command not found".**
+  Tailscale's app keeps its command inside the app, so a shell has no `tailscale`. On a Mac with
+  the app, the **From other devices** card now shows
+  `/Applications/Tailscale.app/Contents/MacOS/Tailscale serve …`, and the guide says that Serve
+  needs MagicDNS and HTTPS certificates turned on for your tailnet first
+  ([private access](/docs/private-access/#set-up)).
+- **⌘K right after picking from a dropdown** could send what you typed next to the dropdown
+  instead of **Jump to**.
+
+### Changed
+
+- The unit and browser tests now run on macOS as well as Linux for every change, as the
+  installer's check already did. The Docker sandbox is tested on Linux only.
+
+### Limits
+
+- Tapping a schedule's notification opens the Agent's conversation that is selected, which is
+  not always the one the schedule's run wrote in.
+- A schedule that runs often notifies as often: quiet it, or turn it off, if that is too much.
 
 ## Bazilion 0.71.2
 
@@ -589,30 +649,3 @@ migrates it in one transaction; the lessons you approved for one Agent are then 
   `upgrades/` keeps them.
 - Times use the browser's clock; a conversation left open past midnight keeps its day labels until
   it changes or is reloaded.
-
-## Bazilion 0.65.1
-
-Published **2026-11-27**. A tab left open across an upgrade now says so, and the list's handles
-for resizing and dragging show. The embedded Pi engine stays at 1.6.1. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.65.1).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.65.1`. The database schema is unchanged from 0.65.0, so a 0.65 home
-opens as it is, and an older one is migrated as with 0.65.0
-([upgrading](/docs/getting-started/#upgrade)). Then reload the Bazilion tabs you had open, once,
-with the browser: a tab still running 0.65.0 cannot tell you yet.
-
-### Fixed
-
-- **A tab open across an upgrade says so.** A tab left open showed the old interface until a full
-  browser reload, and **Retry** on **Could not load this page**, which shows while Bazilion
-  restarts, kept the old page. Now a tab running an older version shows **Bazilion was updated**
-  with **Reload**, and **Retry** reloads the whole page. What you typed and had not sent stays in
-  the message field.
-- **The list's handles show.** The edge that resizes the list is a faint line with a grip at its
-  middle, and a Team or Agent row you point at shows a grip, to drag it into place.

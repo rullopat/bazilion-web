@@ -149,6 +149,7 @@ export default defineConfig({
           items: [
             { label: 'Overview', slug: 'docs' },
             { label: 'Getting started', slug: 'docs/getting-started' },
+            { label: 'On your phone', slug: 'docs/phone' },
             { label: "What's new", slug: 'docs/whats-new' },
             { label: 'How Bazilion is different', slug: 'docs/why-bazilion' },
           ],

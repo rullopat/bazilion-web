@@ -3,6 +3,9 @@ title: Private access
 description: Reach the web UI from a laptop, phone or tablet over Tailscale Serve, with one device token per device; put it on a home screen and be notified while it is closed.
 ---
 
+For the steps with pictures, from installing Tailscale to the first notification, see
+[On your phone](/docs/phone/). This page is the reference.
+
 To use Bazilion from a laptop or phone elsewhere, publish the web UI over Tailscale Serve:
 tailnet-only HTTPS in front of the loopback web listener. The daemon and the web UI both stay on
 loopback. A public reverse proxy and exposing the daemon directly are not supported, and
@@ -11,7 +14,20 @@ answers nothing that came in through it.
 
 ## Set up
 
-Install Tailscale on the host and on your devices. Then, on the host:
+Install Tailscale on the host and on your devices. Serve needs HTTPS certificates on your
+tailnet: in the Tailscale admin console, on the **DNS** page, turn on MagicDNS, then
+**Enable HTTPS** under **HTTPS Certificates**. The host's name and the tailnet's name are then
+published in the public certificate logs.
+
+On a Mac, the Tailscale app keeps its command inside the app, and a shell has no `tailscale`
+(the standalone app adds one with **Settings → CLI integration → Install Now**). Name it first,
+and add the line to `~/.zshrc` to keep it:
+
+```sh
+alias tailscale=/Applications/Tailscale.app/Contents/MacOS/Tailscale
+```
+
+Then, on the host:
 
 1. Put Tailscale Serve in front of the web UI. It prints the address it serves:
 
@@ -100,11 +116,15 @@ A device is notified when:
 - **an Agent ends a turn of a conversation with you:** your own message or follow-up from the web
   or a terminal, and what the Agent goes on with by itself afterwards for that work: a
   background job, a helper or a picture that ended, your answer to something it asked you to
-  do, a teammate's reply to what it asked. The notification starts with what it said, or says
-  why it stopped. Not: a turn you stopped, a Telegram turn (its reply is in Telegram), a
-  schedule, a request from another Agent, nor what any of those start in the background. Failed
-  schedules and background turns are in **Attention**, and
-  [Telegram can send those](/docs/attention-notifications/).
+  do, a teammate's reply to what it asked;
+- **a schedule's run ends:** every schedule, whoever set it, unless it is made quiet: **Stop
+  notifying me** in its menu under Schedules, the switch when adding or changing it, or
+  `bazilion trigger notify <id> off`. What the run starts in the background tells you too.
+
+The notification starts with what the Agent said, or says why it stopped. Not: a turn you
+stopped, a Telegram turn (its reply is in Telegram), a quiet schedule, a request from another
+Agent, nor what any of those start in the background. Failed schedules and background turns are
+in **Attention** too, and [Telegram can send those](/docs/attention-notifications/).
 
 **Nothing is sent while a Bazilion page has the focus, on any device.** What a page in front of
 you shows needs no notification. It is held back instead:
@@ -154,10 +174,11 @@ by an open Bazilion tab instead: for what waits for you, while that tab is open 
 in the background. So is a browser that had notifications on before 0.71.0: nothing of it goes
 through a push service until you press **Also while Bazilion is closed** on the card.
 
-Not there: a notification for failed schedules and background turns or for a new release;
-quiet hours of Bazilion's own (use the device's Focus or Do Not Disturb); taking a notification
-back when you answer elsewhere; working offline. Notifications were tried through Google's push
-service with Chrome on a Mac; an iPhone, an iPad and an Android phone have not received one yet.
+Not there: a notification for a quiet schedule's failed run, a failed background turn or a new
+release; quiet hours of Bazilion's own (use the device's Focus or Do Not Disturb); taking a
+notification back when you answer elsewhere; working offline. Notifications were tried through
+Google's push service with Chrome on a Mac and through Apple's with an iPhone; an iPad and an
+Android phone have not received one yet.
 
 ## A remote CLI
 
