@@ -1,11 +1,68 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.72.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.73.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.73.0
+
+Published **2026-12-02**. Bazilion moves to ports of its own: the web UI to `127.0.0.1:22945` and
+the daemon to `127.0.0.1:22946`. Tapping a schedule's notification now opens the conversation the
+run wrote in. The embedded Pi engine stays at 1.7.0, and the database is unchanged. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.73.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.73.0`. Then move to the new ports:
+
+- **`bazilion dashboard` in a terminal:** stop it and start it again. Until then the new release
+  goes on running on 4322 and 4321.
+- **The Bazilion app on a Mac:** `bazilion app install`, or the installer again. **The Linux
+  service:** `bazilion service install`.
+- Open Bazilion at `http://127.0.0.1:22945`; bookmarks of `:4322` stop working.
+- **Tailscale Serve still points at 4322:** run its command again with the new port, as
+  **Setup → Access** shows it ([private access](/docs/private-access/#set-up)). Your phone keeps
+  its address and its notifications.
+- **Notifications in this computer's browser** were turned on at the old address, and tapping one
+  opens it: turn them on again at the new one under **Setup → Access**, which replaces the old.
+
+### Changed
+
+- **Ports of its own.** Bazilion used 4322 and 4321, which Astro's dev server takes by itself, so
+  working on a website could collide with it. The new ports are away from what developer tools
+  and local AI tools take. Ports you chose with `--port` and `--daemon-port` are kept, and an app
+  or a service on the defaults follows them from now on
+  ([install with npm](/docs/getting-started/#install-with-npm)).
+- **The CLI finds Bazilion on whatever port it runs,** without `BAZILION_SERVER`: the daemon
+  writes its port in `daemon.port`, beside its pidfile.
+
+### Fixed
+
+- **Tapping a schedule's notification opened the wrong conversation.** A schedule runs in the
+  conversation it was set in; when the Agent had moved on to another one since, the notification
+  opened that other one, without the run's reply. It now opens the conversation the run wrote in:
+  as the chat when the Agent is in it, to read when it is not.
+
+### Limits
+
+- Updating does not move the app or the Linux service by itself: installing them again does, and
+  says so.
+- A notification names the conversation the Agent was in when the run ended: start another one
+  before tapping it, and it opens the new one.
+- `bazilion open` without an app or a service looks at the default port, so until a terminal
+  dashboard has been started again it says Bazilion is not running there.
+- Installing the app or the service while a `bazilion dashboard` of the same home runs on the old
+  ports waits two minutes and says Bazilion did not start: stop that one first.
 
 ## Bazilion 0.72.0
 
@@ -580,72 +637,3 @@ the files as they were are kept in `upgrades/agent-files-<time>/`
 - `x_search` was checked against xAI's documentation, not against xAI itself.
 - Job logs written before 0.67.0 keep what they hold.
 
-## Bazilion 0.66.0
-
-Published **2026-11-28**. Agents find their tools when they need them and run one script for
-several calls, each message shows when it was sent, and you tell an Agent in the conversation which
-browser to use. Reviewed learning is removed; the lessons you approved are kept. The embedded Pi
-engine stays at 1.6.1, whose own `tool_search` and `codemode` Bazilion now uses. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.66.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.66.0`. The database schema changes (reviewed learning's tables and
-settings go). The daemon copies the database to `upgrades/` in the home when it first starts, then
-migrates it in one transaction; the lessons you approved for one Agent are then added to its
-`AGENTS.md` ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Tool search.** Agents no longer get every MCP tool up front: the prompt lists each connection
-  with how many tools it has, and the Agent loads the ones a task needs with `tool_search`; they
-  stay for the rest of the conversation. Many connections no longer fill the model's window
-  ([tools found when needed](/docs/tools/#tools-found-when-needed)).
-- **Code Mode.** With `codemode` the Agent writes one short script that calls several of its tools,
-  MCP tools included, and hands back only what matters. Scripts run in a sandbox with no network or
-  files; the conversation shows **Ran a script** with the calls it made, and a dangerous command or
-  a tool that asks first still waits for you ([scripts](/docs/tools/#scripts)).
-- **When each message was sent.** Every message shows its time under it, as in a messaging app, and
-  a line before each day's first message says **Today**, **Yesterday**, the weekday or the date,
-  in your browser's language and time zone; earlier conversations too
-  ([the conversation](/docs/web-interface/#the-conversation)).
-- **Which browser, chosen in the conversation.** Tell an Agent "use my Chrome" or "use your own
-  browser": it switches with `browser_use` for the rest of that conversation. Moving to your Chrome
-  asks you first, in the chat and on Telegram, and is refused where nobody can answer
-  ([its own or yours](/docs/tools/#its-own-or-yours-per-conversation)).
-
-### Removed
-
-- **Reviewed learning.** It was off unless switched on, and saw only the selected conversation and
-  each tool call as its name. The **Learning** sheet, the `bazilion agent review-config`, `review`,
-  `reviews`, `lessons` and `lesson` commands, its two kinds of Attention item and Google Vertex's
-  credentials JSON for reviews are gone. Approved lessons for one Agent move into its `AGENTS.md`; Team lessons stay notes in
-  its memory. Skills Agents write for themselves are planned to replace it.
-
-### Changed
-
-- The **Browser** card's choice is now **Which browser, unless you say otherwise**, and the Agent's
-  **Browser** panel names the browser it is using.
-- `/context` counts `codemode` and `tool_search`; MCP tools waiting to be found cost nothing.
-
-### Fixed
-
-- A long command output's full text, which Pi writes to a file in the system's temporary folder,
-  kept any credential the command printed. Output now loses the turn's credentials as it arrives,
-  and a script's long output file is cleaned when it returns.
-- **Add an Agent** picked in Jump to before its lists arrived opened with no Team to choose.
-
-### Limits
-
-- Code Mode adds about 840 tokens to every request. A script's long output file is out of reach of
-  a Docker turn.
-- An Agent works in one browser at a time. Approval to use your Chrome is asked once per
-  conversation; a helper cannot move there itself.
-- Lessons waiting for a decision, rejected ones and the history of reviews are dropped; the copy in
-  `upgrades/` keeps them.
-- Times use the browser's clock; a conversation left open past midnight keeps its day labels until
-  it changes or is reloaded.

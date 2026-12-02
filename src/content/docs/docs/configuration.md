@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.72.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.73.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -172,8 +172,8 @@ Read only from the process environment:
 | Variable | |
 | --- | --- |
 | `BAZILION_HOME` | the home directory (default `~/.bazilion`) |
-| `HOST`, `PORT` | the daemon listener (default `127.0.0.1:4321`) |
-| `WEB_HOST`, `WEB_PORT` | the web UI listener when run as its own service (default `127.0.0.1:4322`) |
+| `HOST`, `PORT` | the daemon listener (default `127.0.0.1:22946`) |
+| `WEB_HOST`, `WEB_PORT` | the web UI listener when run as its own service (default `127.0.0.1:22945`) |
 | `BAZILION_SCHEDULER=off` | no triggers or inbox wakes |
 | `BAZILION_SCHEDULER_TICK_MS` | the scheduler tick (default 5000) |
 | `BAZILION_SERVER`, `BAZILION_TOKEN` | point the CLI at another daemon |
