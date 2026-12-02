@@ -236,8 +236,8 @@ const features = [
         </div>
 
         <figure class="shot">
-          <a class="shot__frame" href="/screenshots/workspace-2x.webp">
-            <picture class="theme-light-only">
+          <a class="shot__frame theme-light-only" href="/screenshots/workspace-2x.webp">
+            <picture>
               <!-- A phone gets the phone layout, which it can read. -->
               <source
                 media="(max-width: 640px)"
@@ -256,8 +256,10 @@ const features = [
               alt="The Bazilion workspace: a list of Teams and Agents with what each is doing, a conversation that shows the steps an Agent took and the files it wrote, and a panel with the diff of those files."
             />
             </picture>
+          </a>
+          <a class="shot__frame theme-dark-only" href="/screenshots/workspace-dark-2x.webp">
             <!-- The same in the dark theme, shown when the page is dark (a hidden one is not loaded). -->
-            <picture class="theme-dark-only">
+            <picture>
               <source
                 media="(max-width: 640px)"
                 srcset="/screenshots/phone-chat.webp"
@@ -285,18 +287,24 @@ const features = [
         <ul class="shots" role="list">
           {views.map((view) => (
             <li class="shots__item">
-              <a class="shots__frame" href={`/screenshots/${view.image}-2x.webp`}>
-                <img
-                  src={`/screenshots/${view.image}.webp`}
-                  srcset={`/screenshots/${view.image}.webp 1440w, /screenshots/${view.image}-2x.webp 2880w`}
-                  sizes="(min-width: 800px) 360px, 92vw"
-                  width="1440"
-                  height="900"
-                  loading="lazy"
-                  decoding="async"
-                  alt={view.alt}
-                />
-              </a>
+              {/* The picture in the page's theme; the other one is hidden, so not loaded. */}
+              {['', '-dark'].map((theme) => (
+                <a
+                  class={`shots__frame ${theme ? 'theme-dark-only' : 'theme-light-only'}`}
+                  href={`/screenshots/${view.image}${theme}-2x.webp`}
+                >
+                  <img
+                    src={`/screenshots/${view.image}${theme}.webp`}
+                    srcset={`/screenshots/${view.image}${theme}.webp 1440w, /screenshots/${view.image}${theme}-2x.webp 2880w`}
+                    sizes="(min-width: 800px) 360px, 92vw"
+                    width="1440"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                    alt={view.alt}
+                  />
+                </a>
+              ))}
               <h3 class="shots__title">{view.title}</h3>
               <p class="shots__desc">{view.body}</p>
             </li>
