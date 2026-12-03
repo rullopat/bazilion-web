@@ -36,8 +36,11 @@ const cases = [
     title: 'Errands on websites',
     ask: 'Open the courier’s site and tell me where my parcel is.',
     happens:
-      'Each Agent has a browser of its own that keeps its sign-ins. When you say “use my Chrome”, it works in the Chrome you have open, signed in as you, after asking you first.',
-    needs: [{ text: 'Chrome, Brave or Edge', href: '/docs/tools/#managed-browser' }],
+      'Each Agent has a browser of its own that keeps its sign-ins. When you say “use my Chrome”, it works in the Chrome you have open, signed in as you, after asking you first, through Bazilion’s extension that you add to Chrome once.',
+    needs: [
+      { text: 'Chrome, Brave or Edge', href: '/docs/tools/#managed-browser' },
+      { text: 'For your Chrome, Bazilion’s extension', href: '/docs/tools/#your-running-browser' },
+    ],
   },
   {
     id: 'media',

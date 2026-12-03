@@ -109,7 +109,27 @@ The screen then asks where your Agents run commands, and chooses neither for you
 You can change it later on the Commands card under **Setup → Tools**.
 [Security](/docs/security/) says what each choice leaves an Agent able to reach.
 
-![The first-run screen: tiles for a ChatGPT account, OpenAI, Anthropic, Google Gemini, a model server on this computer and another provider.](/screenshots/first-run.webp)
+![The first-run screen: its four steps, then tiles for a ChatGPT account, OpenAI, Anthropic, Google Gemini, a model server on this computer and another provider.](/screenshots/first-run.webp)
+
+### Your Chrome, if you like
+
+The last screen, below **Start chatting**, suggests Bazilion's extension for Chrome. It is
+optional: each Agent has a browser of its own. With the extension, Agents can also work in your
+Chrome, signed in as you, after asking you first, and Chrome never asks you to allow them again.
+Add it once:
+
+1. In Chrome, open `chrome://extensions`.
+2. Turn on **Developer mode**, at the top right, and leave it on.
+3. Choose **Load unpacked** and pick the folder the screen shows, `~/.bazilion/chrome-extension`
+   (in that dialog, ⌘⇧G on a Mac or Ctrl+L on Linux lets you paste the path; the screen has a
+   button to copy it).
+
+The card says **Connected** as soon as Chrome is, and Bazilion shows in Chrome's extensions menu
+with Baziu for its icon. It can wait: the same card is under **Setup → Tools**, below the Browser
+card, and an Agent you ask to use your Chrome before then tells you these steps in the
+conversation. [Your running browser](/docs/tools/#your-running-browser) has the rest.
+
+![The end of first run: LM Studio connected and Start chatting, then, marked optional, the card of Bazilion's extension for Chrome, not connected yet, with its folder, a button to copy it and the three steps.](/screenshots/first-run-done.webp)
 
 The same from a terminal:
 
@@ -120,6 +140,8 @@ bazilion provider connect lmstudio      # a model server at its usual address
 bazilion provider chatgpt login && bazilion provider connect openai-codex
 # Where commands run: docker, or off for your computer.
 bazilion config set BAZILION_BASH_SANDBOX docker
+# Optional: where Bazilion's extension for Chrome is, how to add it, whether Chrome is connected.
+bazilion chrome-extension
 ```
 
 `bazilion provider chatgpt login` opens a browser and waits for the callback on `localhost:1455`; use
@@ -172,7 +194,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.75.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.75.1` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

@@ -52,7 +52,7 @@ that says what is in effect now, and what a choice would meet on this machine be
 it: a key that is missing, or whether Docker has the image. A setting that only matters with
 another choice appears with it.
 
-![Setup, Tools: the Web search card with its five choices, a saved Brave key and the SearXNG address, the Web pages card and the Browser card with its switch and two choices.](/screenshots/tools.webp)
+![Setup, Tools: the Web search card with its seven choices, the Posts on X switch, a saved Brave key, the Tavily and Exa keys and the SearXNG address, then the Web pages card with the Firecrawl key.](/screenshots/tools.webp)
 
 A card is saved whole. Every value is checked first, and when one is refused nothing of the card
 is stored. The same settings from a terminal, one or several together:
@@ -180,12 +180,20 @@ Bazilion's extension: in a conversation that moved there, or in every conversati
 Bazilion updates or restarts, nor after Chrome or the computer does.
 
 1. Add the extension to Chrome, once. Bazilion keeps it in its home, in `chrome-extension/`: the
-   **Browser** card under **Setup → Tools** shows the folder with a button to copy it, and so does
-   `bazilion chrome-extension`. In Chrome, open `chrome://extensions`, turn on **Developer mode**,
-   choose **Load unpacked** and pick that folder (in that dialog, ⌘⇧G on a Mac or Ctrl+L on Linux
-   lets you paste the path).
+   card below the **Browser** card under **Setup → Tools** shows the folder with a button to copy
+   it, as the end of first run does, and so does `bazilion chrome-extension`. In Chrome, open
+   `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick that
+   folder (in that dialog, ⌘⇧G on a Mac or Ctrl+L on Linux lets you paste the path). It shows
+   there, and in Chrome's extensions menu, as Bazilion, with Baziu for its icon. Leave
+   **Developer mode** on: with it off, Chrome's Safety check lists the extension as one it cannot
+   verify and suggests removing it.
 2. Ask the Agent to use your Chrome, or choose **My running Chrome** on the **Browser** card
    (`bazilion config set BAZILION_BROWSER_ATTACH true`) to make it the default.
+
+![Setup, Tools: the card of Bazilion's extension for Chrome, not connected yet, with its folder, a button to copy it and the three steps.](/screenshots/chrome-extension.webp)
+
+An Agent asked to use your Chrome while the extension is not connected asks you nothing: it
+tells you these steps in the conversation, with the folder. Once it is added, ask again.
 
 The card, `bazilion chrome-extension` and `bazilion doctor` say whether a Chrome is connected. The
 extension connects by itself whenever Bazilion and Chrome both run, to this Bazilion only: beside
