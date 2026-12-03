@@ -1,11 +1,93 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.75.1 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.76.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.76.0
+
+Published **2026-12-03**. A new guide, [Compatibility](/docs/compatibility/), says what every 1.x
+release will keep working, from 1.0: your home, the CLI's commands and flags, setting names and
+values, the files Agents read and write, backups, Linux and macOS. And the fixes a review of the
+whole application before 1.0 found: long conversations full of pictures, backups that could not
+be restored, a start refused after a crash, replies between Agents in the wrong conversation. The
+embedded Pi engine stays at 1.7.0; the database moves to schema 12. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.76.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.76.0`. The database gains one column, with a copy from before kept
+in `upgrades/`; 0.75.1 refuses a home that 0.76.0 has run, so going back means putting that copy
+in place ([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **[Compatibility](/docs/compatibility/).** From 1.0, a change that would break your home, a
+  command or flag, a setting, the files Agents read and write, or a backup waits for 2.0. The
+  HTTP API and the `--json` output of commands may change in any release.
+- **One topic, many conversations** in the Telegram guide: the topic follows the Agent's active
+  conversation, and shows its replies from every conversation
+  ([Telegram](/docs/telegram/#one-topic-many-conversations)).
+
+### Fixed
+
+- **Long conversations with pictures.** Each turn's last message carried every picture of the
+  whole conversation: past 40 MB every turn of it was reported as failed, and past 64 MB it
+  could not be opened. A conversation now says where each picture is, and the page loads each
+  one when it comes into view, whatever the conversation's size.
+- **Backups that could not be restored.** Restore refused a symbolic link pointing outside the
+  home, such as the one in any Python environment an Agent made, and hard links. It now keeps
+  both as they were, and still never writes through a link. `backup restore --force` refuses a
+  folder that is not a Bazilion home instead of deleting it
+  ([restore](/docs/backup-recovery/#restore)).
+- **Bazilion refusing to start after a crash** whose `daemon.pid` named a process number another
+  program had taken since. Closing the terminal that runs `bazilion dashboard` or
+  `bazilion serve` now stops Bazilion cleanly.
+- **A reply between Agents is handled in the conversation that asked**, also when you have moved
+  to another one since ([conversations](/docs/conversations/)). Messages an Agent was handling
+  when Bazilion stopped are delivered again at the next start instead of being lost.
+- **The CLI sends your token only to the Bazilion of its home**, on the port that Bazilion says
+  it listens on, never to whatever answers on its usual port while it is stopped.
+- **An Agent's tabs never open Bazilion's own pages**, even with private addresses allowed: in
+  your Chrome they are signed in as you ([security](/docs/security/)).
+- Archiving, deleting or moving a busy Agent is refused before its helpers are stopped; a
+  helper's conversation cannot be continued while the helper still works in it; an archived
+  Agent runs no turn, also through `bazilion agent chat`; a schedule whose conversation can no
+  longer be read runs in the active one instead of never.
+- An unreadable `update.json` keeps the release from before an update, and the file is written
+  so that a power cut leaves it whole. The message for a database Bazilion does not know no
+  longer suggests a reset.
+
+### Changed
+
+- `bazilion config set NAME` and `bazilion telegram config set --chat <id>` ask for a value left
+  out without showing it, so that a key need not be on the command line
+  ([settings](/docs/configuration/#settings-and-secrets)).
+- An Agent's secret cannot be named after a trust, proxy or Docker setting
+  (`NODE_TLS_REJECT_UNAUTHORIZED`, `HTTP_PROXY`, `DOCKER_HOST` and their kind): one stored that
+  way before stays listed, to be removed, and reaches no command
+  ([secrets](/docs/questions/#secrets-an-agent-asks-for)).
+- A browser that signs in again (each start of `bazilion dashboard`, `bazilion open`, the
+  Bazilion app) ends the session it had, so **Browser sessions** on **Setup → Access** lists one
+  per browser; the times there are in your time zone.
+
+### Limits
+
+- The one-time code of a sign-in link is on the command line of the program that opens your
+  browser, which other users of the computer can read. It works once, for two minutes, and your
+  browser uses it at once; a later release keeps it off the command line.
+- Your browser sends Bazilion's session cookie to any page on 127.0.0.1, whatever its port: on a
+  computer you share, open no page there you do not know ([security](/docs/security/)).
 
 ## Bazilion 0.75.1
 
@@ -523,86 +605,3 @@ in `upgrades/`. The Team templates there are go on making Teams that read About 
   header waits for first run before asking for the Attention count, the live feed and the
   lists of **Jump to**. The voices of a speech model chosen under **Setup → Models** can be
   listed then.
-
-## Bazilion 0.70.0
-
-Published **2026-11-30**. Agents write skills for themselves: what one has worked out how to do,
-it writes down, and its next turn has it. What your Agents are told about you is written once,
-for every Team, with each Team's own notes beside it. The embedded Pi engine stays at 1.7.0. See
-the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.70.0).
-
-### Install or upgrade
-
-From 0.68.0 or 0.69.0, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.70.0`. The database is upgraded when 0.70.0 first starts, with a
-copy from before kept in `upgrades/`:
-
-- **The Default Team's USER.md becomes About you**, and that Team's own notes start empty, so
-  its Agents are told what they were told before. The Default Team is the one whose ID is
-  `default`, whatever it is called now.
-- **Every other Team keeps its text as its notes**, and is told About you beside them from now
-  on. Lines that both hold are said twice until you or an Agent tidy them. Switch **Read About
-  you** off for a Team that should not be told what the Default Team's USER.md said.
-- 0.69.0 refuses a home that 0.70.0 has run; to go back, put the copy in place
-  ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Agents write skills for themselves.** When an Agent has worked out how to do something that
-  will come back (a deploy, a report, the quirks of an API), it writes that down as a skill:
-  when you say "remember how to do this", or on its own. Nobody is asked first, and its next
-  turn has it. This replaces the reviewed learning removed in 0.66.0
-  ([skills](/docs/concepts/#skills)).
-  - The conversation says **Wrote the skill** with its name.
-  - The skill is its author's alone. A teammate gets it when you switch it on in that Agent's
-    **Skills** sheet, and templates that take all skills leave it out.
-  - An Agent rewrites only skills it wrote, and only while nobody else has them: a skill you
-    gave to another Agent, or named in a template, is yours to change from then on.
-  - It cannot take a name that a skill has, or that another Agent or a template still points
-    at.
-  - It passes the scan imported skills get. A skill with findings is not saved, and the Agent
-    is told which lines.
-- **Manage → Skills says who wrote what**, and opens any skill. A skill an Agent wrote is marked
-  **Written by an Agent**, with the Agent, its Team and when. **Read and edit…** in a row's
-  menu opens the `SKILL.md` of any skill, imported ones included; `bazilion skill show <name>`
-  and `bazilion skill set <name> --file <SKILL.md>` do the same from a terminal.
-- **About you, written once for every Team.** **Setup → About you**, or `bazilion about-you
-  set`, holds what is true of you everywhere, and the Agents of every Team are told it on every
-  turn. Each Team keeps its own notes beside it, for your role there: **About you in this
-  Team** in the Team tab. What an Agent learns about you goes to About you, from whichever Team
-  it is in, and reaches the others at their next turn
-  ([About you](/docs/concepts/#about-you-and-memory)).
-- **A Team can leave About you out.** The switch **Read About you** on its card, or `bazilion
-  team about-you <team> off`, is for a Team that works for someone else: its Agents are then
-  told its own notes only, and can neither read nor change About you.
-
-### Changed
-
-- Removing a skill detaches it from every Agent that had it. Before, their instructions went on
-  naming it as unavailable.
-- Templates that take all skills attach every imported skill, not the ones Agents wrote.
-- The skill scan finds more characters a reader does not see (tags, fillers, soft hyphens). An
-  import that holds them needs your yes, as any finding does.
-- `bazilion skill show`, `about-you show` and `team user-md show` print control characters
-  escaped, so that a text an Agent wrote cannot drive your terminal; `--raw` prints it as it is.
-- The Team tab says **About you in this Team** where it said **About you · USER.md**.
-
-### Limits
-
-- What an Agent reads can end in a skill that steers its later turns. The scan reads patterns,
-  not meaning; such a skill stays with its author until you attach it elsewhere, and is listed
-  with who wrote it ([security](/docs/security/#what-steers-an-agent)).
-- A skill an Agent writes is one `SKILL.md` of plain text. Scripts it needs stay in the Team's
-  folder.
-- A skill cannot be shared with every Agent at once; you attach it Agent by Agent.
-- Every Agent that reads About you can rewrite all of it, and there is no history of it. A
-  backup has the text of its day.
-- About you and a Team's notes hold at most 12,000 bytes each.
-- A Team made from a Team template reads About you, also when the Team it was saved from did
-  not.

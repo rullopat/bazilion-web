@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.75.1 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.76.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -141,6 +141,9 @@ bazilion config rm BAZILION_BROWSER_ATTACH                 # back to its default
 A value is checked before it is stored, on the page and by `config set`: a choice must be one of
 its values, a switch `true` or `false`, a number whole and in range, an address `http://` or
 `https://`. With `NAME=value` pairs, either all are stored or none.
+`bazilion config set NAME` with the value left out asks for it without showing what you type,
+so that a key is neither in your shell's history nor in the list of processes; it can be piped
+in too.
 
 Secrets (API keys, tokens) are stored as AES-256-GCM envelopes in the `secrets` table, with a key
 derived from the bootstrap token in `auth.json`; other values are plain text in `config`. Anyone

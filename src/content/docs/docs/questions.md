@@ -87,5 +87,11 @@ bazilion agent secret set <agent> GITHUB_TOKEN --hosts api.github.com
 bazilion agent secret rm <agent> GITHUB_TOKEN
 ```
 
+A name that Bazilion or a command's process already uses (`PATH`, `OPENAI_API_KEY`,
+`BAZILION_*`) is refused, and so is one that would change whom a program trusts or goes through:
+`NODE_TLS_REJECT_UNAUTHORIZED`, `NODE_EXTRA_CA_CERTS`, `SSL_CERT_FILE`, `SSL_CERT_DIR`, the
+`HTTP_PROXY` family and `DOCKER_HOST` with its siblings. A secret stored under such a name before
+0.76.0 stays listed, to be removed, and reaches no command.
+
 This keeps the value out of the conversation; it is not a sandbox. A command can still send it
 elsewhere or change it, and only the exact value is taken out of output.
