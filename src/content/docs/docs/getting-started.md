@@ -229,8 +229,9 @@ bazilion uninstall --yes          # reset without asking
 bazilion uninstall --yes --all    # also delete installed skills, then the emptied home
 ```
 
-The reset deletes `bazilion.db`, `auth.json`, `profiles/`, `agents/`, `teams/` and `browsers/`,
-and keeps `skills/`. It refuses while the daemon runs. Linked Team slots are unlinked; the
+The reset deletes `bazilion.db`, `auth.json`, `profiles/`, `agents/`, `teams/`, `browsers/` and
+`chrome-extension/` (remove the extension from Chrome too, at `chrome://extensions`), and keeps
+`skills/`. It refuses while the daemon runs. Linked Team slots are unlinked; the
 projects they point to are not touched. Provider keys and the Telegram setup must be entered
 again afterwards.
 
