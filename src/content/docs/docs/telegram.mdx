@@ -79,7 +79,7 @@ group is reachable and is a forum, that the bot can manage topics, and that Priv
 <TabItem label="CLI">
 
 ```sh
-bazilion telegram config set --token <BOT_TOKEN> --chat <CHAT_ID>
+bazilion telegram config set --chat <CHAT_ID>   # asks for the bot token, not shown
 bazilion telegram health          # the preflight checks
 bazilion telegram config show     # the token is masked
 ```
@@ -135,8 +135,9 @@ bazilion telegram unbind <agent>
 </Tabs>
 
 In an Agent topic, plain messages, photos, voice notes and files go to the Agent's
-[follow-up queue](/docs/follow-up-queue/) and run one turn at a time; a 👀 reaction shows the
-message was received. Photos reach the model as images; other files (up to 20 MB) are saved for
+[follow-up queue](/docs/follow-up-queue/) and run one turn at a time, in the Agent's active
+conversation ([below](#one-topic-many-conversations)); a 👀 reaction shows the message was
+received. Photos reach the model as images; other files (up to 20 MB) are saved for
 the Agent to read. A voice note is turned into words before the turn when a model is chosen under
 **Transcription** on **Setup → Models**, and with a **Speech** model too, it is answered by a
 voice note after the text ([speech](/docs/tools/#speech)).
@@ -158,6 +159,21 @@ A command that needs your [approval](/docs/coding-environment/#dangerous-command
 chat you are watching, on the web or in a terminal, and is still waiting after half a minute is posted in the topic too, with **Allow once**,
 **Always** (keeps a rule for that command) and **Deny**. Only the paired owner can use them. Once the command is decided, there, on the web
 or by timing out, the message says how.
+
+## One topic, many conversations
+
+An Agent has one topic, and [conversations](/docs/conversations/) of its own. The topic follows
+the Agent's active conversation, the one last picked or started on the web or in the CLI:
+
+- What you write in the topic goes to the active conversation. Start or pick another one on the
+  web, and your next message in the topic goes there: the Agent answers from that conversation's
+  history, not from what was said in the topic before. Refer to it, and the Agent finds it with
+  `recall`.
+- The topic shows the Agent's replies from every conversation, one after the other, without
+  saying which one each comes from: the web chat, a schedule that runs in a conversation of its
+  own, a reply from another Agent handled where its question was asked.
+- Conversations cannot be started or picked from Telegram, and the topic's history stays as it
+  is when the active conversation changes.
 
 ## Who can use the bot
 

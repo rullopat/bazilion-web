@@ -166,6 +166,8 @@ bazilion agent chat <agent-id> --message "say hi"
 
 ## Upgrade
 
+What an upgrade keeps working through 1.x is in [compatibility](/docs/compatibility/).
+
 Since 0.68.0 Bazilion says when a newer release is out. When it starts and once a day it asks the
 npm registry for the latest release; when one is newer, **Update** shows at the top of every
 page, and the Version card under **Setup → System** names it, with a link to
@@ -194,7 +196,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.75.1` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.76.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
