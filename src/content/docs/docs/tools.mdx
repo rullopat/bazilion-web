@@ -130,7 +130,8 @@ inactivity. Its settings are on the **Browser** card under
 | `BAZILION_BROWSER_ENABLED` | `true` | Give Agent turns the browser tools |
 | `BAZILION_BROWSER_EXECUTABLE_PATH` | discovery | Browser binary; otherwise the first installed Chrome, Brave, Edge or Chromium, then the downloaded Chromium |
 | `BAZILION_BROWSER_ATTACH` | `false` | Which browser, unless you say otherwise: `true` starts every conversation in [your running browser](#your-running-browser) |
-| `BAZILION_BROWSER_ATTACH_URL` | found | DevTools address of the running browser, such as `http://127.0.0.1:9222` |
+| `BAZILION_BROWSER_ATTACH_URL` | extension | DevTools address of a browser started with its own debugging port, such as `http://127.0.0.1:9222`, used instead of your Chrome |
+| `BAZILION_BROWSER_TAB_GROUPS` | `bazilion` | In your Chrome, Agents' tabs go into one tab group, "Bazilion"; `team` gives each Team a group of its own |
 | `BAZILION_BROWSER_HEADLESS` | `true` | `false` opens a visible window; not used with a running browser |
 | `BAZILION_BROWSER_ALLOW_PRIVATE_NETWORK` | `false` | Turn the SSRF proxy off; local development only |
 | `BAZILION_BROWSER_IDLE_MS` | `900000` | Stop a browser after 15 minutes idle |
@@ -173,26 +174,42 @@ conversation, later turns included. Other conversations keep the default.
 
 ### Your running browser
 
-In your running browser, Agents work in the Chrome or Chromium you have open, signed in wherever
-you are: in a conversation that moved there, or in every conversation with `BAZILION_BROWSER_ATTACH=true`.
+In your running browser, Agents work in your Chrome, signed in wherever you are, through
+Bazilion's extension: in a conversation that moved there, or in every conversation with
+`BAZILION_BROWSER_ATTACH=true`. Once the extension is added, Chrome asks nothing, not after
+Bazilion updates or restarts, nor after Chrome or the computer does.
 
-1. In Chrome 144 or later, open `chrome://inspect/#remote-debugging` and allow remote debugging.
-2. Ask the Agent to use your Chrome, or choose **My running Chrome** on the **Browser** card under
-   **Setup → Tools** (`bazilion config set BAZILION_BROWSER_ATTACH true`) to make it the default.
-3. When the Agent reaches your Chrome, Chrome asks whether to allow the connection. Allow it within
-   a minute. Chrome asks again only once it or Bazilion has restarted.
+1. Add the extension to Chrome, once. Bazilion keeps it in its home, in `chrome-extension/`: the
+   **Browser** card under **Setup → Tools** shows the folder with a button to copy it, and so does
+   `bazilion chrome-extension`. In Chrome, open `chrome://extensions`, turn on **Developer mode**,
+   choose **Load unpacked** and pick that folder (in that dialog, ⌘⇧G on a Mac or Ctrl+L on Linux
+   lets you paste the path).
+2. Ask the Agent to use your Chrome, or choose **My running Chrome** on the **Browser** card
+   (`bazilion config set BAZILION_BROWSER_ATTACH true`) to make it the default.
 
-For another Chromium-family browser, or a profile outside the default place, start it with
+The card, `bazilion chrome-extension` and `bazilion doctor` say whether a Chrome is connected. The
+extension connects by itself whenever Bazilion and Chrome both run, to this Bazilion only: beside
+it Bazilion writes a key that only your home holds, and each side proves it holds that key before
+anything else is said. Chrome's remote-debugging switch (`chrome://inspect/#remote-debugging`) is
+not needed: leave it off. To take the extension away, choose **Remove** for it at
+`chrome://extensions`.
+
+For another browser, or a profile you keep the extension out of, start the browser with
 `--remote-debugging-port=9222 --user-data-dir=<directory>` and set
-`BAZILION_BROWSER_ATTACH_URL=http://127.0.0.1:9222`.
+`BAZILION_BROWSER_ATTACH_URL=http://127.0.0.1:9222`: Bazilion connects to that port instead.
 
 - An Agent sees and drives only the tabs it opens and the tabs those open. Your own tabs are never
-  listed, read or closed.
-- All Agents share one connection. Chrome asks you to allow every new connection and keeps no
-  answer, so Bazilion holds the one you allowed until Chrome quits, Bazilion stops (an update
-  restarts it) or `BAZILION_BROWSER_ATTACH_URL` names another browser. Chrome shows its "controlled by
-  automated test software" banner while it is open. When an Agent's session ends, its tabs close
-  and your browser keeps running.
+  listed, read or closed: through the extension, Bazilion does not even see them.
+- The Agents' tabs open in the background, in a tab group named "Bazilion". With **A group per
+  Team** under **Agents' tabs in your Chrome** (`BAZILION_BROWSER_TAB_GROUPS=team`), each Team's
+  Agents get a group of their own, "Bazilion · " and the Team's name, in a colour of its own.
+- While an Agent works in your Chrome, Chrome shows its bar "Bazilion started debugging this
+  browser"; **Cancel** there takes the Agent's tabs from it. When an Agent's session ends, its tabs
+  close. When Bazilion stops, the extension lets go of them and they stay open, as yours.
+- A release that changes the extension writes the new one into the folder; Chrome takes it at its
+  next start, and until then the card asks you to reload it at `chrome://extensions`. One Chrome
+  is connected at a time.
+- Chrome lets no extension open a `data:` address as a page, so an Agent cannot open one there.
 - An Agent's saved profile is left as it is for when you turn the mode off.
 
 <Aside type="caution">
@@ -200,8 +217,9 @@ In your running browser the Agent acts as you on every site you are signed in to
 post, send, buy, delete or change settings only when you asked for exactly that. The daemon's proxy
 cannot cover this mode: each request of an Agent's tab is checked against the same rules instead,
 which misses a service worker's requests, the first request of a tab that a page opened and a host
-name whose address changes after the check. Downloads are refused in the Agent's tabs only. Use the
-mode with Agents and tasks you trust.
+name whose address changes after the check. Downloads are refused in the Agent's tabs only; one of
+yours from the same address, started within moments of an Agent's, is taken for the Agent's. Use
+the mode with Agents and tasks you trust.
 </Aside>
 
 <Aside type="caution">
