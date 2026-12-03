@@ -1,11 +1,67 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.74.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.75.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.75.0
+
+Published **2026-12-03**. Agents work in your Chrome through an extension of Bazilion's own: Chrome
+asks you once, when you add it, and never again, not after Bazilion updates or restarts, nor after
+Chrome or the computer does. Agents' tabs go into a tab group of their own. The embedded Pi engine
+stays at 1.7.0, and the database at schema 11. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.75.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.75.0`. If Agents work in your Chrome, add the extension once (below):
+until you do, an Agent asked to use your Chrome says the extension is not connected. Going back to
+0.74.0 needs nothing.
+
+### Added
+
+- **Bazilion's extension for Chrome.** Chrome asked to allow every new connection made through its
+  remote-debugging switch, and kept no answer. Bazilion now writes an extension into its home, in
+  `chrome-extension/`: in Chrome, open `chrome://extensions`, turn on **Developer mode**, choose
+  **Load unpacked** and pick that folder. It connects by itself whenever Bazilion and Chrome both
+  run ([your running browser](/docs/tools/#your-running-browser)).
+- **Where it stands:** a new card under **Browser** on **Setup → Tools** shows the folder with a
+  button to copy it, the steps, and whether Chrome is connected; so do `bazilion chrome-extension`
+  and `bazilion doctor`.
+- **To your Bazilion only.** Beside the extension Bazilion writes a key that only your home holds,
+  and each side proves it holds that key before anything else is said: no other program on the
+  computer can drive your Chrome through it. Chrome's remote-debugging switch is no longer needed.
+- **Only the Agents' tabs.** An Agent sees and drives only the tabs it opens and the tabs those
+  open, and Bazilion no longer even sees yours. When Bazilion stops, the Agents' tabs stay open,
+  as yours.
+- **In a tab group,** "Bazilion", or one per Team with **A group per Team**
+  (`BAZILION_BROWSER_TAB_GROUPS=team`), each in a colour of its own.
+
+### Changed
+
+- Bazilion no longer finds your Chrome through its remote-debugging switch: it is reached through
+  the extension. A browser you start with a debugging port of its own is still reached through
+  `BAZILION_BROWSER_ATTACH_URL`.
+
+### Limits
+
+- Chrome lets no extension open a `data:` address as a page, so an Agent cannot open one in your
+  Chrome.
+- Chrome does not say which tab started a download: a download of yours from the same address,
+  started within moments of an Agent's, is taken for the Agent's and refused.
+- A release that changes the extension writes it into the folder, and Chrome takes it at its next
+  start; until then the card asks you to reload it at `chrome://extensions`. One Chrome is
+  connected at a time.
 
 ## Bazilion 0.74.0
 
@@ -575,75 +631,3 @@ the home lived with (your computer), and you change that on the Commands card
   replace those keys where they come from too.
 - Other users of the same computer can reach, without a token, the debugging port and the proxy
   of an Agent's browser. That was so before this release; the Security guide now says it.
-
-## Bazilion 0.68.0
-
-Published **2026-11-29**. Bazilion says when a newer release is out, and updates itself when you
-say so: **Update** shows at the top of every page, and **Update now** under **Setup → System**,
-or `bazilion update` in a terminal, installs the release and starts Bazilion again. A release
-that does not start is replaced by the one before. On Linux, Bazilion can run in the background
-from login on, as the Bazilion app does on a Mac. The embedded Pi engine stays at 1.7.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.68.0).
-
-### Install or upgrade
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.68.0`. The database schema does not change. Releases before this
-one cannot update themselves, so this upgrade is still made by hand; from 0.68.0 on, Bazilion
-offers the next release itself ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **A notice when a release is out.** When it starts and once a day, Bazilion asks the npm
-  registry for the latest release. When one is newer, **Update** shows at the top of every page,
-  and the Version card under **Setup → System** names it, with a link to this page. **Look for
-  new releases** on the card (`BAZILION_UPDATE_CHECK`) switches that off; **Look now** asks at
-  once. Nothing is installed by itself.
-- **Update now.** After you confirm, Bazilion waits for the turns that are running, installs the
-  release beside the one that runs and starts it. Open pages say **Updating Bazilion** and come
-  back by themselves, in about a minute. **Do not update** gives it up while it still waits.
-- **A release that does not start is put back.** The release before is started again, and when
-  the new one had already upgraded the database, the copy from before that upgrade is put back
-  too; the upgraded one is kept in `upgrades/`. Every page says that the update failed, and the
-  Version card keeps what the release said. Stopping Bazilion while the new release is still
-  starting puts nothing back: the next start goes on with the update. A stop while the release
-  is still being downloaded gives the update up; it can be asked for again.
-- **`bazilion update`** does the same from a terminal; `--check` only asks whether a release is
-  out, `--cancel` gives up an update that is waiting.
-- **Bazilion in the background on Linux.** `bazilion service install` makes a systemd service of
-  yours that runs Bazilion from login on, and again ten seconds after it fails; `bazilion service
-  status` and `bazilion service remove` say how it is and take it away, and `bazilion open` starts
-  it when it is stopped ([install on Linux](/docs/getting-started/#install-on-linux)).
-
-### Changed
-
-- **The one-line installer on Linux** sets that service up where systemd runs services for your
-  user, and opens the browser signed in, or prints the sign-in link on a computer without a
-  desktop. Elsewhere (most containers) it says how to start Bazilion, as before.
-- Where Bazilion cannot replace itself (a source checkout, an install that needs `sudo`, a daemon
-  started alone with `bazilion serve`, a release that needs a newer Node.js), the card and
-  `bazilion update` say why, and give the command to run where there is one.
-- The Bazilion app's service gives Bazilion a minute to stop, as the Linux service does.
-
-### Fixed
-
-- `bazilion dashboard` waits for a daemon that is still starting, and says at once when it has
-  ended. It used to give up after twenty seconds either way: too long for a daemon that had
-  already failed, too short for one upgrading a large database.
-- When the daemon ends by itself, `bazilion dashboard` stops the web UI and ends too, so the
-  Bazilion app's service, or the Linux service, starts both again. It used to leave the web UI
-  running with nothing behind its pages.
-
-### Limits
-
-- Bazilion is away while the release downloads and starts, about a minute. Background jobs
-  still running are stopped and their Agents told, as at any restart; turns are waited for.
-- There are no automatic updates, and Bazilion cannot be updated from Telegram or by an Agent.
-- What a release that failed to start had changed in the home, other than the database, stays;
-  what it wrote to the database it had upgraded is in the copy kept in `upgrades/`.
-- The updates were checked against a stand-in registry, on macOS under the Bazilion app's
-  service and on Linux with and without systemd: 0.68.0 is the first release that can update, so
-  its first real update is to the release after it.

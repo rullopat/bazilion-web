@@ -172,7 +172,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.74.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.75.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -229,8 +229,9 @@ bazilion uninstall --yes          # reset without asking
 bazilion uninstall --yes --all    # also delete installed skills, then the emptied home
 ```
 
-The reset deletes `bazilion.db`, `auth.json`, `profiles/`, `agents/`, `teams/` and `browsers/`,
-and keeps `skills/`. It refuses while the daemon runs. Linked Team slots are unlinked; the
+The reset deletes `bazilion.db`, `auth.json`, `profiles/`, `agents/`, `teams/`, `browsers/` and
+`chrome-extension/` (remove the extension from Chrome too, at `chrome://extensions`), and keeps
+`skills/`. It refuses while the daemon runs. Linked Team slots are unlinked; the
 projects they point to are not touched. Provider keys and the Telegram setup must be entered
 again afterwards.
 
