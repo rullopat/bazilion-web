@@ -10,9 +10,11 @@ available to read, rename and continue.
 A conversation starts as `Conversation N` and takes its name from the first message you send in
 it (the first line, 60 characters at most), unless you named it yourself.
 
-- **Web:** the menu at the top right of the chat lists the Agent's conversations. Pick an earlier
-  one to read it; **Continue this conversation** makes it the active one. The menu also starts a
-  **New conversation** and renames the one on screen. `/new` in the composer opens the same menu.
+- **Web:** the menu at the top right of the chat lists the Agent's conversations, the newest
+  first; **Show older** at its end adds the next ones. Pick an earlier one to read it; **Continue
+  this conversation** makes it the active one. The menu also starts a **New conversation** and
+  renames the one on screen. `/new` in the composer starts a new conversation, and what you type
+  after it (`/new Plan the launch`) waits in the message box of the new one.
   A saved file in **Files** links to the conversation it came from.
 - **CLI:**
 
@@ -75,8 +77,10 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   searches the Agent's other conversations, every message of them, and reads one, when you refer
   to something said or found there; it never sees another Agent's conversations.
 - `/compact` in the web chat, or `bazilion agent chat-compact <agent>`, does the same at once. It
-  is a model call, like each automatic summary.
-- The bar above the conversation says how full the window is (`41K / 272K`, amber past 80%).
+  is a model call, like each automatic summary. What you type after it (`/compact keep the budget
+  figures`) tells the summary what to keep, as `chat-compact --instructions` does.
+- The meter under the message box, at the right, says how full the window is (`41k / 272k`,
+  amber past 80%).
 - `/context`, or `bazilion agent chat-context <agent>`, shows what the next turn would carry:
   prompt sections, tools, skills, what is written about you and history size, and how full the window is.
 - `bazilion agent chat-trim <agent> --keep N` keeps the first N messages for the next turn.

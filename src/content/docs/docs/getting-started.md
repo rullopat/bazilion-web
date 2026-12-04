@@ -174,7 +174,8 @@ page, and the Version card under **Setup → System** names it, with a link to
 [what's new](/docs/whats-new/). **Update now** on that card, or `bazilion update` in a terminal,
 installs it:
 
-1. After you confirm, Bazilion waits for the turns that are running; **Do not update**, or
+1. After you confirm, Bazilion waits for the turns that are running, and for the videos and
+   sounds being made, which the provider bills either way; **Do not update**, or
    `bazilion update --cancel`, gives it up meanwhile. Background jobs are stopped and their
    Agents told, as at any restart.
 2. It installs the release beside the one that runs and starts it. Open pages say **Updating
@@ -196,7 +197,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.77.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.78.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

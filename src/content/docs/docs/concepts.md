@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.77.0 bundles Pi 1.7.0,
+worker processes and the long-lived browser and MCP connections. Version 0.78.0 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -64,9 +64,13 @@ about you and its answer to whether the Team reads [About you](#about-you-and-me
 also save a live Team as a new template.
 
 ```sh
-bazilion team-template spawn <template> <team>
+bazilion team-template spawn <template> <team> --name "Launch"
 bazilion team-template save <team> <new-template>
 ```
+
+A Team's name is unique whatever its case, and can be changed in its settings or with
+`bazilion team edit <team> --name "New name"`; its ID, which commands and its folder use, never
+changes.
 
 ## Team Policy
 
@@ -193,9 +197,12 @@ that steers its later turns: see [Security](/docs/security/#what-steers-an-agent
 ## Turns
 
 Every turn, whether it comes from web or CLI chat, a follow-up, Telegram, a schedule or an inbox
-wake, runs the same way in a short-lived worker process and gets the same tools. Only two things
-depend on someone being there: `ask_user` questions, and dangerous-command approval, which is
-denied when nobody can answer. See [Tools & integrations](/docs/tools/).
+wake, runs the same way in a short-lived worker process and gets the same tools. What depends on
+someone being there is what they do: `ask_user` and `secret_request` say that nobody can answer,
+`agent_create` adds teammates only in a turn you started, and dangerous-command approval is denied
+when nobody can answer. The tools and the system prompt stay the same from turn to turn, and each
+message says when it was sent (`[Sent Fri 2026-12-04 14:05]`), so the model provider can reuse its
+cache of the conversation. See [Tools & integrations](/docs/tools/).
 
 ## State on disk
 
