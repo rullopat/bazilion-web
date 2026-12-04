@@ -171,6 +171,7 @@ export default defineConfig({
             { label: 'Growth and retention', slug: 'docs/growth-and-retention' },
             { label: 'Backup and recovery', slug: 'docs/backup-recovery' },
             { label: 'Private access & mobile', slug: 'docs/private-access' },
+            { label: 'Developer tools', slug: 'docs/developer-tools' },
           ],
         },
         {

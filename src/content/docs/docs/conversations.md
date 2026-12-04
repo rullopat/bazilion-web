@@ -12,9 +12,11 @@ it (the first line, 60 characters at most), unless you named it yourself.
 
 - **Web:** the menu at the top right of the chat lists the Agent's conversations, the newest
   first; **Show older** at its end adds the next ones. Pick an earlier one to read it; **Continue
-  this conversation** makes it the active one. The menu also starts a **New conversation** and
-  renames the one on screen. `/new` in the composer starts a new conversation, and what you type
-  after it (`/new Plan the launch`) waits in the message box of the new one.
+  this conversation** makes it the active one. The menu also starts a **New conversation**,
+  renames the one on screen, and shows its [requests to the model](/docs/developer-tools/) while
+  Developer tools are on or it has some recorded. `/new` in the composer starts a new
+  conversation, and what you type after it (`/new Plan the launch`) waits in the message box of
+  the new one.
   A saved file in **Files** links to the conversation it came from.
 - **CLI:**
 
@@ -24,6 +26,7 @@ it (the first line, 60 characters at most), unless you named it yourself.
   bazilion conversation new <agent> [--title "Next task"]
   bazilion conversation rename <agent> <conversation-id> "Weekly report"
   bazilion conversation select <agent> <conversation-id>      # continue an earlier one
+  bazilion conversation requests list <agent> <conversation-id>  # its requests to the model
   ```
 
 What reaches an Agent goes to its active conversation: a message in the chat, the CLI or its

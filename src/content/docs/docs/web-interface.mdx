@@ -117,7 +117,11 @@ The middle pane streams the open Agent's conversation.
 
 The bar above the conversation names the Agent, its Team and its model. Its menu lists the
 Agent's [conversations](/docs/conversations/), the newest first with **Show older** at the end:
-read an earlier one, continue it, start a new one or rename one.
+read an earlier one, continue it, start a new one or rename one, and, with
+[Developer tools](/docs/developer-tools/) on, see its **Requests to the model**. In a narrow
+column, beside the list and the side panel or on a phone, what does not fit on the bar's line
+goes to the next: the Agent and its Team, the model, then the conversation menu with the panel
+button, none of them cut.
 
 ![Mira's conversation with a hand-off card for three teammates, and the Connections tab beside it.](/screenshots/handoffs.webp)
 
@@ -331,8 +335,11 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
 - **System** (`/config/system`): first the version Bazilion runs and the newest release, with
   **Update now** when one is out ([upgrade](/docs/getting-started/#upgrade)); then the
   installation's health, how Agents run commands, and **Backup**: **Download backup** saves an
-  archive of the home, encrypted when an age recipient is saved in **Encrypt to**, and a schedule has Bazilion make one by itself, every day or every week
-  ([backup](/docs/backup-recovery/#on-a-schedule)).
+  archive of the home, encrypted when an age recipient is saved in **Encrypt to**, and a
+  schedule has Bazilion make one by itself, every day or every week
+  ([backup](/docs/backup-recovery/#on-a-schedule)). Last, **Developer tools**: **Record requests
+  to the model** keeps each request a turn sends, to read in the conversation's
+  **Requests to the model** ([developer tools](/docs/developer-tools/)).
 
 ![Setup, Models: six chat models with their size, price and who uses them, the image model, and three providers that each say when they were last tested.](/screenshots/models.webp)
 

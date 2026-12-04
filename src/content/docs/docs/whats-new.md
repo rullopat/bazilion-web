@@ -1,11 +1,65 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.78.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.79.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.79.0
+
+Published **2026-12-04**. **Developer tools** show how a conversation reaches the model: each request
+a turn sends, how much of it the provider read from its prompt cache, and where a request started
+differently from the one before, which is where the cache stops helping. And the bar above a
+conversation no longer breaks in a narrow column. The embedded Pi engine stays at 1.7.0, and the
+database schema does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.79.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.79.0`. Nothing to change: Developer tools stay off until you turn
+them on. The schema does not change, so 0.78.0 still opens a home that 0.79.0 has run.
+
+### Added
+
+- **[Developer tools](/docs/developer-tools/): the requests sent to the model.** Turn on **Record
+  requests to the model** under **Setup → System** (`BAZILION_RECORD_REQUESTS`), and **Requests
+  to the model** in a conversation's menu shows:
+  - one bar per request, its prompt tokens split into those read from the cache and those
+    processed, with a mark where the start changed;
+  - the list, with each request's model, tokens, times and how it started (`Same start`, or
+    `Changed at tools › schedule_add › description` with how much of the prompt was kept);
+  - one request in detail: its tools, system prompt, messages and settings with their sizes,
+    what changed since the request before, and the body as sent, to copy or download.
+
+  `bazilion conversation requests list|show|rm` show and delete the same from a terminal.
+  Recording is off by default, since it keeps about as much again as the conversations; keys and
+  tokens Bazilion knows are left out of what it keeps, and backups leave the requests out.
+
+![Dev's requests to the model: five bars, the fourth processed almost whole after Dev's SOUL.md changed.](/screenshots/requests.webp)
+
+### Fixed
+
+- **The bar above a conversation no longer breaks in a narrow column.** Beside the list and the
+  side panel, a long Agent or Team name squeezed the Team to an empty pill, cut the model and
+  the conversation's title to a letter or two, and pushed the side-panel button out of the bar.
+  What does not fit on the bar's line now goes to the next: the Agent and its Team, the model,
+  then the conversation menu with the panel button, none of them cut.
+
+### Limits
+
+- Not recorded: the summaries made when a conversation is compacted, a command review's verdict,
+  and the requests of image, video, speech and search tools.
+- How much of a changed start was kept is an estimate in characters, not the provider's tokens;
+  on a local server whose chat template orders the prompt otherwise, the place found is a guess.
 
 ## Bazilion 0.78.0
 
@@ -573,65 +627,3 @@ Or `npm install -g bazilion@0.71.2`. The database does not change
   started with a debugging port, which never asks. Chrome's dialog on your own profile has not
   been tried by us yet.
 - A connection that stops answering is kept until Chrome or Bazilion restarts.
-
-## Bazilion 0.71.1
-
-Published **2026-12-01**. Bazilion can be opened on a phone however it was installed: the address
-other devices use is now a setting, and the computer Bazilion runs on keeps its own address beside
-it. The "Bazilion was updated" notice no longer comes back after the reload, and what comes in
-through Tailscale Funnel is refused. The embedded Pi engine stays at 1.7.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.71.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.71.1`. The database does not change
-([upgrading](/docs/getting-started/#upgrade)).
-
-### Fixed
-
-- **The address other devices open Bazilion at is a setting.** Reaching Bazilion from a phone
-  through Tailscale Serve needed `BAZILION_PUBLIC_ORIGIN` in the environment Bazilion was started
-  in, which the Bazilion app on macOS and the Linux service cannot be given: after the installer
-  there was no way to open Bazilion on a phone. The address is now saved under **Setup →
-  Access**, **From other devices**, or with `bazilion config set BAZILION_PUBLIC_ORIGIN
-  https://<name>.ts.net`, and holds from the next request, with nothing restarted. The variable
-  still works, and wins ([private access](/docs/private-access/#set-up)).
-- **This computer keeps its own address.** Once the address for other devices was set,
-  `http://127.0.0.1:4322` answered "not found", so `bazilion open` and the Bazilion app stopped
-  working on the computer Bazilion runs on. Both addresses now answer, each with sessions of its
-  own.
-- **"Bazilion was updated. Reload" came back after the reload.** After an update, a page that had
-  been reloaded, and so ran the new release, was told to reload again whenever it showed a saved
-  file it had shown before the update, for up to an hour, and reloading changed nothing. The
-  browser keeps the start of a saved file for an hour, and the page read in that kept answer
-  which release had sent it.
-- `bazilion login --server http://127.0.0.1:4321` was refused on a home that has an address for
-  other devices.
-- Under **Setup → Access**, a device whose push service answered while the page was refreshing
-  its list stayed off the list until the page was loaded again.
-
-### Changed
-
-- A device that reaches Bazilion at a name it does not answer at is told so, and where to set the
-  address, where it read "loopback development only" or "not found".
-- **Nothing that came in through Tailscale Funnel is answered.** Funnel opens the address Serve
-  gives Bazilion to the whole internet, which this guide always said not to use. Bazilion now
-  refuses it at every address, signed in or not.
-- **What a proxy passed on is not answered at `127.0.0.1`.** A request that names this computer
-  and carries a proxy's headers (`X-Forwarded-For`, `-Host`, `-Proto`, `Forwarded`) is refused:
-  Tailscale Serve puts them on everything it forwards, and that is how Bazilion tells another
-  device from its own computer. A tunnel that rewrites the host to `127.0.0.1` and adds those
-  headers no longer reaches Bazilion; give Bazilion the tunnel's HTTPS address instead.
-
-### Limits
-
-- **Not tried through Tailscale itself.** The two addresses were tried in a browser through a
-  stand-in that forwards as Tailscale Serve does (the same headers, HTTPS under another name).
-  A real tailnet, and a real phone, have not been tried by us yet.
