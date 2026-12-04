@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.78.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.79.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -170,6 +170,7 @@ The settings you are most likely to change:
 | `BAZILION_UPDATE_CHECK` | `true` | `false` stops the daily look for a newer release ([upgrade](/docs/getting-started/#upgrade)) |
 | `BAZILION_BACKUP_SCHEDULE` | `off` | `daily` or `weekly`: Bazilion backs itself up into `BAZILION_BACKUP_DIR`, keeps `BAZILION_BACKUP_KEEP` archives (7) and encrypts them to `BAZILION_BACKUP_RECIPIENT` when one is named ([backup](/docs/backup-recovery/#on-a-schedule)) |
 | `BAZILION_PUBLIC_ORIGIN` | none | the HTTPS address other devices open Bazilion at, through Tailscale Serve ([private access](/docs/private-access/#set-up)) |
+| `BAZILION_RECORD_REQUESTS` | `false` | Developer tools: each request sent to the model is kept with its conversation ([developer tools](/docs/developer-tools/)) |
 
 Read only from the process environment:
 
@@ -221,7 +222,7 @@ daemon refuses too. See [Upgrade](/docs/getting-started/#upgrade) and
   bazilion.db                 # every record, settings, encrypted secrets, tokens, saved results
   auth.json                   # bootstrap token; the CLI's remote target after `bazilion login`
   daemon.pid                  # PID of the running daemon
-  agents/<id>/                # SOUL.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/
+  agents/<id>/                # SOUL.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
   teams/<slug>/               # Team workspace (a directory, or a symlink to a project); memory/
   profiles/<id>/              # Agent templates
   skills/<name>/              # SKILL.md and helper files

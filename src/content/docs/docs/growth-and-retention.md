@@ -8,6 +8,7 @@ description: What grows in a Bazilion home, what is pruned by itself, and what y
 | `bazilion.db` | Agents, messages, saved results, settings, encrypted secrets | Use |
 | `agents/<id>/sessions/*.jsonl` | Conversation transcripts, tool output included | Turns |
 | `agents/<id>/uploads/` | Files attached to chats | Attachments |
+| `agents/<id>/requests/<conversation>/` | The requests sent to the model, each message and tool kept once | Turns, while [Developer tools](/docs/developer-tools/) are on |
 | `teams/<slug>/` | Team work tree and shared memory notes | The Agents' work |
 | `profiles/`, `skills/` | Agent templates and installed skills | You |
 | `browsers/<agent-id>/` | Managed browser profiles (cookies, logins) | Browsing |
