@@ -1,11 +1,96 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.76.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.77.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.77.0
+
+Published **2026-12-04**. Bazilion settles the names 1.0 will keep: every command, flag, setting and
+value that meant two things, or kept an old name, now says one thing, and the CLI refuses a flag a
+command does not take. Your scripts need changing once; your home moves by itself. An update no
+longer waits forever while Bazilion's extension is connected. The embedded Pi engine stays at
+1.7.0; the database moves to schema 13. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.77.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.77.0`. The update from 0.76.0 still runs that release's code: if
+**Updating…** stays for more than a few minutes while Bazilion's extension is connected, reload the
+extension at `chrome://extensions`, and the update goes on. The database is upgraded when 0.77.0
+first starts, with a copy from before kept in `upgrades/`; 0.76.0 refuses a home that 0.77.0 has
+run, so going back means putting that copy in place
+([upgrading](/docs/getting-started/#upgrade)). Then change your scripts and your environment
+once:
+
+| Before | Now |
+| --- | --- |
+| `bazilion agent delete <id>` | `bazilion agent rm <id>` |
+| `bazilion agent-template delete <id>` | `bazilion agent-template rm <id>` |
+| `bazilion agent-template update <id> …` | `bazilion agent-template edit <id> …` |
+| `bazilion agent-template edit <id> --file IDENTITY.md` | `bazilion agent-template file edit <id> IDENTITY.md` |
+| `bazilion agent chat-compact <id> --force` | `bazilion agent chat-compact <id> --yes` |
+| `bazilion agent skill add <id> <skill> --allow-warnings` | `bazilion agent skill add <id> <skill> --force` |
+| `bazilion agent secret set <id> <NAME> --from-file <path>` | `… --file <path>` |
+| `bazilion team-template spawn … --user-md-file <path>` | `… --about-you-file <path>` |
+| `bazilion serve --port <n> --host <h>` | `bazilion serve --daemon-port <n> --daemon-host <h>` |
+| `bazilion mcp add … --args "-y server"` | `bazilion mcp add … --arg -y --arg server` |
+| `bazilion result archive --team <t> --output f.zip` | `bazilion result download --team <t> --output f.zip` |
+| `bazilion inbox read <id>` | `bazilion inbox mark-read <id>` |
+| `bazilion inbox exchanges <team>`, `inbox stop <id>` | `bazilion team exchange list <team>`, `team exchange stop <id>` |
+| `bazilion memory read <team> <note>` | `bazilion memory show <team> <note>` |
+| `bazilion queue remove <agent> <id>` | `bazilion queue rm <agent> <id>` |
+| `bazilion provider models-set <name> <list>` | `bazilion provider models <name> <list>` |
+| `bazilion notification settings`, `notification configure …` | `bazilion telegram notices show`, `telegram notices set …` |
+| `bazilion notification devices`, `notification remove-device <id>` | `bazilion notification device list`, `notification device rm <id>` |
+| `bazilion approval rules`, `approval rm <id>` | `bazilion approval rule list`, `approval rule rm <id>` |
+| `bazilion login --clear` | `bazilion logout` |
+| `BAZILION_BROWSER_ATTACH=true` / `false` | `BAZILION_BROWSER=chrome` / `own` |
+| `BAZILION_WEB_SEARCH_ROUTE` | `BAZILION_WEB_SEARCH` |
+| `BAZILION_BASH_APPROVAL=dangerous` | `BAZILION_BASH_APPROVAL=ask` |
+| Attention kinds `trigger_failure`, `agent_loop_break` | `schedule_failure`, `exchange_stopped` |
+
+The settings your home stores (Setup, `bazilion config set`), the Attention items you
+acknowledged and the kinds Telegram notifies you of move to the new names by themselves. A
+setting in the daemon's own environment does not: change it where you set it.
+
+### Changed
+
+- **A flag a command does not take is refused**, with exit status 2, as are a flag left without
+  its value, words beyond a command's arguments, an unknown command and a missing argument.
+  Before, `agent list --json` printed a table, a typo such as `--no-notfy` was dropped without a
+  word, and `memory write t k We launch` stored "We" ([compatibility](/docs/compatibility/)).
+- **A command that deletes for good asks first** on a terminal, and `--yes` skips the question.
+  Without a terminal it is refused unless `--yes` is given, so a script says so and nothing waits
+  for an answer. `--force` now only
+  overrides a safety check, such as a skill's scan findings. `attention acknowledge` needs no
+  `--yes` any more.
+- **Keys stay off the command line:** `bazilion login` asks for the token, `mcp add|set --env
+  NAME` for the variable's value and `mcp add --ask-token` for the bearer token, without
+  showing them.
+- MCP commands take a server's name; `--agent` takes an id, a prefix or a name everywhere;
+  `mcp show` and `result show` print text, JSON with `--json`; `update --json` goes with
+  `--check` only; a piped `agent chat` exits non-zero when one of its lines failed.
+- A Team template file (`team-template export` and `import`) says `aboutYou`, and each slot's
+  `agentTemplate`; a file exported before 0.77.0 is refused with what to rename in it.
+- In the HTTP API and `--json`, a saved result's `sessionId` is `conversationId`, and its
+  `imageModel` is `model`.
+
+### Fixed
+
+- **An update could wait forever** while Bazilion's extension was connected to your Chrome: the
+  extension connected again while Bazilion was stopping, and held it open. A stopping Bazilion
+  now ends every connection, and takes none from the extension.
 
 ## Bazilion 0.76.0
 
@@ -561,47 +646,3 @@ in `upgrades/`. Nothing is notified and nothing is backed up until you switch it
 - A scheduled archive holds the Team folders, so it can be large, and is plain unless you name
   an age recipient. One file that cannot be read fails the backup. Two Bazilion homes must not
   share one backup folder.
-
-## Bazilion 0.70.1
-
-Published **2026-11-30**. Making a Team now asks whether it reads About you, and a Team template
-keeps the answer. Setup pages no longer ask for what is closed during first run. The embedded Pi
-engine stays at 1.7.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.70.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.70.1`. The database gains one column, with a copy from before kept
-in `upgrades/`. The Team templates there are go on making Teams that read About you
-([upgrading](/docs/getting-started/#upgrade)).
-
-### Changed
-
-- **Making a Team asks whether it reads About you.** In 0.70.0 the switch could be set only
-  after a Team was made, so a Team for someone else's work was told About you until you opened
-  its card. **Create a Team** now has **Read About you**, on unless you turn it off, and
-  `bazilion team add <team> --no-about-you` does the same from a terminal
-  ([About you](/docs/concepts/#about-you-and-memory)).
-- **A Team template keeps the switch.** Saved from a Team, it is as that Team is; its page has
-  it; a Team made from it starts that way. The dialog that uses a template, and `bazilion
-  team-template spawn <template> <team> --about-you` or `--no-about-you`, say otherwise for
-  that one Team.
-- The CLI does not trust an older daemon with the switch: against one from before 0.70.1, it
-  turns the switch off itself after making the Team, or says that a template cannot keep it.
-
-### Fixed
-
-- **Setup → Tools during first run.** The card **Commands allowed without asking** said "That
-  did not work." before the first-run question was answered: it asked for the list of Agents,
-  which Bazilion does not answer until then. It now says **None yet**.
-- Setup pages no longer fill the browser's console with refusals during first run: the page
-  header waits for first run before asking for the Attention count, the live feed and the
-  lists of **Jump to**. The voices of a speech model chosen under **Setup → Models** can be
-  listed then.

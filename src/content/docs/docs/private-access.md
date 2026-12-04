@@ -145,9 +145,9 @@ locks.
 for each. From a terminal:
 
 ```sh
-bazilion notification devices
+bazilion notification device list
 bazilion notification test                  # to every device; --device <id> for one
-bazilion notification remove-device <id>
+bazilion notification device rm <id>
 ```
 
 A device belongs to the browser session that turned it on. Logging out there, revoking that
@@ -186,8 +186,8 @@ A remote CLI talks to the same HTTPS origin. Set `BAZILION_SERVER=https://your-h
 and `BAZILION_TOKEN=<device token>` in its environment, or save the pair:
 
 ```sh
-bazilion login --server https://your-host.your-tailnet.ts.net --token <device token>
-bazilion login --clear              # back to the local daemon
+bazilion login --server https://your-host.your-tailnet.ts.net   # asks for the device token
+bazilion logout                     # back to the local daemon
 ```
 
 `login` checks the token against the server first (`--skip-verify` skips that) and stores the

@@ -23,7 +23,7 @@ An answer is information only: it grants no shell or messaging permission. Do no
 question with credentials: an Agent asks for those with `secret_request`
 ([below](#secrets-an-agent-asks-for)), and Bazilion's own keys go in the configuration.
 
-Turns nobody is watching (scheduled triggers, inbox wakes, queued web messages, piped CLI chats)
+Turns nobody is watching (schedules, inbox wakes, queued web messages, piped CLI chats)
 do not get `ask_user` or `secret_request`.
 
 ## Answering
@@ -68,7 +68,7 @@ does not hold the turn; you answer when it suits you:
 - **Web:** the card has a masked field with **Store**, and **Decline** with an optional note.
 - **Telegram:** a message is not masked, so it says where to type the secret (a link to the chat
   when your web address is published, else the command) and has **Decline**.
-- **Terminal:** `bazilion agent secret set <agent> <NAME>` reads it without echo (`--from-file` for
+- **Terminal:** `bazilion agent secret set <agent> <NAME>` reads it without echo (`--file` for
   a key file); `bazilion question answer <agent> <id> --decline` declines.
 
 The Agent's next turn is told **stored** or **declined**, never the value. The hosts it asked for

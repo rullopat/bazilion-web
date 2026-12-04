@@ -26,7 +26,7 @@ sqlite3 ~/.bazilion/bazilion.db "SELECT name, SUM(pgsize) FROM dbstat GROUP BY n
 
 ## Reclaim space
 
-- Delete an Agent you no longer need (`bazilion agent delete <id>`), which removes its directory
+- Delete an Agent you no longer need (`bazilion agent rm <id>`), which removes its directory
   and conversations.
 - Reset an Agent's browser (`bazilion agent browser reset <agent>`).
 - Delete saved results you no longer need.

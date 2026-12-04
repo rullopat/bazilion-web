@@ -1,6 +1,6 @@
 ---
 title: Core concepts
-description: Pi's agent engine, Profiles, Agents, Teams, Team templates, Team Policy, About you, shared memory, the mailbox, schedules and skills.
+description: Pi's agent engine, Agent templates, Agents, Teams, Team templates, Team Policy, About you, shared memory, the mailbox, schedules and skills.
 ---
 
 Bazilion is built from a few concepts. The CLI, the HTTP API and the web UI all work on the same
@@ -12,19 +12,19 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.76.0 bundles Pi 1.7.0,
+worker processes and the long-lived browser and MCP connections. Version 0.77.0 bundles Pi 1.7.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
-## Profiles (Agent templates)
+## Agent templates
 
-A **Profile** is an Agent template: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
+An **Agent template** is what Agents are made from: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
 an optional first-run `BOOTSTRAP.md`, a default model and a skills mode (`all` attaches every
 imported skill, `selected` a chosen list). The web UI lists them under **Manage → Agent
-templates**; the CLI is `bazilion agent-template`. Editing a Profile affects future spawns only.
+templates**; the CLI is `bazilion agent-template`. Editing a template affects future spawns only.
 
 ## Agents
 
-An **Agent** is spawned from a Profile into one Team. Its documents and conversations live in
+An **Agent** is spawned from an Agent template into one Team. Its documents and conversations live in
 `~/.bazilion/agents/<id>/`: it edits its own documents with the `home_*` tools (`home_edit`
 changes one passage, so a rule you give it goes under **How you work** in its `SOUL.md`), and
 `BOOTSTRAP.md` stays until the Agent calls `bootstrap_done`. The first-run questions are asked
@@ -57,7 +57,7 @@ Every Agent belongs to exactly one Team. The Team directory is the Agents' worki
 
 ## Team templates
 
-A **Team template** is a reusable roster: one slot (Profile and Agent name, with optional model
+A **Team template** is a reusable roster: one slot (Agent template and Agent name, with optional model
 and reasoning) per Agent, plus allow edges between slots and a policy mode. Spawning a template
 creates its Agents and edges; an unknown Team slug creates the Team, with the template's notes
 about you and its answer to whether the Team reads [About you](#about-you-and-memory). You can
@@ -144,7 +144,7 @@ reads the exchange so far and ends it when it no longer moves the first request 
 message its sender already sent the same Agent in the exchange is not delivered: the Agents are
 going round in circles, so the sender tells you where the work stands, and Attention says so.
 While an exchange goes on, **Connections** shows it under **Going on now**, with **Stop**
-(`bazilion inbox exchanges <team>`, `bazilion inbox stop <exchange>`); stopped exchanges are in
+(`bazilion team exchange list <team>`, `bazilion team exchange stop <exchange>`); stopped exchanges are in
 `bazilion inbox stopped <agent>`. From outside the loop: `bazilion send`, `bazilion inbox` and
 **Mailbox** in the Agent's side panel.
 

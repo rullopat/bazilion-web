@@ -6,7 +6,7 @@ description: Bazilion is built on Pi and imports OpenClaw-style skills, but cent
 Bazilion's engine is
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent): Pi owns the
 turn loop, provider calls, compaction, the transcript and the coding tools. Bazilion adds
-Profiles, Agents, Teams, shared memory, a mailbox, a scheduler, the daemon, the CLI and the web UI
+Agent templates, Agents, Teams, shared memory, a mailbox, a scheduler, the daemon, the CLI and the web UI
 around it.
 
 Bazilion is also openly **OpenClaw-inspired** in its skills: it imports prompt-only skills from a
@@ -36,7 +36,7 @@ another finds it later. It is a Team resource, not a per-Agent transcript or a v
 ### A mailbox and a scheduler
 
 Agents coordinate through messages (`send_message`, `read_inbox`, `wait_for_reply`), not only live
-chat. An idle Agent with unread mail wakes up, and interval and cron triggers wake an Agent to do
+chat. An idle Agent with unread mail wakes up, and schedules wake an Agent to do
 recurring work.
 
 ## Architecture differences
@@ -45,7 +45,7 @@ recurring work.
 | --- | --- | --- |
 | Shape | Personal assistant gateway | Local multi-agent Team runtime |
 | Agent engine | Its own assistant runtime | Pi for the loop, transcript, compaction, providers and coding tools |
-| Team model | Not the center of the product | Profiles, Agents, Teams with shared workspace, memory and policy |
+| Team model | Not the center of the product | Agent templates, Agents, Teams with shared workspace, memory and policy |
 | Extensibility | Skills and in-process plugins | Prompt-only skills, MCP servers and native daemon code |
 | Channels | Many first-class transports | Web UI, CLI and HTTP API, plus a deep Telegram integration |
 | Config and secrets | JSON config and credential files | One SQLite database with encrypted secrets |

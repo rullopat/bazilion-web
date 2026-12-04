@@ -12,7 +12,7 @@ back. The daemon does not need to be reachable from the internet.
 <Aside type="caution">
 Everyone you allow in the bot drives Agents with your rights. With `BAZILION_BASH_SANDBOX=off`
 (the default) their messages can run commands on the host as the daemon's user. Before you allow
-anyone else, set `BAZILION_BASH_SANDBOX=docker`, and `BAZILION_BASH_APPROVAL=dangerous` so
+anyone else, set `BAZILION_BASH_SANDBOX=docker`, and `BAZILION_BASH_APPROVAL=ask` so
 Telegram turns deny flagged commands ([coding](/docs/coding-environment/)).
 </Aside>
 
@@ -112,8 +112,8 @@ again.
 In the **⚙ bazilion** topic:
 
 - `/talk <agent>` opens (or creates) an Agent's topic; use `<team>/<agent>` when names clash.
-- `/spawn` creates an Agent from a Profile, interactively or as
-  `/spawn <profile> [name] [in <team>]`.
+- `/spawn` creates an Agent from an Agent template, interactively or as
+  `/spawn <template> [name] [in <team>]`.
 - `/spawn_team <template> [in <team>]` spawns a [Team template](/docs/concepts/#team-templates),
   one topic per member.
 
@@ -194,7 +194,7 @@ In the **⚙ bazilion** service topic:
 | Command | What it does |
 | --- | --- |
 | `/talk <agent>` | Open or create an Agent's topic |
-| `/spawn` | Create an Agent from a Profile |
+| `/spawn` | Create an Agent from an Agent template |
 | `/spawn_team` | Spawn a Team template (`/spawn-team` works too) |
 | `/list` (or `/agents`) | Agents grouped by Team |
 | `/teams` | Teams with Agent counts |
@@ -219,7 +219,7 @@ In an Agent topic:
 Topic names follow the Team: set a template with the tokens `{agent.name}`, `{team.name}` and
 `{team.slug}` (it must include `{agent.name}`) on the Team page or with
 `bazilion team topic-format set <team> '{team.name} / {agent.name}'`. Topic icons follow the
-Profile, or the Agent's own `--topic-icon`.
+Agent template, or the Agent's own `--topic-icon`.
 
 Telegram can also post new Attention items to the service topic; see
 [Attention notifications](/docs/attention-notifications/).

@@ -60,7 +60,7 @@ schedule stops future runs, not a turn that is already running.
 
 **Attention** lists what needs you. First what an Agent is waiting on right now: a
 [question](/docs/questions/) it asked and a command waiting for your approval, soonest to expire
-first, each with the time it stops waiting. Then failed triggers, stopped Agent message loops,
+first, each with the time it stops waiting. Then failed schedules, stopped exchanges between Agents,
 Agent queues paused after a daemon restart, and background turns that failed (a follow-up or a turn for new mail, one item per Agent
 and cause). Open the **Attention** page (the count in the top bar stays current, and the browser tab
 counts what waits for you) or:
@@ -68,8 +68,8 @@ counts what waits for you) or:
 ```sh
 bazilion attention summary
 bazilion attention list
-bazilion attention acknowledge <key> --yes
-bazilion attention acknowledge-all --yes
+bazilion attention acknowledge <key>
+bazilion attention acknowledge-all          # asks first; --yes to skip
 ```
 
 Acknowledging a failure, or Agents that went round in circles, records that you saw it; it repairs nothing. A failed

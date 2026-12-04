@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.76.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.77.0 bundles Pi 1.7.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -100,7 +100,7 @@ lists what it has loaded.
 
 ```sh
 bazilion provider models anthropic       # in use, and offered
-bazilion provider models-set anthropic claude-fable-5-2,claude-haiku-5-5
+bazilion provider models anthropic claude-fable-5-2,claude-haiku-5-5
 ```
 
 #### Context windows
@@ -118,12 +118,12 @@ Wherever a model is chosen (an Agent's **Agent** tab, **Add an Agent**, an Agent
 menu shows these names by provider, with how much each model reads and whether it sees images.
 The CLI and the API keep the `provider:model` id.
 
-Each row on the page says who uses the model. New Agents use their Profile's default model unless
-you pick another. Saving a provider's list without a model that a Profile defaults to moves the
-Profile to the provider's first remaining model (or to the first available model of another
-provider when none remains), and the save reports each move. A Profile on a model that was never
+Each row on the page says who uses the model. New Agents use their Agent template's default model unless
+you pick another. Saving a provider's list without a model that a template defaults to moves the
+template to the provider's first remaining model (or to the first available model of another
+provider when none remains), and the save reports each move. A template on a model that was never
 listed and an Agent's own model override are not rewritten; change them with
-`bazilion agent-template update <id> --model …`, under **Agent** in the side panel or with
+`bazilion agent-template edit <id> --model …`, under **Agent** in the side panel or with
 `bazilion agent edit <id> --model …`.
 
 ## Settings and secrets
@@ -134,8 +134,8 @@ Settings are environment-variable-shaped keys. Set them under **Setup** (the too
 ```sh
 bazilion config list                              # every setting, and what is in effect
 bazilion config set BAZILION_BASH_SANDBOX docker
-bazilion config set BAZILION_BROWSER_ATTACH=true BAZILION_BROWSER_ATTACH_URL=http://127.0.0.1:9222
-bazilion config rm BAZILION_BROWSER_ATTACH                 # back to its default
+bazilion config set BAZILION_BROWSER=chrome BAZILION_BROWSER_ATTACH_URL=http://127.0.0.1:9222
+bazilion config rm BAZILION_BROWSER                        # back to its default
 ```
 
 A value is checked before it is stored, on the page and by `config set`: a choice must be one of
@@ -156,8 +156,8 @@ The settings you are most likely to change:
 | --- | --- | --- |
 | `BAZILION_BASH_SANDBOX` | asked at first run | `docker` runs each `bash` command in a fresh network-less container, `off` on your computer as you ([coding](/docs/coding-environment/#host-or-docker)) |
 | `BAZILION_BASH_SANDBOX_IMAGE` | `debian:bookworm-slim` | the local Docker image |
-| `BAZILION_BASH_APPROVAL` | `off` | `dangerous` pauses flagged shell commands for approval in chat |
-| `BAZILION_WEB_SEARCH_ROUTE` | `auto` | `brave`, `searxng`, `native` or `off` ([web research](/docs/tools/#web-research)) |
+| `BAZILION_BASH_APPROVAL` | `off` | `ask` pauses flagged shell commands until you allow them; `review` asks a review model first |
+| `BAZILION_WEB_SEARCH` | `auto` | `brave`, `searxng`, `tavily`, `exa`, `native` or `off` ([web research](/docs/tools/#web-research)) |
 | `BAZILION_IMAGE_MODEL` | `off` | the image model and account ([image generation](/docs/tools/#image-generation)) |
 | `BAZILION_VIDEO_MODEL` | `off` | the video model and account ([video and sound](/docs/tools/#video-and-sound)) |
 | `BAZILION_AUDIO_MODEL` | `off` | the music and sound model and account ([video and sound](/docs/tools/#video-and-sound)) |
@@ -165,7 +165,7 @@ The settings you are most likely to change:
 | `BAZILION_SPEECH_VOICE` | the model's first voice | the speech model's voice id (`bazilion speech voices` lists them; changing the model forgets it) |
 | `BAZILION_TRANSCRIPTION_MODEL` | `off` | what turns speech into words: voice notes and audio you send, dictation, `transcribe` ([speech](/docs/tools/#speech)) |
 | `BAZILION_BROWSER_ENABLED` | `true` | the managed browser ([browser](/docs/tools/#managed-browser)) |
-| `BAZILION_BROWSER_ATTACH` | `false` | `true` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
+| `BAZILION_BROWSER` | `own` | `chrome` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
 | `BAZILION_BROWSER_TAB_GROUPS` | `bazilion` | `team` puts each Team's tabs in your Chrome into a tab group of its own ([your running browser](/docs/tools/#your-running-browser)) |
 | `BAZILION_UPDATE_CHECK` | `true` | `false` stops the daily look for a newer release ([upgrade](/docs/getting-started/#upgrade)) |
 | `BAZILION_BACKUP_SCHEDULE` | `off` | `daily` or `weekly`: Bazilion backs itself up into `BAZILION_BACKUP_DIR`, keeps `BAZILION_BACKUP_KEEP` archives (7) and encrypts them to `BAZILION_BACKUP_RECIPIENT` when one is named ([backup](/docs/backup-recovery/#on-a-schedule)) |
