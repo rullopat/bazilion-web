@@ -23,8 +23,11 @@ An answer is information only: it grants no shell or messaging permission. Do no
 question with credentials: an Agent asks for those with `secret_request`
 ([below](#secrets-an-agent-asks-for)), and Bazilion's own keys go in the configuration.
 
-Turns nobody is watching (schedules, inbox wakes, queued web messages, piped CLI chats)
-do not get `ask_user` or `secret_request`.
+In turns nobody is watching (schedules, inbox wakes, queued web messages, piped CLI chats)
+`ask_user` and `secret_request` ask nothing: they tell the Agent that nobody can answer, so it
+goes on with what it knows and says in its reply what it needs. The tools are there all the same,
+so a turn gets the same tools whoever started it and the model provider's cache of the
+conversation holds. A helper has neither.
 
 ## Answering
 

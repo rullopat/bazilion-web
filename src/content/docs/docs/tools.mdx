@@ -6,11 +6,12 @@ description: The tools every Agent turn gets — files and shell, memory, the ma
 import { Aside } from '@astrojs/starlight/components';
 
 Every turn gets the same tools, whatever started it: web or CLI chat, a follow-up, Telegram, a
-schedule or an inbox wake. Some depend on you having started the turn: `agent_create`,
-which a schedule or a teammate's message never gets, `ask_user` and `secret_request`
-([questions](/docs/questions/)) and dangerous-command approval, which is denied when nobody can
-answer. A [helper](#helpers) gets the Agent's tools except the helper tools and the ones that ask
-you something.
+schedule or an inbox wake. What depends on you is what they do: `ask_user` and `secret_request`
+([questions](/docs/questions/)) say that nobody can answer when nobody is there, `agent_create`
+refuses in a turn you did not start (a schedule, a teammate's message), and dangerous-command
+approval is denied when nobody can answer. Keeping the tools the same every turn is also what
+lets the model provider reuse its cache of the conversation. A [helper](#helpers) gets the
+Agent's tools except the helper tools, `agent_create` and the ones that ask you something.
 
 ## Built-in tools
 
@@ -192,8 +193,11 @@ Bazilion updates or restarts, nor after Chrome or the computer does.
 
 ![Setup, Tools: the card of Bazilion's extension for Chrome, not connected yet, with its folder, a button to copy it and the three steps.](/screenshots/chrome-extension.webp)
 
-An Agent asked to use your Chrome while the extension is not connected asks you nothing: it
-tells you these steps in the conversation, with the folder. Once it is added, ask again.
+An Agent asked to use your Chrome while the extension is not connected asks you nothing: it tells
+you these steps in the conversation, with the folder. Once it is added, ask again. After the
+extension has connected to this Bazilion once, it is taken as added: when Chrome cannot be reached
+then, the Agent says that Chrome is not open or the extension is reconnecting (it comes back by
+itself within half a minute).
 
 The card, `bazilion chrome-extension` and `bazilion doctor` say whether a Chrome is connected. The
 extension connects by itself whenever Bazilion and Chrome both run, to this Bazilion only: beside
@@ -213,7 +217,8 @@ For another browser, or a profile you keep the extension out of, start the brows
   Agents get a group of their own, "Bazilion · " and the Team's name, in a colour of its own.
 - While an Agent works in your Chrome, Chrome shows its bar "Bazilion started debugging this
   browser"; **Cancel** there takes the Agent's tabs from it. When an Agent's session ends, its tabs
-  close. When Bazilion stops, the extension lets go of them and they stay open, as yours.
+  close. When Bazilion stops, the extension lets go of them and they stay open, as yours: those of
+  a call the stop cuts short, and a helper's, too.
 - A release that changes the extension writes the new one into the folder; Chrome takes it at its
   next start, and until then the card asks you to reload it at `chrome://extensions`. One Chrome
   is connected at a time.
@@ -267,8 +272,12 @@ bazilion mcp add notion --preset notion --env NOTION_TOKEN=ntn_…
 ### Tools that ask first
 
 A tool whose name says it sends, posts, replies, shares, creates, updates, moves, deletes or
-uploads something asks you before each call, as a risky shell command does: in the conversation,
-in Telegram after 30 seconds, and in Attention. In a turn nobody can answer (a schedule, a
+uploads something, or that it runs, executes, deploys, pushes, commits, pays, orders, books,
+approves, closes, comments, clicks, types, fills, navigates, kills or follows (`execute_sql`,
+`push_files`, `close_issue`, `browser_click`, `place_order`, and many more), asks you before each
+call. A name joined by `and` asks when either half does (`find_and_replace`); a name where such a
+word names a thing does not (`get_type`, `list_order_items`, `get_run_logs`). It asks as a risky
+shell command does: in the conversation, in Telegram after 30 seconds, and in Attention. In a turn nobody can answer (a schedule, a
 teammate's message) it is refused, so nothing goes out unseen. After **Test** you can tick or
 untick single tools; every other tool, one the server adds later too, keeps following the rule.
 The rule reads names only, so look at the list after **Test**.
@@ -335,7 +344,10 @@ bazilion agent helpers <agent> --stop all      # or --stop <helper-id>
 ```
 
 Helpers live in the daemon's memory: a restart stops them, and their conversations stay. Usage
-counts each helper's conversation under its Agent. They share the Agent's browser.
+counts each helper's conversation under its Agent. They browse in the Agent's browser, each in
+tabs of its own, with its own snapshot and downloads: a helper never reads or acts on another's
+tabs, one's long wait holds up no other, and its tabs close when it ends. In your Chrome they
+are its Agent's tabs, in the same group.
 
 ## Image generation
 
@@ -377,7 +389,11 @@ and **Music and sound** cards) or with `bazilion config set`:
 | | `google:lyria-3.5` | `GEMINI_API_KEY`; music, with its lyrics |
 
 A video always runs in the background: the Agent is woken in the same conversation when it is
-saved, or with the provider's reason. Music and sound wait, or run in the background.
+saved, or with the provider's reason. Music and sound wait, or run in the background. Bazilion
+asks the provider until it says the job is done or failed, and asks again after a network blip
+or a sleeping computer, since the job, and its price, go on there. An update waits for what is
+being made; stopping Bazilion ends it, and its Agent is told at the next start that it was not
+made (the provider may bill it all the same).
 **ElevenLabs** is under **Add a provider** as an account for media only, with no chat models.
 OpenAI's Sora and Veo on the Gemini API are not offered: their providers shut them down.
 

@@ -217,8 +217,10 @@ In an Agent topic:
 ## Topic names and icons
 
 Topic names follow the Team: set a template with the tokens `{agent.name}`, `{team.name}` and
-`{team.slug}` (it must include `{agent.name}`) on the Team page or with
-`bazilion team topic-format set <team> '{team.name} / {agent.name}'`. Topic icons follow the
+`{team.slug}` (it must include `{agent.name}`) in the Team tab's settings or with
+`bazilion team topic-format set <team> '{team.name} / {agent.name}'`. Without one, a topic is the
+Agent's name in the Default Team and `<team id> › <Agent name>` in any other, as the empty field
+shows. A name made with `{team.name}` changes when the Team is renamed. Topic icons follow the
 Agent template, or the Agent's own `--topic-icon`.
 
 Telegram can also post new Attention items to the service topic; see
