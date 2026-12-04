@@ -20,7 +20,7 @@ at that moment may not be, so prefer a moment when no turn runs.
 
 | Included | Left out |
 | --- | --- |
-| `bazilion.db` and `auth.json`, Agent documents and conversations, uploads, Profiles, skills, Team workspaces and memory notes | Browser profiles (they hold site logins), the qmd search indexes (rebuilt from the notes) and the pidfile |
+| `bazilion.db` and `auth.json`, Agent documents and conversations, uploads, Agent templates, skills, Team workspaces and memory notes | Browser profiles (they hold site logins), the qmd search indexes (rebuilt from the notes) and the pidfile |
 
 A Team registered with `--link` is archived as the link only, not the project it points to: back
 that project up yourself.
@@ -96,7 +96,7 @@ the scheduler off, so no schedule or inbox turn runs:
 
 ```sh
 bazilion backup restore home.tar.gz.age --identity key.txt --home /tmp/bazilion-check
-BAZILION_HOME=/tmp/bazilion-check BAZILION_SCHEDULER=off bazilion serve --port 4331
+BAZILION_HOME=/tmp/bazilion-check BAZILION_SCHEDULER=off bazilion serve --daemon-port 4331
 ```
 
 Do not run two copies of a home against the same Telegram bot.

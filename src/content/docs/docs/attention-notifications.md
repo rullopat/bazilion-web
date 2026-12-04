@@ -4,7 +4,7 @@ description: Send new Attention items to the Telegram bot's service topic, by ki
 ---
 
 **Attention** lists what needs you: an Agent's questions and commands waiting for approval,
-failed scheduled triggers, stopped Agent message loops, Agent queues paused after a daemon
+failed schedules, stopped exchanges between Agents, Agent queues paused after a daemon
 restart, and failed background turns (see
 [Daily operations](/docs/operations/#attention)). Bazilion can post new items to the
 [Telegram](/docs/telegram/) bot's service topic, so they reach your phone. This is off by default.
@@ -35,15 +35,16 @@ On the web: **Attention notifications** under **Setup → Telegram** (`/config/t
 it on, pick the kinds, optionally set quiet hours, and save. From the CLI:
 
 ```sh
-bazilion notification settings
-bazilion notification configure --enable
-bazilion notification configure --kinds turn_failure,trigger_failure
-bazilion notification configure --quiet-start 22:00 --quiet-end 07:00 --timezone Europe/Warsaw
-bazilion notification configure --clear-quiet-hours
-bazilion notification configure --disable
+bazilion telegram notices show
+bazilion telegram notices set --enable
+bazilion telegram notices set --kinds turn_failure,schedule_failure
+bazilion telegram notices set --quiet-start 22:00 --quiet-end 07:00 --timezone Europe/Warsaw
+bazilion telegram notices set --clear-quiet-hours
+bazilion telegram notices set --disable
 ```
 
-The kinds are `trigger_failure`, `agent_loop_break`, `queue_interrupted` and `turn_failure`.
+The kinds are `schedule_failure`, `exchange_stopped` (an exchange between Agents stopped),
+`queue_interrupted` and `turn_failure`.
 
 ## How sending works
 

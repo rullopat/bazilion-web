@@ -96,7 +96,7 @@ Until first run is done, every page leads to its screen (`/welcome`). Choose a p
 its API key (or sign in with ChatGPT, or use a model server found **On this computer**), keep the
 suggested models and press **Connect and test**. The test asks the cheapest chosen model for a
 short reply, which the provider may bill, and nothing is saved unless it answers. Bazilion then
-creates a `default` Profile and a `default` Team.
+creates a `default` Agent template and a `default` Team.
 
 The screen then asks where your Agents run commands, and chooses neither for you:
 
@@ -196,7 +196,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.76.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.77.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -274,7 +274,7 @@ Node versions, run `pnpm rebuild better-sqlite3` (or `pnpm install --force`).
 
 ## Where to next
 
-- [Core concepts](/docs/concepts/): Profiles, Agents, Teams, policy, memory and the mailbox.
+- [Core concepts](/docs/concepts/): Agent templates, Agents, Teams, policy, memory and the mailbox.
 - [The web interface](/docs/web-interface/): a tour of every page.
 - [Tools & integrations](/docs/tools/): web research, the browser, MCP and files.
 - [Coding with Agents](/docs/coding-environment/): host or Docker, and repository instructions.

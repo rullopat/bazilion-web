@@ -17,7 +17,7 @@ ends after 30 days without use.
 Until first run is done, every page leads to `/welcome`. Choose a provider, paste its API key
 (or sign in with ChatGPT, or use a model server found on this computer) and press
 **Connect and test**: nothing is saved unless a model answers. Bazilion then creates a `default`
-Profile and a `default` Team, and asks where your Agents run commands, on this computer or in a
+Agent template and a `default` Team, and asks where your Agents run commands, on this computer or in a
 Docker container. **Start chatting** then opens your first Agent
 ([getting started](/docs/getting-started/#sign-in-and-connect-a-provider)).
 
@@ -65,8 +65,8 @@ Every Team is listed with its Agents, and every Agent has a line that says what 
 | `2 new files`, `New activity` | Something happened since this browser last had its conversation open |
 | `Idle`, `No conversation yet` | Nothing is running |
 
-A Team's header sums its Agents up (`1 waiting · 2 working`). **New** spawns an Agent from a
-Profile or a whole Team from a Team template, or registers a Team. The menu beside an Agent
+A Team's header sums its Agents up (`1 waiting · 2 working`). **New** spawns an Agent from an
+Agent template or a whole Team from a Team template, or registers a Team. The menu beside an Agent
 renames or archives it.
 
 Teams and Agents are in your order: drag a Team by its header, or an Agent within its Team (a
@@ -107,7 +107,7 @@ The middle pane streams the open Agent's conversation.
   images; other files are saved for the Agent to read.
 - While a turn runs, **Send** becomes **Queue follow-up** and **Stop** cancels the turn; the
   reply then ends with `Stopped.`
-- With `BAZILION_BASH_APPROVAL=dangerous`, a flagged shell command shows **Allow once** and
+- With `BAZILION_BASH_APPROVAL=ask`, a flagged shell command shows **Allow once** and
   **Deny**.
 - Composer commands: `/new` (conversations), `/compact` (summarise older history) and `/context`
   (what the next turn would carry).
@@ -337,7 +337,7 @@ A key is shown as saved, never in full. Replacing or removing one is its own act
 
 What needs you. First what an Agent is waiting on right now: its question, or a command waiting for
 your approval, soonest to expire first, each with the time it stops waiting; **Answer** and
-**Decide** open the conversation. Then failed triggers,
+**Decide** open the conversation. Then failed schedules,
 stopped message loops, queues paused after a restart, and background turns that failed: a
 follow-up or a turn for new mail, one item per Agent and cause, so an expired key is one line
 however many turns it stopped. Each item links to the Agent's
