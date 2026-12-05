@@ -24,7 +24,7 @@ Agent's tools except the helper tools, `agent_create` and the ones that ask you 
 | `home_read`, `home_write`, `home_edit`, `home_list`, `bootstrap_done` | The Agent's own `SOUL.md` and `IDENTITY.md`; `home_edit` changes one passage |
 | `user_md_get`, `user_md_write` | What is written about you: About you, which every Team reads, and the Team's own notes ([About you](/docs/concepts/#about-you-and-memory)) |
 | `skill_write` | Writes down how to do something as a skill of the Agent's own, which its next turn has ([skills](/docs/concepts/#skills)) |
-| `send_message`, `read_inbox`, `wait_for_reply` | The mailbox, within [Team Policy](/docs/concepts/#team-policy); `to` is a teammate's id or name. A quiet message (`wake: false`) waits without starting a turn; `wait_for_reply` can wait for several replies |
+| `send_message`, `read_inbox`, `wait_for_reply` | The mailbox, within [Team Policy](/docs/concepts/#team-policy); `to` is a teammate's id or name. A message can ask for no reply (`reply: false`); a quiet one (`wake: false`) starts no turn and comes with the recipient's next; `wait_for_reply` can wait for several replies |
 | `agent_create` | Adds an Agent to its own Team when you ask, in a turn you started ([Agents](/docs/concepts/#agents)) |
 | `schedule_add`, `schedule_list`, `schedule_remove` | Schedules the Agent sets itself: once, every few minutes or a cron expression, in the conversation it was set in; it removes only its own ([schedules](/docs/operations/#schedules)) |
 | `secret_request`, `secret_list` | Asks you for a secret by name, in a masked field, and lists its secrets' names; the values never reach it ([secrets](/docs/questions/#secrets-an-agent-asks-for)) |
@@ -39,7 +39,7 @@ Agent's tools except the helper tools, `agent_create` and the ones that ask you 
 | `video_generate`, `audio_generate` | [Video and sound](#video-and-sound), when a model is set |
 | `speak`, `transcribe` | [Speech](#speech): reads text out in a voice; turns a recording of the workspace into timed text |
 | `progress`, `screen`, `theme`, `canvas` | The Agent in the workspace: a progress card updated in place, opening a panel tab, view or sheet in the tabs on its conversation, the theme, and a small HTML or SVG page in the chat ([web interface](/docs/web-interface/#the-conversation)) |
-| `deliver_file` | Saves a workspace file as a [result](/docs/results/), or shows a saved one again |
+| `deliver_file` | Saves a file of the workspace or of the Agent's uploads as a [result](/docs/results/), or shows a saved one again |
 | `ask_user` | Asks you questions, or to do something only you can do, when someone is watching ([questions](/docs/questions/)) |
 
 While a tool runs, its output streams into the chat; see
@@ -75,7 +75,8 @@ value in effect and leaves it alone.
   the result names the rest. A search repeated in a turn is not sent again.
 - `web_fetch` reads a page as Markdown. It refuses private and loopback addresses, also after
   redirects, and caches pages for 15 minutes. With `FIRECRAWL_API_KEY` set, a page whose text comes
-  out nearly empty is fetched again through Firecrawl. A page longer than what it returns is saved
+  out nearly empty is fetched again through Firecrawl, unless the fetch had headers (a key, a
+  `{{secret:…}}`): Firecrawl would fetch it without them, and learn its address. A page longer than what it returns is saved
   whole with the Agent's uploads, and the Agent is told where to read the rest.
 
 `BAZILION_WEB_SEARCH` picks the search backend: the **Web search** card under
@@ -136,7 +137,7 @@ inactivity. Its settings are on the **Browser** card under
 | `BAZILION_BROWSER_HEADLESS` | `true` | `false` opens a visible window; not used with a running browser |
 | `BAZILION_BROWSER_ALLOW_PRIVATE_NETWORK` | `false` | Turn the SSRF proxy off; local development only |
 | `BAZILION_BROWSER_IDLE_MS` | `900000` | Stop a browser after 15 minutes idle |
-| `BAZILION_BROWSER_MAX_SESSIONS` | `4` | Browsers running at once |
+| `BAZILION_BROWSER_MAX_SESSIONS` | `4` | Agents' own browsers running at once; their tabs in your Chrome do not count |
 
 In an Agent's own browser, all traffic goes through a proxy in the daemon that refuses loopback, private and
 link-local addresses. Downloads are refused and WebRTC and QUIC are off, so nothing goes around the
@@ -170,8 +171,9 @@ conversation, later turns included. Other conversations keep the default.
   default, nothing is asked.
 - Going back to its own browser needs nothing. A helper starts in the browser of the conversation
   that started it.
-- An Agent works in one browser at a time: switching closes the other one, and its profile and
-  logins stay. **Browser** in the Agent's side panel names the one it is using.
+- An Agent's own browser and its tabs in your Chrome stay open side by side: one conversation can
+  work in your Chrome while another, or a helper, works in its own browser, and moving between
+  them closes neither. **Browser** in the Agent's side panel names the one it used last.
 
 ### Your running browser
 
@@ -439,7 +441,9 @@ bazilion agent chat <agent> --message "Describe this screenshot" --image ./scree
 bazilion agent chat <agent> --message "Summarise this report" --file ./report.pdf
 ```
 
-**Out.** `deliver_file` saves a workspace file (up to 25 MiB) as a [result](/docs/results/): a
+**Out.** `deliver_file` saves a file (up to 25 MiB) as a [result](/docs/results/): one of the
+workspace, or one Bazilion's own tools saved with the Agent's uploads (a page saved as a PDF, a
+download, a long page, a file an MCP tool returned), by the path the Agent was given. It becomes a
 download card in the web chat, a document in the Agent's Telegram topic, and a file in the current
 directory for `bazilion agent chat`. Screenshots and other tool images show inline in the chat and
 as Telegram photos.

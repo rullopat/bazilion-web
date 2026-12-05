@@ -1,11 +1,102 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.79.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.80.0 bundles Pi 1.7.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.80.0
+
+Published **2026-12-05**. A message an Agent passes on without asking for an answer now gets
+read. The page stays quick with a long conversation or a big home. Telegram and the tools get the
+fixes a review before 1.0 found. The embedded Pi engine stays at 1.7.0, and the database schema
+does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.80.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.80.0`. Nothing to change. The schema does not change, so 0.79.0
+still opens a home that 0.80.0 has run.
+
+### Messages
+
+- **A message passed on without asking for an answer gets read.** Suppose you asked an Agent to
+  pass a note to a teammate without asking for an answer. Before, it could only send the note as a
+  quiet message, and quiet meant "not now": the teammate's next turn was told only that something
+  was unread, so the note could stay unread for good.
+  - `send_message` now takes `reply: false`. The teammate wakes and reads the message at once, and
+    is told that no reply is asked. An answer sent anyway starts no turn of the sender's.
+  - `wait_for_reply` says that no answer will come, instead of waiting.
+- **A quiet message is given in full.** A message sent with `wake: false` still starts no turn.
+  The recipient's next turn, whatever starts it, now gets the message itself, not a count of
+  unread ones. The message is read once that turn has run.
+- What `send_message` answers says what happens to the message: read now, or waiting for the
+  recipient's next turn, with no reply asked when that applies. The Agent can then tell you
+  ([mailbox](/docs/concepts/#mailbox)).
+
+### The page stays quick
+
+- **Typing beside a long conversation** drew the whole conversation again and parsed every
+  reply's Markdown once more. Beside a few hundred messages, a key took over a tenth of a second
+  to show. Now a key draws only the message box.
+- **Another Agent at work** made most of the page draw again about once a second: the list of
+  Agents, the Overview, a Team's page, Files, the requests to the model and the Connections map.
+  Now only what that Agent's state changes is drawn.
+- **A choice or a key typed beside a long list** drew the whole list again: in Manage, Jump to,
+  Changes, a provider's models or a template's skills. Now only the rows that change are drawn.
+  Dragging the list's width draws the page once, when you let go.
+- **A long conversation was sent whole again** at each step of a turn that Telegram, a schedule
+  or another tab ran, and at the end of each turn: about 10 MB at a time for a few thousand
+  messages. Now the page says which messages it has and gets only the ones that follow.
+
+### Telegram
+
+- **A long reply stays in one piece.** A file, a question or a tool line could land between the
+  parts of a reply too long for one message. Now the parts go out together and in order.
+- **Disconnecting Telegram and stopping Bazilion no longer wait for the bot.** Each used to wait up
+  to 25 seconds. When Bazilion itself stops, what the bot was still to send goes out while it
+  stops.
+- **A slow attachment no longer holds up the group.** A file now downloads while the bot goes on
+  with everything else. Only the messages sent after it in the same topic wait for it. A download
+  stops when Telegram has sent nothing for half a minute, and the bot says so.
+- **The bot keeps to Telegram's pace, and no reply is dropped.** The bot posts at most one message
+  a second and 20 a minute in the group. When Telegram asks it to slow down, it waits as long as
+  Telegram says, then sends the message. Replies, questions, approvals and files go ahead of
+  verbose tool lines, and the lines that wait arrive together in one message
+  ([Telegram](/docs/telegram/)).
+
+### Tools
+
+- **A page fetched with a key no longer goes to Firecrawl.** `web_fetch` with headers sometimes
+  got back a sign-in or error page. Its address then went to Firecrawl, which fetched the page
+  again without the key: Firecrawl learned the address, and a credit was spent on a page nobody
+  could read. A fetch with headers now never falls back to Firecrawl.
+- **`deliver_file` sends the files Bazilion's own tools saved:** a page saved as a PDF, a
+  download, a long page, or a file an MCP tool returned. It takes them by the path the Agent was
+  given, in the uploads as in the workspace.
+- **A ChatGPT sign-in server that does not answer no longer holds up every ChatGPT call.** Each
+  call stops waiting when it is stopped or reaches its own deadline. A token refresh left without
+  an answer for 45 seconds ends with an error.
+- **An Agent's tabs in your Chrome stay open beside its own browser.** Moving between the two
+  closes neither. `BAZILION_BROWSER_MAX_SESSIONS` counts only the browsers Bazilion runs.
+- **A pop-up whose page closed at once stays with the helper that opened it**, and closes with
+  the helper's tabs (the limit noted in 0.78.0).
+
+### Limits
+
+- Telegram's pace does not cover the bot's answers to commands, the topics it creates or its 👀
+  reactions.
+- To send only the messages that follow, the server still reads the whole conversation file.
+  The Agent tab still reads its full lists to count them. Both are planned for 0.81.0.
 
 ## Bazilion 0.79.0
 
@@ -586,44 +677,3 @@ not want to hear from quiet ([upgrading](/docs/getting-started/#upgrade)).
 - Tapping a schedule's notification opens the Agent's conversation that is selected, which is
   not always the one the schedule's run wrote in.
 - A schedule that runs often notifies as often: quiet it, or turn it off, if that is too much.
-
-## Bazilion 0.71.2
-
-Published **2026-12-01**. Your running Chrome asks you to allow Bazilion once, not every time an
-Agent starts browsing again. The embedded Pi engine stays at 1.7.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.71.2).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.71.2`. The database does not change
-([upgrading](/docs/getting-started/#upgrade)).
-
-### Fixed
-
-- **Chrome asked again each time an Agent started browsing after a pause.** Chrome asks you to
-  allow every new connection to your running Chrome and keeps no answer, and Bazilion let go of
-  its connection whenever no Agent had used the browser for a while (15 minutes by default).
-  Bazilion now keeps the connection you allowed until Chrome quits, Bazilion stops (an update
-  restarts it) or another browser is set, so Chrome asks once after each start of either
-  ([your running browser](/docs/tools/#your-running-browser)).
-
-### Changed
-
-- Chrome's "controlled by automated test software" banner stays while the connection is open,
-  which is now as long as Chrome and Bazilion both run after you allowed it.
-- After that first **Allow**, Agents work in your Chrome without Chrome asking again. Bazilion
-  still asks you before a conversation moves to your Chrome, unless your Chrome is the default.
-
-### Limits
-
-- **Not tried with Chrome's own dialog.** The tests count the connections that reach a browser
-  started with a debugging port, which never asks. Chrome's dialog on your own profile has not
-  been tried by us yet.
-- A connection that stops answering is kept until Chrome or Bazilion restarts.
