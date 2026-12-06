@@ -306,8 +306,10 @@ bazilion mcp rm <server-id>
   refused. A token passed with `--token` can land in your shell history; the web page avoids that.
 
 A server starts on first use and is shared by all turns. One that fails to start or to list its
-tools within 10 seconds is skipped for that turn; `bazilion mcp test` shows why. Calls time out
-after 60 seconds and are never retried. Files in a tool's result reach the Agent: pictures as
+tools within 10 seconds is skipped for that turn; `bazilion mcp test` shows why. A server that
+speaks only MCP's stateless revision (2026-07-28) is spoken to on that revision, and one whose
+tool list can change is listed again at every turn. Calls time out after 60 seconds and are never
+retried, except one a stateless HTTP server refused before running it. Files in a tool's result reach the Agent: pictures as
 pictures, text files as text, and others, such as a PDF, saved with its uploads under `mcp/`
 with their path given. Only tools are supported: no MCP resources, prompts, sampling or automatic
 OAuth sign-in.

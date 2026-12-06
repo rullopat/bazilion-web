@@ -1,11 +1,78 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.80.0 bundles Pi 1.7.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.81.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.81.0
+
+Published **2026-12-06**. A long conversation refreshes without the server reading it whole, and
+the Agent tab counts without reading its lists. The embedded Pi engine moves to 1.8.0: more
+passing provider failures are tried again, a long ChatGPT conversation no longer sends its whole
+history at each step, and MCP servers that speak only the stateless revision connect. The
+database schema does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.81.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.81.0`. Nothing to change. The schema does not change, so 0.80.0
+still opens a home that 0.81.0 has run.
+
+### Quick with a lot in it
+
+- **What follows is read without the rest.** Since 0.80.0 the page gets only the messages that
+  follow the ones it has, but the server still read the whole conversation file to find them, at
+  each step of a turn that Telegram, a schedule or another tab ran. With a few thousand messages
+  that was most of every refresh. The server now keeps where each message ends in the file, and
+  reads only what was added: one exchange after 600 messages reads about a kilobyte instead of
+  almost a megabyte. A file Pi wrote again, or a conversation that went on from an earlier
+  message, is read whole, as before.
+- **The Agent tab counts without reading the lists.** After each turn of any Agent, the tab read
+  the Agent's schedules with their last runs, its unread messages and its secrets, only to count
+  them. It now asks for the counts alone, and each list is read when you open it.
+
+### Pi 1.8.0
+
+- **More passing provider failures are tried again** instead of failing the turn: Gemini's
+  `MALFORMED_RESPONSE` on Google Gemini and Vertex AI, Amazon Bedrock's "Too many tokens"
+  throttling, and a gateway's "upstream SSE stream failed". On OpenCode Go, a request larger than
+  it takes compacts the conversation instead of being sent again as it was.
+- **A long ChatGPT conversation no longer sends its whole history at every step of a turn**, only
+  what is new.
+- **Connecting ChatGPT a second time without restarting Bazilion works.** It could fail with
+  "State mismatch."
+- **Groq no longer refuses a tool call that leaves out an optional argument**, and **Gemini 3**
+  keeps working after a tool call on hosts that send its thought signatures in URL-safe form.
+- **Claude's thinking is kept on OpenRouter's `:batch` Claude models**, and **DeepSeek** gets
+  instructions that changed during a conversation the way each of its models takes them.
+- **A `codemode` script that declares its own `tools` or `console` runs**; it failed with a
+  `SyntaxError` before it started.
+- **MCP servers that speak only the stateless revision (2026-07-28) connect.** Bazilion asks such
+  a server what it offers and speaks that revision with it. One whose tool list can change is
+  listed again at every turn ([MCP servers](/docs/tools/#mcp-servers)).
+- **GPT Image 2 through OpenRouter** (`openrouter:openai/gpt-image-2`) is asked on OpenRouter's
+  images API, the one OpenRouter serves it on. Gemini 3.1 Flash Image stays on the chat API.
+
+### Limits
+
+- The server keeps its place in one conversation per Agent: two tabs showing different
+  conversations of the same Agent read them whole, as before.
+- At the end of a turn, the whole conversation is still put together before only what follows is
+  sent.
+- A stdio MCP server of the stateless revision that exits after refusing the usual handshake fails
+  to start; Bazilion does not start it again.
+- GPT Image 2 through OpenRouter was checked against a stand-in of OpenRouter's images API, not
+  OpenRouter itself.
 
 ## Bazilion 0.80.0
 
@@ -617,63 +684,3 @@ Or `npm install -g bazilion@0.73.0`. Then move to the new ports:
   dashboard has been started again it says Bazilion is not running there.
 - Installing the app or the service while a `bazilion dashboard` of the same home runs on the old
   ports waits two minutes and says Bazilion did not start: stop that one first.
-
-## Bazilion 0.72.0
-
-Published **2026-12-02**. A schedule's run tells your phone and your other devices when it ends,
-unless you make that schedule quiet. A run that the provider refused once and then answered is no
-longer listed as failed, and on a Mac, **Setup → Access** shows the Tailscale command that works
-there. The embedded Pi engine stays at 1.7.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.72.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.72.0`. The database gains one column, with a copy from before kept
-in `upgrades/`. **Every schedule you have notifies after the upgrade**, so make the ones you do
-not want to hear from quiet ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **A schedule's run notifies your devices when it ends**, as a turn of a conversation with you
-  does: with what the Agent said, or why it stopped. That covers every schedule, the ones you set
-  and the ones Agents set themselves, and what a run starts in the background. Nothing is sent
-  while a Bazilion page is in front of you ([notifications](/docs/private-access/#notifications)).
-- **Quiet schedules.** **Stop notifying me** in a schedule's menu under **Schedules**, the
-  **Notify my devices when it ends** switch when adding or changing one, or from a terminal
-  `bazilion trigger notify <id> off` (and `--no-notify` on `bazilion trigger add`). A quiet
-  schedule reads **No notification**. An Agent asked for a quiet schedule sets it so.
-- **[On your phone](/docs/phone/)**, a new guide: from installing Tailscale to the first
-  notification, step by step, with pictures.
-
-### Fixed
-
-- **A background turn that recovered was listed as failed.** When a provider refused a request
-  and Bazilion's retry was answered, a scheduled run, a turn for new mail, a background update, a
-  helper or a queued follow-up was recorded as failed with the first error, and **Attention** listed it. The reply
-  that followed now decides; a turn that did fail gives the last thing that went wrong.
-- **On a Mac, the Tailscale command on Setup → Access failed with "command not found".**
-  Tailscale's app keeps its command inside the app, so a shell has no `tailscale`. On a Mac with
-  the app, the **From other devices** card now shows
-  `/Applications/Tailscale.app/Contents/MacOS/Tailscale serve …`, and the guide says that Serve
-  needs MagicDNS and HTTPS certificates turned on for your tailnet first
-  ([private access](/docs/private-access/#set-up)).
-- **⌘K right after picking from a dropdown** could send what you typed next to the dropdown
-  instead of **Jump to**.
-
-### Changed
-
-- The unit and browser tests now run on macOS as well as Linux for every change, as the
-  installer's check already did. The Docker sandbox is tested on Linux only.
-
-### Limits
-
-- Tapping a schedule's notification opens the Agent's conversation that is selected, which is
-  not always the one the schedule's run wrote in.
-- A schedule that runs often notifies as often: quiet it, or turn it off, if that is too much.
