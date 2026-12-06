@@ -1,11 +1,44 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.81.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.81.1 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.81.1
+
+Published **2026-12-06**. Closing or reloading a page no longer makes Bazilion print an error
+where it runs. The embedded Pi engine stays at 1.8.0, and the database schema does not change.
+See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.81.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.81.1`. Going back to 0.81.0 needs nothing.
+
+### Fixed
+
+- **A closed tab no longer prints an error.** In the terminal where `bazilion dashboard` runs, and
+  in the log of the background service, the web server printed `Error: aborted` each time a page
+  that held the live feed was closed or reloaded, and `Client connection prematurely closed.` for
+  a page that left while it read an Agent's answer. Open pages reload after an update, so the
+  lines came in a row right after "Bazilion was updated" and looked like a failed update. Nothing
+  had failed: the page was gone, and its request was ended as it should be. Such an answer now
+  ends without a word.
+
+### Limits
+
+- When Bazilion's server stops while pages hold the live feed, as it does first in an update,
+  the web server still prints `TypeError: terminated`, with a stack, for each of them. The update
+  itself is not affected.
 
 ## Bazilion 0.81.0
 
@@ -627,60 +660,3 @@ under an old name is no longer read: give it its new name.
   `/api/triggers`), and Agents keep their tools (`schedule_add`, `user_md_write`).
 - The database moves to schema 11, with a copy from before in `upgrades/`. 0.73.0 refuses the
   upgraded home untouched; to go back, put that copy back.
-
-## Bazilion 0.73.0
-
-Published **2026-12-02**. Bazilion moves to ports of its own: the web UI to `127.0.0.1:22945` and
-the daemon to `127.0.0.1:22946`. Tapping a schedule's notification now opens the conversation the
-run wrote in. The embedded Pi engine stays at 1.7.0, and the database is unchanged. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.73.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.73.0`. Then move to the new ports:
-
-- **`bazilion dashboard` in a terminal:** stop it and start it again. Until then the new release
-  goes on running on 4322 and 4321.
-- **The Bazilion app on a Mac:** `bazilion app install`, or the installer again. **The Linux
-  service:** `bazilion service install`.
-- Open Bazilion at `http://127.0.0.1:22945`; bookmarks of `:4322` stop working.
-- **Tailscale Serve still points at 4322:** run its command again with the new port, as
-  **Setup → Access** shows it ([private access](/docs/private-access/#set-up)). Your phone keeps
-  its address and its notifications.
-- **Notifications in this computer's browser** were turned on at the old address, and tapping one
-  opens it: turn them on again at the new one under **Setup → Access**, which replaces the old.
-
-### Changed
-
-- **Ports of its own.** Bazilion used 4322 and 4321, which Astro's dev server takes by itself, so
-  working on a website could collide with it. The new ports are away from what developer tools
-  and local AI tools take. Ports you chose with `--port` and `--daemon-port` are kept, and an app
-  or a service on the defaults follows them from now on
-  ([install with npm](/docs/getting-started/#install-with-npm)).
-- **The CLI finds Bazilion on whatever port it runs,** without `BAZILION_SERVER`: the daemon
-  writes its port in `daemon.port`, beside its pidfile.
-
-### Fixed
-
-- **Tapping a schedule's notification opened the wrong conversation.** A schedule runs in the
-  conversation it was set in; when the Agent had moved on to another one since, the notification
-  opened that other one, without the run's reply. It now opens the conversation the run wrote in:
-  as the chat when the Agent is in it, to read when it is not.
-
-### Limits
-
-- Updating does not move the app or the Linux service by itself: installing them again does, and
-  says so.
-- A notification names the conversation the Agent was in when the run ended: start another one
-  before tapping it, and it opens the new one.
-- `bazilion open` without an app or a service looks at the default port, so until a terminal
-  dashboard has been started again it says Bazilion is not running there.
-- Installing the app or the service while a `bazilion dashboard` of the same home runs on the old
-  ports waits two minutes and says Bazilion did not start: stop that one first.
