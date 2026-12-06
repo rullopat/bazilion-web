@@ -1,11 +1,49 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.81.1 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.81.2 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.81.2
+
+Published **2026-12-06**. An update no longer prints a stack for every open page, and a page
+that asks while Bazilion's server is away is told so. The embedded Pi engine stays at 1.8.0, and
+the database schema does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.81.2).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.81.2`. Going back to 0.81.1 needs nothing.
+
+### Fixed
+
+- **An update no longer prints a stack for every open page.** When Bazilion's server stopped
+  while pages held the live feed or an Agent's answer, as it does first in every update, the web
+  server printed `TypeError: terminated` with its stack, once for each of them, in the terminal
+  where `bazilion dashboard` runs and in the log of the background service. It prints nothing
+  now. The page's answer is cut as before, so the page connects again once Bazilion is back.
+- **A request that finds no server is told so.** While Bazilion's server was away (stopped,
+  starting again, or in the instant it stops for an update), every request of a page was
+  answered with a 500 whose only text was `{"status":500,"unhandled":true,"message":"HTTPError"}`,
+  and the web server printed the failure with its stack each time. Where the web UI runs beside
+  a server started with `bazilion serve`, that went on for as long as the server was away, since
+  an open page keeps asking. The answer is now a 502 that says "Bazilion is starting, or its
+  daemon does not answer. Try again in a moment.", and nothing is printed.
+
+### Limits
+
+- The stacks come from the release that is left, so the update to 0.81.2 still prints
+  `TypeError: terminated` for each open page, one last time. The update itself is not affected.
 
 ## Bazilion 0.81.1
 
@@ -589,74 +627,3 @@ until you do, an Agent asked to use your Chrome says the extension is not connec
 - A release that changes the extension writes it into the folder, and Chrome takes it at its next
   start; until then the card asks you to reload it at `chrome://extensions`. One Chrome is
   connected at a time.
-
-## Bazilion 0.74.0
-
-Published **2026-12-02**. Bazilion settles its names before 1.0: commands, flags, environment
-variables and settings now say what the web UI says. The dark theme is lighter, and scrollbars
-take Bazilion's colours. A menu no longer takes the focus from Jump to. The embedded Pi engine
-stays at 1.7.0; the database moves to schema 11, which renames the settings it stores. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.74.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.74.0`. Then change your scripts and your environment once:
-
-| Before | Now |
-| --- | --- |
-| `bazilion profile …` | `bazilion agent-template …` |
-| `bazilion agent spawn --profile <id>` | `bazilion agent spawn --template <id>` |
-| `bazilion trigger …` | `bazilion schedule …` |
-| `bazilion team user-md show\|set\|clear <team>` | `bazilion team about-you show\|set\|clear <team>` |
-| `bazilion team about-you <team> [on\|off]` | `bazilion team about-you read <team> [on\|off]` |
-| `bazilion auth openai login\|logout\|status` | `bazilion provider chatgpt login\|logout\|status` |
-| `HOST`, `PORT` (the daemon) | `BAZILION_DAEMON_HOST`, `BAZILION_DAEMON_PORT` |
-| `WEB_HOST`, `WEB_PORT` (the web server) | `BAZILION_HOST`, `BAZILION_PORT` |
-| `BROWSER_*` | `BAZILION_BROWSER_*` |
-| `BACKUP_DIR`, `BACKUP_SCHEDULE`, `BACKUP_KEEP`, `BACKUP_RECIPIENT` | `BAZILION_BACKUP_…` |
-| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | `BAZILION_TELEGRAM_BOT_TOKEN`, `BAZILION_TELEGRAM_CHAT_ID` |
-
-The settings your home stores (Setup, `bazilion config set`) move to their new names by
-themselves, with their values. `bazilion dashboard`, the Bazilion app and the Linux service set
-the port variables from their flags, so they need nothing. A setting you put in the environment
-under an old name is no longer read: give it its new name.
-
-### Changed
-
-- **Names, once, before 1.0.** A `PORT` or `HOST` exported in your shell for another project
-  moved `bazilion serve` there, and a `TELEGRAM_BOT_TOKEN` set for another bot replaced
-  Bazilion's. The CLI's words now follow the web UI's: **Agent templates**, **Schedules**,
-  **About you in this Team** with its **Read About you** switch, and ChatGPT under the providers.
-  A Telegram bot token left under its old name is still kept from the Agents' commands.
-- **A lighter dark theme.** The dark theme was nearly black: the page, the cards and the lists
-  are now a lighter, warm dark grey-brown that sets them apart from each other, and every text
-  keeps the contrast WCAG AA asks for ([web interface](/docs/web-interface/)).
-- **Scrollbars in Bazilion's colours,** in both themes (in Chrome, Edge and Firefox), instead of
-  the browser's grey, which was light in the dark theme. The browser also draws its own controls
-  dark in the dark theme, Safari's scrollbars among them.
-
-### Fixed
-
-- **A menu took the focus from Jump to.** Picking from a menu (the person menu, a row's
-  **More**, the conversations, **New**, an Agent's or a Team's) and pressing ⌘K at once could
-  leave Jump to open without the focus. The menu now leaves it with a dialog that has it, as the
-  lists already did.
-- **A change from the CLI or another tab could go unseen.** Bazilion looked for such changes once
-  a second, so a Team moved and moved back within that second left an open page showing the order
-  in between. Every change made through Bazilion now tells the open pages straight away.
-
-### Limits
-
-- Old names give no hint: `bazilion trigger` is an unknown command, and a variable under an old
-  name is quietly not read.
-- Only the CLI and the environment changed. The HTTP API keeps its paths (`/api/profiles`,
-  `/api/triggers`), and Agents keep their tools (`schedule_add`, `user_md_write`).
-- The database moves to schema 11, with a copy from before in `upgrades/`. 0.73.0 refuses the
-  upgraded home untouched; to go back, put that copy back.
