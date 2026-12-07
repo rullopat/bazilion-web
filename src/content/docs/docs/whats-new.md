@@ -1,11 +1,71 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.82.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.83.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.83.0
+
+Published **2026-12-07**. Finding your way in a long conversation: one that was summarized opens
+at what was kept, with the messages before it a line each, and a timeline at the right of a
+conversation marks your messages, the days and the summaries. The embedded Pi engine stays at
+1.8.0, and the database schema does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.83.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.83.0`. Going back to 0.82.0 needs nothing.
+
+### Added
+
+- **A timeline at the right of a conversation.** A thin rail stands for all of the conversation
+  that is on the page, as a scrollbar does: a mark for each message of yours, a line where a day
+  starts, a ring where earlier messages were summarized, and a band for what is in view. Point at
+  a mark and it says when the message was written and how it starts; click, and you are there.
+  By keyboard, Tab reaches the timeline, the arrow keys, Home and End go from mark to mark, and
+  Enter goes to the one that has the focus. An earlier conversation you read has it too.
+  **Timeline** in the conversation menu hides it and brings it back; the choice is kept for the
+  browser. See [the web interface](/docs/web-interface/#live-and-notifications).
+
+### Changed
+
+- **A conversation that was summarized opens at what was kept, and the messages before it are a
+  line each time.** Until now a conversation showed every message it ever held, the summarized
+  ones above a divider: a long one took long to open, and what the Agent still reads as it was
+  written started somewhere in the middle. It now opens with the messages the latest summary
+  kept, under the line with **Show the summary**. What came before is one line for each time
+  older messages were summarized, **Earlier messages** with from when to when and how many, and
+  **Show them** reads those messages then and puts them under their line, with the summary that
+  replaced them at their end; **Hide them** takes them away. Nothing is lost: they stay in the
+  conversation's file, the Agent rereads them as before, and search finds them and opens the
+  conversation on the message found, with the earlier ones shown. An earlier conversation you
+  read opens the same way. See
+  [compact and context](/docs/conversations/#compact-and-context).
+- **Edit** is offered on your last message when it is among the messages the conversation opened
+  with.
+- The terminal is unchanged: `bazilion conversation show` prints the whole conversation.
+
+### Limits
+
+- Older messages summarized during a turn you are watching get their line where it happened; the
+  messages before it stay on the page until the conversation is opened again.
+- When a summary kept none of your messages, **Edit** is not offered on your last one.
+- A task whose progress was reported before and after a summary has a card in each part, the
+  earlier one as it stood then. The notes of `/context` and other composer commands go from the
+  page when older messages are summarized.
+- When the messages a summary kept start with steps of the Agent, the line that says the day
+  stands under those steps, not above them.
+- A phone does not show the timeline, and a conversation that fits its view has no marks.
 
 ## Bazilion 0.82.0
 
@@ -605,43 +665,3 @@ in place ([upgrading](/docs/getting-started/#upgrade)).
   browser uses it at once; a later release keeps it off the command line.
 - Your browser sends Bazilion's session cookie to any page on 127.0.0.1, whatever its port: on a
   computer you share, open no page there you do not know ([security](/docs/security/)).
-
-## Bazilion 0.75.1
-
-Published **2026-12-03**. Bazilion's extension for Chrome is suggested where you need it: at the
-end of first run, and in the conversation when an Agent is asked to use your Chrome before it is
-added. It has Baziu for its icon. The embedded Pi engine stays at 1.7.0, and the database at
-schema 11. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.75.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.75.1`. Going back to 0.75.0 needs nothing.
-
-### Added
-
-- **At the end of first run,** below **Start chatting**, the extension's card as on
-  **Setup → Tools**: the folder with a button to copy it, the three steps, and whether Chrome is
-  connected. It is optional ([your Chrome](/docs/getting-started/#your-chrome-if-you-like)).
-  `bazilion provider connect` mentions `bazilion chrome-extension` on a new installation.
-- **Baziu for its icon,** at `chrome://extensions` and in Chrome's extensions menu, instead of a
-  grey "B".
-
-### Changed
-
-- An Agent asked to use your Chrome while the extension is not connected no longer asks you to
-  allow a move that cannot work: it tells you the steps in the conversation, with the folder.
-- The steps say to leave **Developer mode** on: with it off, Chrome's Safety check lists the
-  extension as one it cannot verify and suggests removing it.
-
-### Limits
-
-- Chrome takes the new icon at its next start, or at once with a reload of the extension at
-  `chrome://extensions`.
