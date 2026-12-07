@@ -92,6 +92,12 @@ The installer, the Bazilion app, `bazilion dashboard` and `bazilion open` open t
 signed in, with a link that works once. Another browser or device signs in with a token:
 `bazilion token show-local` prints the bootstrap token, and the CLI reads it by itself.
 
+The link is not in the command line of any program, where another user of the computer could
+read it and sign in first. On Linux the browser is started with a local address that leads to it
+(`http://127.0.0.1:<a port>/`), so `bazilion open` ends once your browser has asked for it, and
+says so when none did: `bazilion open --print` then prints the link to open by hand. A browser
+set with `BROWSER` is started the same way.
+
 Until first run is done, every page leads to its screen (`/welcome`). Choose a provider, paste
 its API key (or sign in with ChatGPT, or use a model server found **On this computer**), keep the
 suggested models and press **Connect and test**. The test asks the cheapest chosen model for a
@@ -197,7 +203,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.81.2` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.82.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
