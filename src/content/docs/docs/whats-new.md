@@ -1,11 +1,58 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.83.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.83.1 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.83.1
+
+Published **2026-12-07**. Three fixes in the conversation: it stays at its end while a reply is
+written, the round button that takes you back down shows as soon as you scroll up, and the line
+that says the day stands above an Agent's steps. The embedded Pi engine stays at 1.8.0, and the
+database schema does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.83.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.83.1`. Going back to 0.83.0 needs nothing.
+
+### Fixed
+
+- **A conversation stays at its end while a reply is written, and lets you go up.** Since 0.80.0
+  a reply's words are laid out a moment after the rest of the conversation is drawn. When a reply
+  came in a few lines at a time, as it does from a fast model, the new lines came in below what
+  had been the end, Bazilion took that for you scrolling up, and stopped following: you were left
+  in the middle of the reply without having touched anything. The conversation now goes to its
+  end whenever it gets longer while you are there. Nothing takes you back down while you scroll
+  up, so you can leave the end while a reply is written. What you open yourself at the end (an
+  Agent's steps, one step, a summary) stays where you opened it instead of being followed.
+- **The round button that takes you back down a conversation shows as soon as you scroll up.**
+  Since 0.82.0 it showed only once the end was more than a whole view away: in a window of
+  ordinary height, going back a few messages never brought it up, and a conversation shorter
+  than two views never showed it at all. It now shows as soon as the end is more than a couple
+  of lines below you, and stays until you are back there or press it. See
+  [the web interface](/docs/web-interface/#live-and-notifications).
+- **The line that says the day stands above an Agent's steps.** Where a day started with the
+  Agent at work, as a summarized conversation often does where it opens, the line stood under
+  the first block of steps. This was a limit of 0.83.0.
+
+### Limits
+
+- A couple of lines above the end still count as the end: stop there, and what comes in next
+  takes you to it.
+- Steps of a turn that is still running have no time yet: a day that starts with them gets its
+  line above them once the turn is over.
+- The other limits of 0.83.0 hold.
 
 ## Bazilion 0.83.0
 
@@ -583,85 +630,3 @@ setting in the daemon's own environment does not: change it where you set it.
 - **An update could wait forever** while Bazilion's extension was connected to your Chrome: the
   extension connected again while Bazilion was stopping, and held it open. A stopping Bazilion
   now ends every connection, and takes none from the extension.
-
-## Bazilion 0.76.0
-
-Published **2026-12-03**. A new guide, [Compatibility](/docs/compatibility/), says what every 1.x
-release will keep working, from 1.0: your home, the CLI's commands and flags, setting names and
-values, the files Agents read and write, backups, Linux and macOS. And the fixes a review of the
-whole application before 1.0 found: long conversations full of pictures, backups that could not
-be restored, a start refused after a crash, replies between Agents in the wrong conversation. The
-embedded Pi engine stays at 1.7.0; the database moves to schema 12. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.76.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.76.0`. The database gains one column, with a copy from before kept
-in `upgrades/`; 0.75.1 refuses a home that 0.76.0 has run, so going back means putting that copy
-in place ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **[Compatibility](/docs/compatibility/).** From 1.0, a change that would break your home, a
-  command or flag, a setting, the files Agents read and write, or a backup waits for 2.0. The
-  HTTP API and the `--json` output of commands may change in any release.
-- **One topic, many conversations** in the Telegram guide: the topic follows the Agent's active
-  conversation, and shows its replies from every conversation
-  ([Telegram](/docs/telegram/#one-topic-many-conversations)).
-
-### Fixed
-
-- **Long conversations with pictures.** Each turn's last message carried every picture of the
-  whole conversation: past 40 MB every turn of it was reported as failed, and past 64 MB it
-  could not be opened. A conversation now says where each picture is, and the page loads each
-  one when it comes into view, whatever the conversation's size.
-- **Backups that could not be restored.** Restore refused a symbolic link pointing outside the
-  home, such as the one in any Python environment an Agent made, and hard links. It now keeps
-  both as they were, and still never writes through a link. `backup restore --force` refuses a
-  folder that is not a Bazilion home instead of deleting it
-  ([restore](/docs/backup-recovery/#restore)).
-- **Bazilion refusing to start after a crash** whose `daemon.pid` named a process number another
-  program had taken since. Closing the terminal that runs `bazilion dashboard` or
-  `bazilion serve` now stops Bazilion cleanly.
-- **A reply between Agents is handled in the conversation that asked**, also when you have moved
-  to another one since ([conversations](/docs/conversations/)). Messages an Agent was handling
-  when Bazilion stopped are delivered again at the next start instead of being lost.
-- **The CLI sends your token only to the Bazilion of its home**, on the port that Bazilion says
-  it listens on, never to whatever answers on its usual port while it is stopped.
-- **An Agent's tabs never open Bazilion's own pages**, even with private addresses allowed: in
-  your Chrome they are signed in as you ([security](/docs/security/)).
-- Archiving, deleting or moving a busy Agent is refused before its helpers are stopped; a
-  helper's conversation cannot be continued while the helper still works in it; an archived
-  Agent runs no turn, also through `bazilion agent chat`; a schedule whose conversation can no
-  longer be read runs in the active one instead of never.
-- An unreadable `update.json` keeps the release from before an update, and the file is written
-  so that a power cut leaves it whole. The message for a database Bazilion does not know no
-  longer suggests a reset.
-
-### Changed
-
-- `bazilion config set NAME` and `bazilion telegram config set --chat <id>` ask for a value left
-  out without showing it, so that a key need not be on the command line
-  ([settings](/docs/configuration/#settings-and-secrets)).
-- An Agent's secret cannot be named after a trust, proxy or Docker setting
-  (`NODE_TLS_REJECT_UNAUTHORIZED`, `HTTP_PROXY`, `DOCKER_HOST` and their kind): one stored that
-  way before stays listed, to be removed, and reaches no command
-  ([secrets](/docs/questions/#secrets-an-agent-asks-for)).
-- A browser that signs in again (each start of `bazilion dashboard`, `bazilion open`, the
-  Bazilion app) ends the session it had, so **Browser sessions** on **Setup → Access** lists one
-  per browser; the times there are in your time zone.
-
-### Limits
-
-- The one-time code of a sign-in link is on the command line of the program that opens your
-  browser, which other users of the computer can read. It works once, for two minutes, and your
-  browser uses it at once; a later release keeps it off the command line.
-- Your browser sends Bazilion's session cookie to any page on 127.0.0.1, whatever its port: on a
-  computer you share, open no page there you do not know ([security](/docs/security/)).
