@@ -94,7 +94,11 @@ The middle pane streams the open Agent's conversation.
   the line under the conversation say `waiting for you`, in amber, as the list does; green and
   `working` mean it is working.
 - **Edit**, under your last message, appears when you point at it and replaces that turn; what
-  you had typed comes back afterwards.
+  you had typed comes back afterwards. In a conversation that was summarised it is offered when
+  that message is among those the conversation opened with.
+- A conversation whose older messages were summarised opens at what was kept. What came before
+  is a line for each summary, **Earlier messages**, with **Show them**
+  ([compact and context](/docs/conversations/#compact-and-context)).
 - With a Speech model chosen, the speaker under an Agent message reads it aloud; with a
   Transcription model, the microphone beside the paperclip dictates ([speech](/docs/tools/#speech)).
 - A teammate's message that woke the Agent shows open, with who wrote it.
@@ -118,7 +122,8 @@ The middle pane streams the open Agent's conversation.
 The bar above the conversation names the Agent, its Team and its model. Its menu lists the
 Agent's [conversations](/docs/conversations/), the newest first with **Show older** at the end:
 read an earlier one, continue it, start a new one or rename one, and, with
-[Developer tools](/docs/developer-tools/) on, see its **Requests to the model**. In a narrow
+[Developer tools](/docs/developer-tools/) on, see its **Requests to the model**. **Timeline**
+there hides the timeline at the right of the conversation and brings it back. In a narrow
 column, beside the list and the side panel or on a phone, what does not fit on the bar's line
 goes to the next: the Agent and its Team, the model, then the conversation menu with the panel
 button, none of them cut.
@@ -180,6 +185,15 @@ the end is more than one view away, and whenever messages came in below you, who
 it then says how many (**2 new messages ↓**) and goes to the first of them, and once more to the
 end. What counts as new is what arrived since you were last at the end, in this page; sending a
 message takes you to the end.
+
+At the right of a conversation, its timeline stands for all of it that is on the page, as a
+scrollbar does: a mark for each message of yours, a line where a day starts, a ring where earlier
+messages were summarised, and a band for what is in view. Point at a mark and it says when the
+message was written and how it starts; click, and you are there. By keyboard, Tab reaches the
+timeline, the arrow keys, Home and End go from mark to mark, and Enter goes to the one that has
+the focus. An earlier conversation you are reading has its timeline too. **Timeline** in the
+conversation menu hides it and brings it back, for this browser. A phone does not show it, and a
+conversation that fits its view has no marks.
 
 **Notify me on this device**, in the menu at the end of the top bar, turns on notifications for
 this browser, after the browser asks you. When an Agent starts waiting for you, or ends a turn

@@ -53,12 +53,13 @@ conversation since the page loaded; reload and try again.
 ## Search
 
 Search finds the messages, yours and the Agents' replies, that hold every word you give, in every
-Agent's conversations, newest first. It looks at what a conversation shows: tool output and
-anything a summary replaced are not searched. A stored key is never found, and is taken out of
-what a result shows.
+Agent's conversations, newest first. It looks at what a conversation shows, summarised messages
+included: tool output is not searched. A stored key is never found, and is taken out of what a
+result shows.
 
 - **Web:** type three characters or more in **Jump to** (⌘K or Ctrl+K). **In conversations** lists
-  the messages found, with the words marked; opening one shows its conversation at that message.
+  the messages found, with the words marked; opening one shows its conversation at that message,
+  with its earlier messages shown when the message is among them.
 - **CLI:** `bazilion conversation search "launch email" [--agent <id or name>] [--limit 20]
   [--json]` prints each message's Agent, conversation and time, the text around the words, and
   the command that shows the whole conversation.
@@ -71,9 +72,14 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
 
 - A conversation that nears the model's window is summarised during a turn: older messages
   become one summary the Agent reads in their place, and the last 20,000 tokens or so stay as they
-  are. It stays one conversation; the summarised messages stay on the page above a line with
-  **Show the summary**, and search still finds them. A reply the full window would have cut short
-  is redone after the summary.
+  are. It stays one conversation, and the summarised messages stay in its file. A reply the full
+  window would have cut short is redone after the summary.
+- On the page, a summarised conversation opens at what was kept, under a line with **Show the
+  summary**. What came before is one line for each time older messages were summarised:
+  **Earlier messages**, from when to when, and how many. **Show them** reads those messages then
+  and puts them under their line, with the summary that replaced them at their end; **Hide them**
+  takes them away again. Search still finds them. `bazilion conversation show` prints the whole
+  conversation.
 - The Agent can reread the summarised messages: when the summary leaves out a detail it needs,
   such as an exact value, a link or your own words, it searches and reads them with `recall`. The
   step shows as **Searched older messages for …** or **Reread older messages**. The same tool
