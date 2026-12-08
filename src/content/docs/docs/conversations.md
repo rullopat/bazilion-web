@@ -50,6 +50,10 @@ conversation to continue. Nothing recreates or replaces a missing history.
 Editing the last message in the web chat is refused when the Agent has switched to another
 conversation since the page loaded; reload and try again.
 
+A reply the model's provider refused says which provider and model did not reply and what the
+provider said, with a link to choose another model for the Agent; send your message again to
+retry. See [a reply the provider refused](/docs/operations/#a-reply-the-provider-refused).
+
 ## Search
 
 Search finds the messages, yours and the Agents' replies, that hold every word you give, in every

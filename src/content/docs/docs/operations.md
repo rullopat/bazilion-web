@@ -28,6 +28,29 @@ bazilion attention list
 Cancelling does not undo files the Agent wrote or messages it sent. Look at the workspace and the
 conversation before asking again.
 
+## A reply the provider refused
+
+When the model's provider refuses a reply, the conversation says which provider and model did not
+reply and what the provider said, for example
+`ChatGPT (gpt-6.2-sol) did not reply: You have hit your ChatGPT usage limit (plus plan). Try again in ~N min.`
+The terminal, Telegram and the notification on your devices say the same in one line. A refusal
+the Agent got past by asking again is not shown.
+
+When a plan's usage has run out, or a key no longer works, move the Agents that use it to another
+provider until it is back:
+
+1. Connect another provider under **Setup → Models**, if none is there yet. An API key of the same
+   vendor (OpenAI beside ChatGPT, for example) is billed apart from the plan.
+2. Choose another model for the Agent: the link in the failed reply opens its **Agent** tab, or
+   run `bazilion agent edit <agent> --model <provider:model>`. For every Agent of a template that
+   uses the template's model: `bazilion agent-template edit <template> --model <provider:model>`.
+3. Send your message again. The conversation goes on where it was, with the new model.
+4. Once the limit has reset, `bazilion agent edit <agent> --model ""` puts the Agent back on its
+   template's model.
+
+Schedules and messages between Agents that run meanwhile fail the same way, and each failure is
+in **Attention**.
+
 ## Schedules
 
 ```sh
