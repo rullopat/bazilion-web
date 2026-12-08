@@ -123,6 +123,15 @@ To check a web app it also has `browser_errors` (console errors and uncaught pag
 `browser_emulate` (a phone, dark mode, a locale, a time zone) and `browser_pdf`. A PDF, and a file
 a page downloads in the Agent's own browser, are saved with its uploads.
 
+`browser_upload` gives a page files of the Agent's workspace or uploads, of any size: an
+attachment, a picture, a video, a document to import. The Agent names the file field, or the
+button that opens the file dialog, and the dialog is answered for it without showing; an area
+that takes files only when they are dragged onto it is given them with `drop`, as a hand would
+drop them. Nobody has to pick a file by hand. A file dialog that a plain click or key opens is
+not shown either: the Agent is told to give the files itself. What the browser gets is a copy
+made at that moment, never the file's own place, so what an Agent in the Docker sandbox puts
+there afterwards is not what the page sends.
+
 The browser starts at the Agent's first browser action and stops after `BAZILION_BROWSER_IDLE_MS` of
 inactivity. Its settings are on the **Browser** card under
 [**Setup → Tools**](#setting-the-tools), the rarer ones under **More settings**:
@@ -224,6 +233,16 @@ For another browser, or a profile you keep the extension out of, start the brows
 - A release that changes the extension writes the new one into the folder; Chrome takes it at its
   next start, and until then the card asks you to reload it at `chrome://extensions`. One Chrome
   is connected at a time.
+- Files an Agent gives a page (`browser_upload`) go through the extension as it is. A page is
+  sent the files themselves when they come to less than 50 MB for one call: your tab then has
+  them, whatever happens to Bazilion. Larger files, and files dropped on a page, Chrome reads
+  itself, at any size, from a copy Bazilion keeps while it holds the tab: a page that still has
+  such a file to send when Bazilion stops or updates, or when you press **Cancel** on Chrome's
+  bar, may not find it any more, and the Agent gives it again. Chrome reads a file for an
+  extension that may read files, which one loaded with **Load unpacked** may: if you switched
+  **Allow access to file URLs** off for Bazilion (`chrome://extensions`, **Details**), the Agent
+  is told that it must be on for those. A browser reached at `BAZILION_BROWSER_ATTACH_URL` is
+  sent files of less than 50 MB for one call, and takes none dropped.
 - Chrome lets no extension open a `data:` address as a page, so an Agent cannot open one there.
 - An Agent's saved profile is left as it is for when you turn the mode off.
 

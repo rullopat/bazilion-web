@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.83.1 bundles Pi 1.8.0,
+worker processes and the long-lived browser and MCP connections. Version 0.84.0 bundles Pi 1.8.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -78,12 +78,13 @@ Team Policy decides which Agent may send a message to which other Agent. It neve
 you can always chat with every Agent, and every Agent can always reach you.
 
 A Team's policy is a **mode** plus directed **allow edges**. An edge endpoint is a member Agent
-or `outside`, which stands for every Agent in other Teams. The web names the modes by what they
-do: **Everyone** (`open`: everyone can message everyone) and **Connections only** (`restricted`).
+or `outside`, which stands for every Agent in other Teams. An edge allows any message, or
+[answers only](#answers-only). The web names the modes by what they do: **Everyone** (`open`:
+everyone can message everyone) and **Connections only** (`restricted`).
 
 | Message | Allowed when |
 | --- | --- |
-| Between members of an **open** Team (the default) | always |
+| Between members of an **open** Team (the default) | always; in answer only where an edge `sender -> recipient` is for answers only |
 | Between members of a **restricted** Team | an edge `sender -> recipient` exists |
 | From a member of Team A to a member of Team B | Team A has `sender -> outside` and Team B has `outside -> recipient` |
 
@@ -95,7 +96,7 @@ asks whether to switch the Team to **Connections only** first.
 ```sh
 bazilion team policy show <team>
 bazilion team policy mode <team> open|restricted
-bazilion team policy allow <team> <from> <to>
+bazilion team policy allow <team> <from> <to> [--answers-only | --no-answers-only]
 bazilion team policy deny <team> <from> <to>
 ```
 
@@ -103,6 +104,32 @@ On the web, **Connections** in the workspace's side panel shows who may message 
 Connections view edits it on a map or in a table
 ([the web interface](/docs/web-interface/#connections)). `bazilion team messages <team>` lists what
 a Team's Agents said to each other.
+
+### Answers only
+
+A connection can let its sender **only answer**: one Agent asks, the other answers and never
+writes first. It holds in both modes. In a Team where everyone can message everyone, tick it for
+the Agent that should only answer; in a Team set to Connections only, connect the one that asks
+to the other for any message, and the other back for answers only. On the web, select the pair
+or the Agent in the Connections view and tick **… only answers …**; in the terminal,
+`bazilion team policy allow <team> <from> <to> --answers-only` (`--no-answers-only` makes it one
+for any message again), and `bazilion team policy show` says of each edge what it may send.
+
+- **An answer is the reply to a message**, one the other Agent sent it, and each message is
+  answered once. The Agent writes again when the other next writes to it; what it needs
+  meanwhile it asks in its answer, or tells you.
+- **Only what was sent since counts.** What the other Agent sent before the connection became
+  one for answers only is not there to answer, so the rule starts clean in a Team with a past.
+- **Whoever asks stays free**, and a message that asked for no reply is none to answer.
+- **Between Teams** either side decides: its own Team's edge to `outside`, or the other Team's
+  edge from `outside`.
+- **Both Agents know.** The one that only answers is told whom it can only answer and how an
+  answer is sent; the one that asks sees the other marked "can only answer you". A refused
+  message says why.
+
+Without a way for the other Agent to write first there is nothing to answer, which the
+Connections view says. Team templates keep the kind of each connection. A connection saved
+before 0.84.0 allows any message, as it did.
 
 ## About you and memory
 

@@ -1,11 +1,100 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.83.1 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.84.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.84.0
+
+Published **2026-12-08**. The timeline is the conversation's scroll bar, and the only one; a
+connection can let an Agent only answer; and Agents upload files in the browser by themselves,
+of any size, dropped too, in their own browser and in your Chrome. Four fixes in open pages. The
+embedded Pi engine stays at 1.8.0; the database moves to schema 14. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.84.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.84.0`. The database is upgraded when 0.84.0 first starts, with a
+copy from before kept in `upgrades/`; 0.83.1 refuses a home that 0.84.0 has run, so going back
+means putting that copy in place ([upgrading](/docs/getting-started/#upgrade)). The connections
+you have are unchanged: each allows any message, as before. Bazilion's extension for Chrome
+needs no update. Reload a Bazilion page left open across the update.
+
+### Added
+
+- **A connection can let an Agent only answer.** Between two Agents a connection was for any
+  message or absent, so an Agent that was asked something could either not answer at all or
+  write whenever it liked. In the Connections view, select the pair or the Agent and tick
+  **… only answers …** (or `bazilion team policy allow <team> <from> <to> --answers-only`): that
+  Agent then writes to the other only in reply to a message the other sent it, once for each
+  message, and never first. It holds in a Team where everyone can message everyone as well as
+  in one set to Connections only, towards other Teams too, and Team templates keep it. Only
+  what the other Agent sends from then on can be answered. Both Agents are told, a refused
+  message says why, and the map shows such a connection with an open arrowhead. See
+  [answers only](/docs/concepts/#answers-only).
+- **Agents upload files in the browser by themselves.** A page that wanted a file (an
+  attachment, a picture, a video, a document to import) needed you: an Agent could press the
+  button, and the file dialog was yours to answer. With `browser_upload` an Agent gives the page
+  files of its workspace or uploads, of any size: in a file field, in the file dialog a button
+  opens, which is answered for it and never shows, or dropped on an area that takes files only
+  when they are dragged onto it. A file dialog that an Agent's plain click opens is not shown
+  either: the Agent is told to give the files itself. It works in an Agent's own browser and in
+  [your Chrome](/docs/tools/#your-running-browser) through Bazilion's extension, which needs no
+  update. The page gets a copy made at that moment, so nothing an Agent in the Docker sandbox
+  puts in the file's place afterwards is sent instead. See
+  [the managed browser](/docs/tools/#managed-browser).
+
+### Changed
+
+- **The timeline is the conversation's scroll bar, and the only one.** A conversation had two
+  bars at its right: the browser's own, and the timeline, which looked like one and was not. The
+  browser's is no longer drawn there, and the timeline does its work: the band for what is in
+  view is a handle you drag, a press on the rail beside it brings the handle to the pointer, and
+  the wheel scrolls the conversation over the rail too. A handle held still keeps the
+  conversation still while a reply is written below. Pointing says what a mark is when the
+  pointer is on it, and the handle is never shorter than a pointer can take. With **Timeline**
+  switched off in the conversation menu, and on a phone, the conversation has the browser's bar
+  as before. See [the web interface](/docs/web-interface/#live-and-notifications).
+
+### Fixed
+
+- **An open conversation could miss the last message of a turn started elsewhere** (from
+  Telegram, a schedule, another Agent's message or the terminal): the reply showed only at the
+  next change or after a reload.
+- **A list changed elsewhere and changed back at once could stay as it was in between** on a
+  page that had loaded it between the two changes, such as a Team moved and moved back.
+- **A message sent in the instant after opening something in the conversation** (an Agent's
+  steps, a summary) could stay below the view, with "1 new message" offered. What you send goes
+  to the end, and you with it.
+- **Choosing the mark of your latest message on the timeline no longer stops a conversation
+  following its end.**
+
+### Limits
+
+- One answer for each message: an Agent that only answers and acknowledged a task cannot report
+  on it later until it is written to again. Both Agents are told so. A message that was never
+  answered can be answered at any later time.
+- In your Chrome, a page is sent the files themselves when they come to less than 50 MB for one
+  call. Larger files and dropped ones Chrome reads from a copy Bazilion keeps while it holds
+  the tab: one the page has not sent when Bazilion stops or updates, or when you press
+  **Cancel** on Chrome's bar, is given again. For those the extension must be allowed to read
+  files (**Allow access to file URLs**, on unless you switched it off).
+- A browser reached at a debugging address takes less than 50 MB for one call, and no drop.
+- A file dialog that a page opens by itself, later than the Agent's click, still shows.
+- The timeline has no control of its own for the keyboard: its marks do, and the keys scroll
+  the conversation. Not tried with a finger on a tablet.
+- Uploads were tried in a Chrome started for the tests, with the extension loaded, not on a
+  real site.
 
 ## Bazilion 0.83.1
 
@@ -545,88 +634,3 @@ schema does not change, so 0.77.0 still opens a home that 0.78.0 has run.
 
 - A pop-up whose opener closed first (a sign-in flow, for example) in the Agent's own browser
   goes to the Agent's own tabs, not the helper's. In your Chrome such a tab is never an Agent's.
-
-## Bazilion 0.77.0
-
-Published **2026-12-04**. Bazilion settles the names 1.0 will keep: every command, flag, setting and
-value that meant two things, or kept an old name, now says one thing, and the CLI refuses a flag a
-command does not take. Your scripts need changing once; your home moves by itself. An update no
-longer waits forever while Bazilion's extension is connected. The embedded Pi engine stays at
-1.7.0; the database moves to schema 13. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.77.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.77.0`. The update from 0.76.0 still runs that release's code: if
-**Updating…** stays for more than a few minutes while Bazilion's extension is connected, reload the
-extension at `chrome://extensions`, and the update goes on. The database is upgraded when 0.77.0
-first starts, with a copy from before kept in `upgrades/`; 0.76.0 refuses a home that 0.77.0 has
-run, so going back means putting that copy in place
-([upgrading](/docs/getting-started/#upgrade)). Then change your scripts and your environment
-once:
-
-| Before | Now |
-| --- | --- |
-| `bazilion agent delete <id>` | `bazilion agent rm <id>` |
-| `bazilion agent-template delete <id>` | `bazilion agent-template rm <id>` |
-| `bazilion agent-template update <id> …` | `bazilion agent-template edit <id> …` |
-| `bazilion agent-template edit <id> --file IDENTITY.md` | `bazilion agent-template file edit <id> IDENTITY.md` |
-| `bazilion agent chat-compact <id> --force` | `bazilion agent chat-compact <id> --yes` |
-| `bazilion agent skill add <id> <skill> --allow-warnings` | `bazilion agent skill add <id> <skill> --force` |
-| `bazilion agent secret set <id> <NAME> --from-file <path>` | `… --file <path>` |
-| `bazilion team-template spawn … --user-md-file <path>` | `… --about-you-file <path>` |
-| `bazilion serve --port <n> --host <h>` | `bazilion serve --daemon-port <n> --daemon-host <h>` |
-| `bazilion mcp add … --args "-y server"` | `bazilion mcp add … --arg -y --arg server` |
-| `bazilion result archive --team <t> --output f.zip` | `bazilion result download --team <t> --output f.zip` |
-| `bazilion inbox read <id>` | `bazilion inbox mark-read <id>` |
-| `bazilion inbox exchanges <team>`, `inbox stop <id>` | `bazilion team exchange list <team>`, `team exchange stop <id>` |
-| `bazilion memory read <team> <note>` | `bazilion memory show <team> <note>` |
-| `bazilion queue remove <agent> <id>` | `bazilion queue rm <agent> <id>` |
-| `bazilion provider models-set <name> <list>` | `bazilion provider models <name> <list>` |
-| `bazilion notification settings`, `notification configure …` | `bazilion telegram notices show`, `telegram notices set …` |
-| `bazilion notification devices`, `notification remove-device <id>` | `bazilion notification device list`, `notification device rm <id>` |
-| `bazilion approval rules`, `approval rm <id>` | `bazilion approval rule list`, `approval rule rm <id>` |
-| `bazilion login --clear` | `bazilion logout` |
-| `BAZILION_BROWSER_ATTACH=true` / `false` | `BAZILION_BROWSER=chrome` / `own` |
-| `BAZILION_WEB_SEARCH_ROUTE` | `BAZILION_WEB_SEARCH` |
-| `BAZILION_BASH_APPROVAL=dangerous` | `BAZILION_BASH_APPROVAL=ask` |
-| Attention kinds `trigger_failure`, `agent_loop_break` | `schedule_failure`, `exchange_stopped` |
-
-The settings your home stores (Setup, `bazilion config set`), the Attention items you
-acknowledged and the kinds Telegram notifies you of move to the new names by themselves. A
-setting in the daemon's own environment does not: change it where you set it.
-
-### Changed
-
-- **A flag a command does not take is refused**, with exit status 2, as are a flag left without
-  its value, words beyond a command's arguments, an unknown command and a missing argument.
-  Before, `agent list --json` printed a table, a typo such as `--no-notfy` was dropped without a
-  word, and `memory write t k We launch` stored "We" ([compatibility](/docs/compatibility/)).
-- **A command that deletes for good asks first** on a terminal, and `--yes` skips the question.
-  Without a terminal it is refused unless `--yes` is given, so a script says so and nothing waits
-  for an answer. `--force` now only
-  overrides a safety check, such as a skill's scan findings. `attention acknowledge` needs no
-  `--yes` any more.
-- **Keys stay off the command line:** `bazilion login` asks for the token, `mcp add|set --env
-  NAME` for the variable's value and `mcp add --ask-token` for the bearer token, without
-  showing them.
-- MCP commands take a server's name; `--agent` takes an id, a prefix or a name everywhere;
-  `mcp show` and `result show` print text, JSON with `--json`; `update --json` goes with
-  `--check` only; a piped `agent chat` exits non-zero when one of its lines failed.
-- A Team template file (`team-template export` and `import`) says `aboutYou`, and each slot's
-  `agentTemplate`; a file exported before 0.77.0 is refused with what to rename in it.
-- In the HTTP API and `--json`, a saved result's `sessionId` is `conversationId`, and its
-  `imageModel` is `model`.
-
-### Fixed
-
-- **An update could wait forever** while Bazilion's extension was connected to your Chrome: the
-  extension connected again while Bazilion was stopping, and held it open. A stopping Bazilion
-  now ends every connection, and takes none from the extension.
