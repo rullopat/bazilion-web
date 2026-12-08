@@ -191,14 +191,21 @@ whoever added them: it then says how many (**2 new messages ↓**) and goes to t
 and once more to the end. What counts as new is what arrived since you were last at the end, in
 this page; sending a message takes you to the end.
 
-At the right of a conversation, its timeline stands for all of it that is on the page, as a
-scrollbar does: a mark for each message of yours, a line where a day starts, a ring where earlier
-messages were summarised, and a band for what is in view. Point at a mark and it says when the
-message was written and how it starts; click, and you are there. By keyboard, Tab reaches the
-timeline, the arrow keys, Home and End go from mark to mark, and Enter goes to the one that has
-the focus. An earlier conversation you are reading has its timeline too. **Timeline** in the
-conversation menu hides it and brings it back, for this browser. A phone does not show it, and a
-conversation that fits its view has no marks.
+At the right of a conversation, its timeline stands for all of it that is on the page: a mark
+for each message of yours, a line where a day starts, a ring where earlier messages were
+summarised, and a handle for what is in view. Point at a mark and it says when the message was
+written and how it starts; click, and you are there. By keyboard, Tab reaches the timeline, the
+arrow keys, Home and End go from mark to mark, and Enter goes to the one that has the focus. An
+earlier conversation you are reading has its timeline too.
+
+The timeline is the conversation's scroll bar, and the only one beside it: the browser's own is
+not drawn there. Drag the handle, or press the rail beside the handle and the marks, and the
+handle comes to the pointer. Held still, the handle keeps the conversation where it is while a
+reply is written below. The wheel scrolls the conversation over the timeline as over the text,
+and the keys and a finger scroll it as in any page. **Timeline** in the conversation menu hides
+it and brings it back, for this browser. Hidden, and on a phone, which does not show it, the
+conversation has the browser's own scroll bar. A conversation that fits its view has neither
+marks nor handle.
 
 **Notify me on this device**, in the menu at the end of the top bar, turns on notifications for
 this browser, after the browser asks you. When an Agent starts waiting for you, or ends a turn
@@ -249,12 +256,13 @@ Switch between them at the top of the view; the arrow leads back to the conversa
 ### Connections
 
 The Team as a map. Every Agent is a node with what it is doing; every pair that is connected or
-that talked is one line, with an arrowhead for each allowed direction and the number of recent
-messages. Drag from one Agent to another to connect them. Select an Agent or a line to switch
-each direction and to read what they said to each other. **Who can message whom** sets the
-Team's mode, **Everyone** or **Connections only**; drawing a connection between teammates of an
-open Team asks to switch it first. **Table** shows the same connections as a matrix, and nothing
-changes until **Save**.
+that talked is one line, with an arrowhead for each allowed direction (a full one for any
+message, an open one for answers only) and the number of recent messages. Drag from one Agent to
+another to connect them. Select an Agent or a line to switch each direction, to make it one for
+[answers only](/docs/concepts/#answers-only) with the tick under it, and to read what they said
+to each other. **Who can message whom** sets the Team's mode, **Everyone** or **Connections
+only**; drawing a connection between teammates of an open Team asks to switch it first.
+**Table** shows the same connections as a matrix, and nothing changes until **Save**.
 
 ![The Connections map of a Team, with the line between two Agents selected and their messages beside it.](/screenshots/connections.webp)
 
