@@ -54,6 +54,11 @@ A reply the model's provider refused says which provider and model did not reply
 provider said, with a link to choose another model for the Agent; send your message again to
 retry. See [a reply the provider refused](/docs/operations/#a-reply-the-provider-refused).
 
+With a [fallback model](/docs/configuration/#the-fallback-model), a refused reply is answered
+instead: a note says who did not reply and why, who answered in its place, and that the next
+message goes to the Agent's own model again; each reply the fallback wrote carries its name. When
+the fallback fails too, the failure names both.
+
 ## Search
 
 Search finds the messages, yours and the Agents' replies, that hold every word you give, in every

@@ -1,11 +1,63 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.84.2 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.85.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.85.0
+
+Published **2026-12-08**. **Setup → Models** starts from what your Agents can do, one line per
+ability, with each account and what it gives below; and a **fallback model** answers a reply the
+provider refused, so a plan that runs out no longer stops your Agents. The embedded Pi engine stays
+at 1.8.0. The database schema goes from 14 to 15, kept by the upgrade. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.85.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.85.0`. The schema changes, so 0.84.2 refuses a home 0.85.0 has
+run: to go back, put back the copy of the database the upgrade made, as
+[going back](/docs/compatibility/#going-back) says. What changed since is lost.
+
+### Added
+
+- **A fallback model.** When a provider refuses a reply for good (a usage limit, an outage, an
+  expired sign-in), the fallback model answers that turn instead, once, and the next turn starts on
+  the Agent's own model again. Choose one for every Agent under **Fallback** on **Setup → Models**
+  (`bazilion config set BAZILION_FALLBACK_MODEL <provider:model>`), or per Agent under **Model** in
+  its **Agent** tab (`bazilion agent edit <agent> --fallback-model <provider:model|off|"">`). The
+  conversation says who did not reply, why, and who answered instead, and marks each reply the
+  fallback wrote; when the fallback fails too, the failure names both. The terminal prints
+  `[fallback: …]` and Telegram a line. See [the fallback model](/docs/configuration/#the-fallback-model).
+
+### Changed
+
+- **Setup → Models starts from what your Agents can do.** One line per ability (Chat, Fallback,
+  Images, Video, Music and sound, Speech, Transcription, Command review) names the model that does
+  it and its account. Chat and Fallback show how your Agents are spread over models, each count
+  opening to their names; every other ability has a chooser, which connects a missing account and
+  comes back with it chosen. **Accounts** lists each account with what it gives and its chat
+  models inside it, with what each reads, its window and who runs on it. When abilities have no
+  account, the page names the ones that would turn on the most.
+- **Add a provider** says what each provider gives and narrows its list to the ones that give an
+  ability; `bazilion provider list` has the same column.
+
+### Limits
+
+- The fallback is for chat replies: images, video, music, speech and transcription keep one model
+  each, with no fallback.
+- One fallback, tried once a turn: there is no list of fallbacks tried in turn.
+- A fallback that reads text only answers without the pictures of the conversation.
+- The limits of 0.84.2 hold, except that a refused reply can now be answered by another model.
 
 ## Bazilion 0.84.2
 
@@ -516,94 +568,3 @@ still opens a home that 0.81.0 has run.
   to start; Bazilion does not start it again.
 - GPT Image 2 through OpenRouter was checked against a stand-in of OpenRouter's images API, not
   OpenRouter itself.
-
-## Bazilion 0.80.0
-
-Published **2026-12-05**. A message an Agent passes on without asking for an answer now gets
-read. The page stays quick with a long conversation or a big home. Telegram and the tools get the
-fixes a review before 1.0 found. The embedded Pi engine stays at 1.7.0, and the database schema
-does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.80.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.80.0`. Nothing to change. The schema does not change, so 0.79.0
-still opens a home that 0.80.0 has run.
-
-### Messages
-
-- **A message passed on without asking for an answer gets read.** Suppose you asked an Agent to
-  pass a note to a teammate without asking for an answer. Before, it could only send the note as a
-  quiet message, and quiet meant "not now": the teammate's next turn was told only that something
-  was unread, so the note could stay unread for good.
-  - `send_message` now takes `reply: false`. The teammate wakes and reads the message at once, and
-    is told that no reply is asked. An answer sent anyway starts no turn of the sender's.
-  - `wait_for_reply` says that no answer will come, instead of waiting.
-- **A quiet message is given in full.** A message sent with `wake: false` still starts no turn.
-  The recipient's next turn, whatever starts it, now gets the message itself, not a count of
-  unread ones. The message is read once that turn has run.
-- What `send_message` answers says what happens to the message: read now, or waiting for the
-  recipient's next turn, with no reply asked when that applies. The Agent can then tell you
-  ([mailbox](/docs/concepts/#mailbox)).
-
-### The page stays quick
-
-- **Typing beside a long conversation** drew the whole conversation again and parsed every
-  reply's Markdown once more. Beside a few hundred messages, a key took over a tenth of a second
-  to show. Now a key draws only the message box.
-- **Another Agent at work** made most of the page draw again about once a second: the list of
-  Agents, the Overview, a Team's page, Files, the requests to the model and the Connections map.
-  Now only what that Agent's state changes is drawn.
-- **A choice or a key typed beside a long list** drew the whole list again: in Manage, Jump to,
-  Changes, a provider's models or a template's skills. Now only the rows that change are drawn.
-  Dragging the list's width draws the page once, when you let go.
-- **A long conversation was sent whole again** at each step of a turn that Telegram, a schedule
-  or another tab ran, and at the end of each turn: about 10 MB at a time for a few thousand
-  messages. Now the page says which messages it has and gets only the ones that follow.
-
-### Telegram
-
-- **A long reply stays in one piece.** A file, a question or a tool line could land between the
-  parts of a reply too long for one message. Now the parts go out together and in order.
-- **Disconnecting Telegram and stopping Bazilion no longer wait for the bot.** Each used to wait up
-  to 25 seconds. When Bazilion itself stops, what the bot was still to send goes out while it
-  stops.
-- **A slow attachment no longer holds up the group.** A file now downloads while the bot goes on
-  with everything else. Only the messages sent after it in the same topic wait for it. A download
-  stops when Telegram has sent nothing for half a minute, and the bot says so.
-- **The bot keeps to Telegram's pace, and no reply is dropped.** The bot posts at most one message
-  a second and 20 a minute in the group. When Telegram asks it to slow down, it waits as long as
-  Telegram says, then sends the message. Replies, questions, approvals and files go ahead of
-  verbose tool lines, and the lines that wait arrive together in one message
-  ([Telegram](/docs/telegram/)).
-
-### Tools
-
-- **A page fetched with a key no longer goes to Firecrawl.** `web_fetch` with headers sometimes
-  got back a sign-in or error page. Its address then went to Firecrawl, which fetched the page
-  again without the key: Firecrawl learned the address, and a credit was spent on a page nobody
-  could read. A fetch with headers now never falls back to Firecrawl.
-- **`deliver_file` sends the files Bazilion's own tools saved:** a page saved as a PDF, a
-  download, a long page, or a file an MCP tool returned. It takes them by the path the Agent was
-  given, in the uploads as in the workspace.
-- **A ChatGPT sign-in server that does not answer no longer holds up every ChatGPT call.** Each
-  call stops waiting when it is stopped or reaches its own deadline. A token refresh left without
-  an answer for 45 seconds ends with an error.
-- **An Agent's tabs in your Chrome stay open beside its own browser.** Moving between the two
-  closes neither. `BAZILION_BROWSER_MAX_SESSIONS` counts only the browsers Bazilion runs.
-- **A pop-up whose page closed at once stays with the helper that opened it**, and closes with
-  the helper's tabs (the limit noted in 0.78.0).
-
-### Limits
-
-- Telegram's pace does not cover the bot's answers to commands, the topics it creates or its 👀
-  reactions.
-- To send only the messages that follow, the server still reads the whole conversation file.
-  The Agent tab still reads its full lists to count them. Both are planned for 0.81.0.
