@@ -10,18 +10,24 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.84.2 bundles Pi 1.8.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.85.0 bundles Pi 1.8.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
-**Setup → Models** (`/config`) is sorted by what a model does for your Agents:
+**Setup → Models** (`/config`) starts from what your Agents can do:
 
-- **Chat**: the models Agents think with. Each Agent and each Agent template uses one of them.
-- **Images**: the model Agents draw with, or off
-  ([image generation](/docs/tools/#image-generation)).
-- **Providers**: the accounts and local servers those models run on.
+- **What your Agents can do**: one line per ability (Chat, Fallback, Images, Video, Music and
+  sound, Speech, Transcription, Command review) with the model that does it and its account.
+  Chat and Fallback can differ from Agent to Agent, so their lines show how your Agents are
+  spread over models; each count opens to the Agents' names. Every other ability is one choice
+  for all Agents: **Turn on** or **Change** opens its chooser, where a model whose account is not
+  connected offers to connect it and comes back with it chosen.
+- **Accounts**: the accounts and local servers the models run on. Each says what it **gives**
+  (filled while your Agents use it from there) and lists its chat models with what each reads,
+  whether it reasons, its window and who runs on it.
+- When abilities have no account yet, the accounts that would turn on the most of them.
 
-![Setup, Models: six chat models with their size, price and who uses them, the image model, and three providers that each say when they were last tested.](/screenshots/models.webp)
+![Setup, Models: what your Agents can do, one line per ability, with Chat and Fallback spread over the Agents' models, then each account with what it gives and its chat models.](/screenshots/models.webp)
 
 ### Connect a provider
 
@@ -93,7 +99,7 @@ sign-in; a key two providers share stays while the other one is on.
 
 ### Chat models
 
-**Add models** lists every model of the connected providers with its name, how much it can read,
+**Add a model from …**, under an account's models, lists every model of the connected providers with its name, how much it can read,
 whether it takes images, whether it reasons and its list price per million tokens. These facts
 come from Pi's catalog; a model the catalog does not know is listed by its id, and a local server
 lists what it has loaded.
@@ -125,6 +131,26 @@ provider when none remains), and the save reports each move. A template on a mod
 listed and an Agent's own model override are not rewritten; change them with
 `bazilion agent-template edit <id> --model …`, under **Agent** in the side panel or with
 `bazilion agent edit <id> --model …`.
+
+### The fallback model
+
+When a provider refuses a reply for good (a usage limit, an outage, an expired sign-in, once Pi
+will not ask again), the **fallback model** answers that turn instead, once. The next turn starts
+on the Agent's own model again. It never steps in for a turn you stop, for a conversation too large
+for any summary, or in place of itself.
+
+- **For every Agent**: **Fallback** on **Setup → Models**, or
+  `bazilion config set BAZILION_FALLBACK_MODEL anthropic:claude-sonnet-5-5`. None until you choose
+  one.
+- **Per Agent**: **Fallback** under **Model** in the **Agent** tab, or
+  `bazilion agent edit <agent> --fallback-model <provider:model>`; `off` gives that Agent none,
+  `""` Setup's again.
+
+The chooser warns when a model is on the same account as the model it stands in for, since a usage
+limit stops both; when it reads text only while the Agent's model reads pictures (the pictures are
+left out of the turn it answers); and when its window is not known, since it cannot answer then.
+The conversation says who did not reply, who answered instead, and marks each reply the fallback
+wrote ([conversations](/docs/conversations/)).
 
 ## Settings and secrets
 

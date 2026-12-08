@@ -36,8 +36,11 @@ reply and what the provider said, for example
 The terminal, Telegram and the notification on your devices say the same in one line. A refusal
 the Agent got past by asking again is not shown.
 
-When a plan's usage has run out, or a key no longer works, move the Agents that use it to another
-provider until it is back:
+A [fallback model](/docs/configuration/#the-fallback-model) answers such a turn instead, once, and
+the conversation says so: choose one under **Fallback** on **Setup → Models**, on another account
+than the one that runs out, and a plan that runs out no longer stops your Agents. Without one, or
+when the fallback refuses too, move the Agents that use the plan to another provider until it is
+back:
 
 1. Connect another provider under **Setup → Models**, if none is there yet. An API key of the same
    vendor (OpenAI beside ChatGPT, for example) is billed apart from the plan.
