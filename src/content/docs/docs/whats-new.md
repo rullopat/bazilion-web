@@ -1,11 +1,73 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.84.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.84.1 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.84.1
+
+Published **2026-12-08**. Six fixes, found by a review of the last three releases: a turn stopped
+while an Agent copies a large file for the browser stops at once and leaves nothing; Telegram's
+commands that make or close a topic no longer hold up the bot; **Edit** is offered on your last
+message again after a summary made in the middle of a turn; and `bazilion open` on Linux says
+when no browser opened. The embedded Pi engine stays at 1.8.0, and the database schema does not
+change. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.84.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.84.1`. Going back to 0.84.0 needs nothing.
+
+### Fixed
+
+- **A turn stopped while an Agent copies a large file for the browser stops at once, and leaves
+  nothing of the copy.** `browser_upload` hands a page a copy of the file, and a video of several
+  gigabytes takes a while to copy. The copy was made in one go, during which the turn heard
+  nothing: **Stop** ended it by force after three seconds, and the half-made copy stayed in the
+  home until Bazilion next started. The copy is now made a piece at a time, a stop ends it and
+  removes it, and whatever a turn that was ended by force left behind is removed as soon as it
+  is gone.
+- **`/spawn`, `/spawn_team`, `/talk` and `/close` no longer hold up the bot while they wait for
+  Telegram's pace.** Making or closing a topic waits for its place among what the bot sends to
+  the group. While one of these commands waited, the bot took no other message and no tap on
+  **Approve**: a Team of eight spawned into a busy group kept everything else waiting for tens of
+  seconds. The bot now goes on with the next message, and the command is answered when its turn
+  comes; one that fails then says why in the chat, and when only a new Agent's topic could not
+  be made, that the Agent is there. See [Telegram](/docs/telegram/).
+- **Edit is offered on your last message again when a summary kept a turn from its middle on.**
+  A conversation opens at what its latest summary kept. When a long turn was summarized while it
+  ran, that is the second half of the turn: the message that asked for it lay in the part before,
+  and a page loaded afterwards offered no **Edit** for it until you had sent another message.
+  The conversation now opens one part earlier in that case
+  ([compact and context](/docs/conversations/#compact-and-context)). A turn summarized more than
+  once while it ran opens at what the latest summary kept, as before.
+- **An old conversation whose last message was saved without a time no longer comes back whole
+  after your next message.** The page was sent the whole conversation at the end of the turn,
+  every earlier part drawn at once, until it was reloaded.
+- **What another source added to an open conversation could come in without its mark.** When the
+  page's own messages changed in the instant it was asking for what had arrived, the new messages
+  showed without "new".
+- **`bazilion open` on a Linux computer without a browser says so, also when the daemon gave no
+  sign-in link.** Without a link (a home whose `auth.json` cannot be read) it said "opened"
+  whatever the command that opens a browser answered. The plain address now goes the same way as
+  a link: a browser that asks for it, within two minutes, is what says it opened.
+
+### Limits
+
+- A conversation summarized in the middle of a turn shows one part more than what the summary
+  kept. The Agent reads what it read before.
+- A turn summarized more than once while it ran opens without your last message: **Edit** is
+  offered again once you have sent another.
+- The other limits of 0.84.0 hold.
 
 ## Bazilion 0.84.0
 
@@ -559,78 +621,3 @@ them on. The schema does not change, so 0.78.0 still opens a home that 0.79.0 ha
   and the requests of image, video, speech and search tools.
 - How much of a changed start was kept is an estimate in characters, not the provider's tokens;
   on a local server whose chat template orders the prompt otherwise, the place found is a guess.
-
-## Bazilion 0.78.0
-
-Published **2026-12-04**. A conversation starts the same way every turn, so the model provider's
-prompt cache holds: before, the tools held the current minute, and each turn processed the whole
-conversation again, about 70 seconds a turn at 50–70k tokens on llama.cpp and the full input price
-on cloud providers ([#178](https://github.com/rullopat/bazilion/issues/178)). And what a review of
-the web UI and the tools before 1.0 found, fixed. The embedded Pi engine stays at 1.7.0, and the
-database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.78.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.78.0`. The first turn of each conversation after the update reads
-the whole conversation once more; the turns after it are read from the provider's cache. The
-schema does not change, so 0.77.0 still opens a home that 0.78.0 has run.
-
-### Tools
-
-- **The prompt cache holds.** Each message tells the Agent when it was sent
-  (`[Sent Fri 2026-12-04 14:05]`), on this computer's clock, and messages from other Agents
-  waiting unread are told with the turn's message, instead of in the tools and the system prompt.
-  Every turn of an Agent gets the same tools: where nobody can answer, `ask_user` and
-  `secret_request` say so, and `agent_create` refuses in a turn you did not start
-  ([questions](/docs/questions/)).
-- **Helpers that browse at the same time each work in tabs of their own.** Before, they shared
-  one tab and one snapshot inside their Agent's browser, so one helper could read or click
-  another's page. Now each one's tabs, snapshot, console, requests and downloads are its own, one
-  helper's long wait holds up no other, and a helper's tabs close when it ends
-  ([helpers](/docs/tools/#helpers)).
-- **Videos and sounds survive a network blip.** A status check or download that fails on the
-  network, or gets a 429 or 5xx, is asked again, so a job you pay for is no longer reported as
-  failed while the provider goes on making it. When Bazilion stops, the jobs stop, and at the next
-  start the Agent is told. An update waits for media being made, as it waits for turns.
-- **MCP tools that send or change things ask first** for many more verbs: push, deploy, execute,
-  run, pay, order, book, approve, close, comment, click, type, fill, navigate, kill and others,
-  and a name that joins two actions (`search_and_replace`) asks when either does. Read-only names
-  such as `get_type` or `list_order_items` still run without asking
-  ([tools that ask first](/docs/tools/#tools-that-ask-first)).
-- **When Bazilion stops, the Agents' tabs in your Chrome stay open**, those of a call or a helper
-  it stopped too. Stopping a conversation's or an Agent's session still closes its tabs.
-- **The browser status speaks to you:** once the extension has connected, a lost connection says
-  "Chrome is not open, or the extension is reconnecting" instead of the install steps.
-
-### Web UI
-
-- **The window meter is never cut:** it sits under the message box, at the right, whole at every
-  width, phones included.
-- **Teams can be renamed**, in the Team's settings or with `bazilion team edit <team> --name
-  <name>`. **Use template** asks the new Team's name and ID, as **Create a Team** does, and
-  `bazilion team-template spawn` takes `--name`. Team names are unique whatever their case.
-- **The conversation menu shows every conversation:** **Show older** adds the next ones. `/new`
-  starts a new conversation and keeps what you typed after it in the message box; `/compact`
-  compacts in place, and what you type after it says what the summary keeps
-  ([conversations](/docs/conversations/)).
-- **Download backup encrypts** to the age recipient saved under **Setup → System**, when there
-  is one ([backup](/docs/backup-recovery/)).
-- **Team templates can be exported and imported** from **Manage → Team templates**, as the same
-  file `bazilion team-template export|import` writes and reads.
-- First run says when it could not make your first Agent, with **Try again**. Manage → Agents
-  keeps your order. The Team template map is drawn as a Team's Connections map is, **Map /
-  Table** for both. Attention kinds have one name each, and token counts are written one way
-  everywhere (`24k`, `1M`).
-
-### Limits
-
-- A pop-up whose opener closed first (a sign-in flow, for example) in the Agent's own browser
-  goes to the Agent's own tabs, not the helper's. In your Chrome such a tab is never an Agent's.

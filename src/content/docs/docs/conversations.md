@@ -75,7 +75,9 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   are. It stays one conversation, and the summarised messages stay in its file. A reply the full
   window would have cut short is redone after the summary.
 - On the page, a summarised conversation opens at what was kept, under a line with **Show the
-  summary**. What came before is one line for each time older messages were summarised:
+  summary**. A turn summarised while it ran opens one part earlier, with the message that asked
+  for it, so that you can still edit it (one summarised more than once opens at what the latest
+  summary kept). What came before is one line for each time older messages were summarised:
   **Earlier messages**, from when to when, and how many. **Show them** reads those messages then
   and puts them under their line, with the summary that replaced them at their end; **Hide them**
   takes them away again. Search still finds them. `bazilion conversation show` prints the whole
