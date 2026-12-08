@@ -1,11 +1,51 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.84.1 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.84.2 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.84.2
+
+Published **2026-12-08**. A reply the model's provider refused says why: which provider and model
+did not reply, and what the provider said, the same way for every provider. When ChatGPT's weekly
+usage ran out, every reply had read only `This reply failed.` The embedded Pi engine stays at
+1.8.0, and the database schema does not change. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.84.2).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.84.2`. Going back to 0.84.1 needs nothing.
+
+### Fixed
+
+- **A reply the provider refused says who did not reply and why.** A usage limit reached, a key
+  refused, a provider that is down: the conversation said `This reply failed.` and nothing else
+  once the turn was over, though the provider had said why. It now shows the provider and the
+  model that did not reply, the provider's own words, and a link to choose another model for the
+  Agent; send your message again to retry. Replies that failed before the upgrade show their
+  reason too. The terminal, Telegram, your devices' notifications and a schedule's runs say it in
+  one line: `ChatGPT (gpt-6.2-sol) did not reply: …`. What to do when a plan's usage runs out is
+  in [Daily operations](/docs/operations/#a-reply-the-provider-refused).
+- **A refusal the Agent got past by asking again is no longer reported as an error.** When a
+  provider failed for a moment and the Agent's next attempt was answered, the chat and Telegram
+  still showed the failure, and `bazilion agent chat` exited with 1. Now nothing is said of it.
+
+### Limits
+
+- The message is the provider's own: Bazilion does not reword it, and a provider that says
+  nothing useful is shown as it is.
+- Nothing switches to another model by itself when a limit is reached: you choose it.
+- The limits of 0.84.1 hold.
 
 ## Bazilion 0.84.1
 
@@ -567,57 +607,3 @@ still opens a home that 0.80.0 has run.
   reactions.
 - To send only the messages that follow, the server still reads the whole conversation file.
   The Agent tab still reads its full lists to count them. Both are planned for 0.81.0.
-
-## Bazilion 0.79.0
-
-Published **2026-12-04**. **Developer tools** show how a conversation reaches the model: each request
-a turn sends, how much of it the provider read from its prompt cache, and where a request started
-differently from the one before, which is where the cache stops helping. And the bar above a
-conversation no longer breaks in a narrow column. The embedded Pi engine stays at 1.7.0, and the
-database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.79.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.79.0`. Nothing to change: Developer tools stay off until you turn
-them on. The schema does not change, so 0.78.0 still opens a home that 0.79.0 has run.
-
-### Added
-
-- **[Developer tools](/docs/developer-tools/): the requests sent to the model.** Turn on **Record
-  requests to the model** under **Setup → System** (`BAZILION_RECORD_REQUESTS`), and **Requests
-  to the model** in a conversation's menu shows:
-  - one bar per request, its prompt tokens split into those read from the cache and those
-    processed, with a mark where the start changed;
-  - the list, with each request's model, tokens, times and how it started (`Same start`, or
-    `Changed at tools › schedule_add › description` with how much of the prompt was kept);
-  - one request in detail: its tools, system prompt, messages and settings with their sizes,
-    what changed since the request before, and the body as sent, to copy or download.
-
-  `bazilion conversation requests list|show|rm` show and delete the same from a terminal.
-  Recording is off by default, since it keeps about as much again as the conversations; keys and
-  tokens Bazilion knows are left out of what it keeps, and backups leave the requests out.
-
-![Dev's requests to the model: five bars, the fourth processed almost whole after Dev's SOUL.md changed.](/screenshots/requests.webp)
-
-### Fixed
-
-- **The bar above a conversation no longer breaks in a narrow column.** Beside the list and the
-  side panel, a long Agent or Team name squeezed the Team to an empty pill, cut the model and
-  the conversation's title to a letter or two, and pushed the side-panel button out of the bar.
-  What does not fit on the bar's line now goes to the next: the Agent and its Team, the model,
-  then the conversation menu with the panel button, none of them cut.
-
-### Limits
-
-- Not recorded: the summaries made when a conversation is compacted, a command review's verdict,
-  and the requests of image, video, speech and search tools.
-- How much of a changed start was kept is an estimate in characters, not the provider's tokens;
-  on a local server whose chat template orders the prompt otherwise, the place found is a guess.
