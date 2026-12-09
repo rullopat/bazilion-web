@@ -38,7 +38,7 @@ Agent's tools except the helper tools, `agent_create` and the ones that ask you 
 | `image_generate` | [Image generation](#image-generation), when a model is set |
 | `video_generate`, `audio_generate` | [Video and sound](#video-and-sound), when a model is set |
 | `speak`, `transcribe` | [Speech](#speech): reads text out in a voice; turns a recording of the workspace into timed text |
-| `progress`, `screen`, `theme`, `canvas` | The Agent in the workspace: a progress card updated in place, opening a panel tab, view or sheet in the tabs on its conversation, the theme, and a small HTML or SVG page in the chat ([web interface](/docs/web-interface/#the-conversation)) |
+| `progress`, `screen`, `theme`, `canvas` | The Agent in the workspace: a progress card updated in place, opening a panel tab, view or sheet in the tabs on its conversation, the theme, and a small HTML page or SVG drawing in the chat ([web interface](/docs/web-interface/#the-conversation)) |
 | `deliver_file` | Saves a file of the workspace or of the Agent's uploads as a [result](/docs/results/), or shows a saved one again |
 | `ask_user` | Asks you questions, or to do something only you can do, when someone is watching ([questions](/docs/questions/)) |
 
@@ -462,9 +462,9 @@ bazilion agent chat <agent> --message "Describe this screenshot" --image ./scree
 bazilion agent chat <agent> --message "Summarise this report" --file ./report.pdf
 ```
 
-**Out.** `deliver_file` saves a file (up to 25 MiB) as a [result](/docs/results/): one of the
+**Out.** `deliver_file` saves a file of any size as a [result](/docs/results/): one of the
 workspace, or one Bazilion's own tools saved with the Agent's uploads (a page saved as a PDF, a
-download, a long page, a file an MCP tool returned), by the path the Agent was given. It becomes a
-download card in the web chat, a document in the Agent's Telegram topic, and a file in the current
-directory for `bazilion agent chat`. Screenshots and other tool images show inline in the chat and
+download, a long page, a file an MCP tool returned), by the path the Agent was given. The web chat
+shows it as what it is; it becomes a document in the Agent's Telegram topic, and a file in the
+current directory for `bazilion agent chat`. Screenshots and other tool images show inline in the chat and
 as Telegram photos.

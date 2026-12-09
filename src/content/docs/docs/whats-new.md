@@ -1,11 +1,67 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.85.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.86.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.86.0
+
+Published **2026-12-09**. Files show as what they are, in Files and in the chat: one viewer for
+pictures and SVG, video and sound, PDF, Markdown, HTML and text. The files you send are tiles in
+your message, and a path an Agent names in its reply opens that file. Saved results have no size
+limit. The embedded Pi engine stays at 1.8.0. The database schema goes from 15 to 16, kept by the
+upgrade. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.86.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.86.0`. The first start moves every saved result out of the database
+into `results/` in the home, then compacts the database once: a home with many large results takes
+a moment longer to start that once. The schema changes, so 0.85.0 refuses a home 0.86.0 has run:
+to go back, put back the copy of the database the upgrade made, as
+[going back](/docs/compatibility/#going-back) says. What changed since is lost.
+
+### Added
+
+- **One viewer for every file**, the same in Files and in the chat: a tile shows the file's face,
+  and choosing it opens the viewer, with **Download**. Pictures, SVG included, as pictures (an
+  SVG's scripts do not run); video and sound in a player, or a word that this browser cannot play
+  the format; PDF pages drawn in the page, a tile showing the first and the viewer paging and
+  zooming; Markdown rendered, with **Source**, a picture it names shown by its words rather than
+  fetched; HTML in the sealed frame; text read a part at a time (**Show more**); anything else by
+  its kind and size. See [the viewer](/docs/results/#the-viewer).
+- **The files you send are tiles in your message**, with the same faces: they open in the viewer
+  and download again, and **Edit** keeps them.
+- **A path an Agent names in its reply** (`out/q3.csv`, a Markdown link, `/workspace/notes.md`) is a
+  link that opens the file in the viewer, when it is a file of the Agent's workspace or uploads. A
+  link that leads out of them is not followed.
+
+### Changed
+
+- **Saved results have no size limit.** They are files in the home (`results/`) instead of rows of
+  the database, and `deliver_file` copies a file of any size a piece at a time: the limits of
+  25 MiB a file and 1 GiB in all are gone. Backups hold the files, and `bazilion uninstall` removes
+  them.
+- **Download all** (`bazilion result download --team …`) takes up to 4 GiB, as much as a zip
+  holds, instead of 512 MiB, and the CLI writes a download as it arrives.
+- The `canvas` tool's SVG drawing is a picture in the chat, not a page.
+
+### Limits
+
+- Office documents, CSV as a table and highlighted code are not shown as such: they show as text
+  or by their kind, with **Download**. The viewer does not edit.
+- Telegram sends files as before, up to the 50 MB a bot may send.
+- Video and sound play only in the formats the browser plays.
+- The limits of 0.85.0 hold.
 
 ## Bazilion 0.85.0
 
@@ -501,70 +557,3 @@ Or `npm install -g bazilion@0.81.1`. Going back to 0.81.0 needs nothing.
 - When Bazilion's server stops while pages hold the live feed, as it does first in an update,
   the web server still prints `TypeError: terminated`, with a stack, for each of them. The update
   itself is not affected.
-
-## Bazilion 0.81.0
-
-Published **2026-12-06**. A long conversation refreshes without the server reading it whole, and
-the Agent tab counts without reading its lists. The embedded Pi engine moves to 1.8.0: more
-passing provider failures are tried again, a long ChatGPT conversation no longer sends its whole
-history at each step, and MCP servers that speak only the stateless revision connect. The
-database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.81.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.81.0`. Nothing to change. The schema does not change, so 0.80.0
-still opens a home that 0.81.0 has run.
-
-### Quick with a lot in it
-
-- **What follows is read without the rest.** Since 0.80.0 the page gets only the messages that
-  follow the ones it has, but the server still read the whole conversation file to find them, at
-  each step of a turn that Telegram, a schedule or another tab ran. With a few thousand messages
-  that was most of every refresh. The server now keeps where each message ends in the file, and
-  reads only what was added: one exchange after 600 messages reads about a kilobyte instead of
-  almost a megabyte. A file Pi wrote again, or a conversation that went on from an earlier
-  message, is read whole, as before.
-- **The Agent tab counts without reading the lists.** After each turn of any Agent, the tab read
-  the Agent's schedules with their last runs, its unread messages and its secrets, only to count
-  them. It now asks for the counts alone, and each list is read when you open it.
-
-### Pi 1.8.0
-
-- **More passing provider failures are tried again** instead of failing the turn: Gemini's
-  `MALFORMED_RESPONSE` on Google Gemini and Vertex AI, Amazon Bedrock's "Too many tokens"
-  throttling, and a gateway's "upstream SSE stream failed". On OpenCode Go, a request larger than
-  it takes compacts the conversation instead of being sent again as it was.
-- **A long ChatGPT conversation no longer sends its whole history at every step of a turn**, only
-  what is new.
-- **Connecting ChatGPT a second time without restarting Bazilion works.** It could fail with
-  "State mismatch."
-- **Groq no longer refuses a tool call that leaves out an optional argument**, and **Gemini 3**
-  keeps working after a tool call on hosts that send its thought signatures in URL-safe form.
-- **Claude's thinking is kept on OpenRouter's `:batch` Claude models**, and **DeepSeek** gets
-  instructions that changed during a conversation the way each of its models takes them.
-- **A `codemode` script that declares its own `tools` or `console` runs**; it failed with a
-  `SyntaxError` before it started.
-- **MCP servers that speak only the stateless revision (2026-07-28) connect.** Bazilion asks such
-  a server what it offers and speaks that revision with it. One whose tool list can change is
-  listed again at every turn ([MCP servers](/docs/tools/#mcp-servers)).
-- **GPT Image 2 through OpenRouter** (`openrouter:openai/gpt-image-2`) is asked on OpenRouter's
-  images API, the one OpenRouter serves it on. Gemini 3.1 Flash Image stays on the chat API.
-
-### Limits
-
-- The server keeps its place in one conversation per Agent: two tabs showing different
-  conversations of the same Agent read them whole, as before.
-- At the end of a turn, the whole conversation is still put together before only what follows is
-  sent.
-- A stdio MCP server of the stateless revision that exits after refusing the usual handshake fails
-  to start; Bazilion does not start it again.
-- GPT Image 2 through OpenRouter was checked against a stand-in of OpenRouter's images API, not
-  OpenRouter itself.
