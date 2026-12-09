@@ -1,11 +1,40 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.88.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.88.1 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.88.1
+
+Published **2026-12-09**. Typing in the chat box no longer moves the conversation above it. The
+embedded Pi engine stays at 1.8.0, and the database schema at 16. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.88.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.88.1`. The schema is the same as 0.88.0's, so 0.88.0 opens a home
+0.88.1 has run.
+
+### Fixed
+
+- Once the chat box held more than one line, every key moved the conversation above it up and
+  back down; with three lines or more it stayed above its end. The box was measured folded to
+  one line, which made the conversation taller for a moment. The form around the box now keeps
+  its height while it is measured.
+
+### Limits
+
+- The limits of 0.88.0 hold.
 
 ## Bazilion 0.88.0
 
@@ -509,77 +538,3 @@ Or `npm install -g bazilion@0.83.0`. Going back to 0.82.0 needs nothing.
 - When the messages a summary kept start with steps of the Agent, the line that says the day
   stands under those steps, not above them.
 - A phone does not show the timeline, and a conversation that fits its view has no marks.
-
-## Bazilion 0.82.0
-
-Published **2026-12-07**. What was known and left before the 1.0 candidate: the one-time sign-in
-link is no longer in a command line, the web UI takes a large request only from someone signed
-in, an Agent's browser works at full pace in every tab, and the Telegram bot's own answers keep
-Telegram's pace. A conversation gets a way back down. The embedded Pi engine stays at 1.8.0, and
-the database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.82.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.82.0`. Going back to 0.81.2 needs nothing.
-
-### Added
-
-- **A way back down in a conversation.** When you have scrolled up, a round button over the end
-  of the conversation takes you to its latest message. It shows once the end is more than one
-  view away. When messages came in below you, it says how many (**2 new messages ↓**) and goes to
-  the first of them, and from there to the end; it replaces **New messages ↓**. New is what
-  arrived since you were last at the end, in this page. Sending a message now takes you to the
-  end of the conversation. See [the web interface](/docs/web-interface/).
-
-### Fixed
-
-- **The one-time sign-in link is no longer in a command line.** `bazilion open`,
-  `bazilion dashboard` and the Bazilion app started your browser with the link as an argument,
-  and every user of a computer can read the command line of every process: on a computer you
-  share, another user could read the link there and, for the two minutes it works, sign in
-  before your browser did. On a Mac the system is now told to open the link without it being an
-  argument of anything. On Linux the browser is started with a local address
-  (`http://127.0.0.1:<a port>/`) that leads to the link once, and only for a program of yours:
-  Bazilion asks the kernel whose connection it is, and closes any other without an answer.
-  `bazilion open` now ends once it knows how opening went, and with an error when no browser
-  opened, where it used to say "opened" whatever happened; `bazilion dashboard` goes on running
-  without a browser and says how to sign in then, and the installer prints the link.
-- **A sign-in link signs in wherever it is opened from.** Opened from a page of another site (a
-  link someone clicks in a message), it signed the browser in and then showed the login page. It
-  now answers with a page that goes on to Bazilion by itself.
-- **The web UI takes a large request only from someone signed in.** Any session cookie or
-  `Authorization` header, made up or not, let a request's body grow to the 64 MiB meant for
-  attachments, so whoever could reach the web UI could have it hold that much per request
-  without signing in. A body over 64 KiB is now taken only once Bazilion's server has said that
-  it knows the credential.
-- **A tab that is not in front works at full pace in an Agent's own browser.** An Agent's turns
-  and each of its helpers work in tabs of their own in one browser, and Chrome slows the tabs
-  behind the one in front: a page a helper worked on loaded and reacted slowly, and waits could
-  run out. Bazilion now starts that browser with Chrome's switches that turn this off. Your own
-  Chrome is not changed.
-- **Telegram: the answers to commands, new topics and 👀 reactions keep Telegram's pace too.**
-  They went out at once, beside whatever an Agent was posting, and Telegram could refuse them
-  for going too fast: a command got no answer, `/talk` or `/spawn` left the Agent without its
-  topic, a 👀 never came or stayed after its reply. They now wait their turn in the bot's queue
-  and are sent once Telegram allows. `/stop` still works at once while the group is busy. See
-  [Telegram](/docs/telegram/).
-
-### Limits
-
-- On Linux, the local address of a sign-in is free for anyone once it has stopped answering (the
-  sign-in took more than two minutes, or was stopped). Close a tab that could not reach it, and
-  run `bazilion open` again: [security](/docs/security/) says why.
-- A browser that runs apart from the command's network (some sandboxed browsers) gets no answer
-  from that address: `bazilion open` then says that no browser opened, and
-  `bazilion open --print` prints the link to open by hand.
-- What you have read in a conversation is counted in the page: a reload starts at the end with
-  nothing counted.
-- Telegram's pinned directory message and a group's first activation are still sent at once.
