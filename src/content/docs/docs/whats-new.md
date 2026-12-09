@@ -1,11 +1,62 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.88.1 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.89.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.89.0
+
+Published **2026-12-09**. An Agent or a Team is saved as a template as it has become, with what
+the template takes chosen and edited first, and templates hold a fallback model, a reasoning level
+and schedules. The embedded Pi engine stays at 1.8.0; the database schema moves to 17. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.89.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.89.0`. The schema moves from 16 to 17, keeping every row (the
+templates you have reason at `medium` and use Setup's fallback); 0.88.1 refuses a home 0.89.0 has
+run.
+
+### Added
+
+- **Save an Agent as a template.** **Save as a template** in an Agent's panel shows what the
+  template takes, to choose and change before **Save the template**: the name and an ID no
+  template has, its model, fallback and reasoning, its skills, its SOUL.md and IDENTITY.md in the
+  editor, BOOTSTRAP.md only when asked for, and its repeating schedules with their messages.
+  - A skill it wrote or a schedule it set for itself starts unticked: a template that names the
+    skill keeps the Agent from rewriting it, and each new Agent would get the schedule as one you
+    set.
+  - A role it was given keeps its words, without who added it to which Team and when.
+  - The Agent stays as it is; its conversations, memory, uploads, secrets, browser logins and
+    Telegram are never copied.
+  - `bazilion agent-template save <agent> <template>`.
+- **Templates hold a fallback model, a reasoning level and schedules**, which every Agent spawned
+  from them starts with: the Settings card and a new Schedules card on the template's page, and
+  `bazilion agent-template schedule add|edit|list|rm|enable|disable|notify`. A template's schedules
+  repeat.
+- **A Team saved as a template makes an Agent template of each of its Agents** as they are; one
+  unticked in the Team's settings keeps the template it was spawned from (`--keep`).
+
+### Fixed
+
+- Bazilion told to stop while npm installed an update could wait for a process npm was starting
+  at that moment, which missed the stop (with npm's `foreground-scripts` on). Once npm has ended
+  after a stop, what is left of it is ended too.
+
+### Limits
+
+- A Team saved as a template places its Agents on the template's map anew.
+- An Agent kept on its template in a Team save takes that template's fallback, not its own.
 
 ## Bazilion 0.88.1
 
@@ -478,63 +529,3 @@ Or `npm install -g bazilion@0.83.1`. Going back to 0.83.0 needs nothing.
 - Steps of a turn that is still running have no time yet: a day that starts with them gets its
   line above them once the turn is over.
 - The other limits of 0.83.0 hold.
-
-## Bazilion 0.83.0
-
-Published **2026-12-07**. Finding your way in a long conversation: one that was summarized opens
-at what was kept, with the messages before it a line each, and a timeline at the right of a
-conversation marks your messages, the days and the summaries. The embedded Pi engine stays at
-1.8.0, and the database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.83.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.83.0`. Going back to 0.82.0 needs nothing.
-
-### Added
-
-- **A timeline at the right of a conversation.** A thin rail stands for all of the conversation
-  that is on the page, as a scrollbar does: a mark for each message of yours, a line where a day
-  starts, a ring where earlier messages were summarized, and a band for what is in view. Point at
-  a mark and it says when the message was written and how it starts; click, and you are there.
-  By keyboard, Tab reaches the timeline, the arrow keys, Home and End go from mark to mark, and
-  Enter goes to the one that has the focus. An earlier conversation you read has it too.
-  **Timeline** in the conversation menu hides it and brings it back; the choice is kept for the
-  browser. See [the web interface](/docs/web-interface/#live-and-notifications).
-
-### Changed
-
-- **A conversation that was summarized opens at what was kept, and the messages before it are a
-  line each time.** Until now a conversation showed every message it ever held, the summarized
-  ones above a divider: a long one took long to open, and what the Agent still reads as it was
-  written started somewhere in the middle. It now opens with the messages the latest summary
-  kept, under the line with **Show the summary**. What came before is one line for each time
-  older messages were summarized, **Earlier messages** with from when to when and how many, and
-  **Show them** reads those messages then and puts them under their line, with the summary that
-  replaced them at their end; **Hide them** takes them away. Nothing is lost: they stay in the
-  conversation's file, the Agent rereads them as before, and search finds them and opens the
-  conversation on the message found, with the earlier ones shown. An earlier conversation you
-  read opens the same way. See
-  [compact and context](/docs/conversations/#compact-and-context).
-- **Edit** is offered on your last message when it is among the messages the conversation opened
-  with.
-- The terminal is unchanged: `bazilion conversation show` prints the whole conversation.
-
-### Limits
-
-- Older messages summarized during a turn you are watching get their line where it happened; the
-  messages before it stay on the page until the conversation is opened again.
-- When a summary kept none of your messages, **Edit** is not offered on your last one.
-- A task whose progress was reported before and after a summary has a card in each part, the
-  earlier one as it stood then. The notes of `/context` and other composer commands go from the
-  page when older messages are summarized.
-- When the messages a summary kept start with steps of the Agent, the line that says the day
-  stands under those steps, not above them.
-- A phone does not show the timeline, and a conversation that fits its view has no marks.

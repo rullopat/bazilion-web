@@ -12,15 +12,22 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.88.1 bundles Pi 1.8.0,
+worker processes and the long-lived browser and MCP connections. Version 0.89.0 bundles Pi 1.8.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
 
 An **Agent template** is what Agents are made from: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
-an optional first-run `BOOTSTRAP.md`, a default model and a skills mode (`all` attaches every
-imported skill, `selected` a chosen list). The web UI lists them under **Manage → Agent
+an optional first-run `BOOTSTRAP.md`, a default model, a fallback model, a reasoning level, a skills
+mode (`all` attaches every imported skill, `selected` a chosen list) and repeating schedules, which
+each Agent spawned from it starts with as its own. The web UI lists them under **Manage → Agent
 templates**; the CLI is `bazilion agent-template`. Editing a template affects future spawns only.
+
+An Agent can be saved as a new template as it has become: **Save as a template** in its panel
+shows what the template takes (its files, models, skills and repeating schedules) to choose and
+change first, or `bazilion agent-template save <agent> <new-template>`. A skill it wrote or a
+schedule it set for itself starts unticked, and its conversations, memory, secrets and logins are
+never copied.
 
 ## Agents
 
@@ -61,7 +68,8 @@ A **Team template** is a reusable roster: one slot (Agent template and Agent nam
 and reasoning) per Agent, plus allow edges between slots and a policy mode. Spawning a template
 creates its Agents and edges; an unknown Team slug creates the Team, with the template's notes
 about you and its answer to whether the Team reads [About you](#about-you-and-memory). You can
-also save a live Team as a new template.
+also save a live Team as a new template: each of its Agents becomes an Agent template made from
+it, as it is, except those you keep on the template they were spawned from (`--keep`).
 
 ```sh
 bazilion team-template spawn <template> <team> --name "Launch"
