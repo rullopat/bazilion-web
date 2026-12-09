@@ -1,11 +1,55 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.89.1 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.90.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.90.0
+
+Published **2026-12-09**. The first release candidate for 1.0: from here to 1.0.0 only fixes
+come, each as the next candidate (0.90.1, …), and 1.0.0 ships the code of the last one once it
+has proved itself on a real home. An update now installs exactly the packages its release was
+checked with. The embedded Pi engine stays at 1.8.0 and the database schema at 17. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.90.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.90.0`. The schema is the same as 0.89.1's, so 0.89.1 opens a home
+0.90.0 has run. The candidate has a plain version number, not `1.0.0-rc.1`, so that **Update
+now** brings it: 0.89 and earlier update only to a plain release.
+
+### Changed
+
+- **An update installs what was checked.** The package carries `npm-shrinkwrap.json`: every
+  package Bazilion depends on, at the version this release was checked with, for Linux and macOS
+  alike. npm installs from it for **Update now**, the installer and `npm install -g`, an update
+  carried out by an older release included. Until now every install chose its own versions of
+  some 400 packages at that moment.
+
+### Fixed
+
+- **An update could fail because of another publisher's slip.** On 2026-12-09 an update from
+  0.89.0 to 0.89.1 failed with npm's `ETARGET`: an AWS package asked for a version of another
+  that was published four minutes after it. The update put 0.89.0 back, as it should, and a
+  retry worked. A package published later no longer changes what a release installs.
+- **The Markdown editor's toolbar named its text before the text was there,** while the editor's
+  code was still loading, which assistive technology could not follow. It names it once the
+  editor has made it.
+
+### Limits
+
+- The limits of 0.89.1 hold.
+- A fix in one of Bazilion's dependencies reaches an install with the next release of Bazilion.
 
 ## Bazilion 0.89.1
 
@@ -432,92 +476,3 @@ Or `npm install -g bazilion@0.84.1`. Going back to 0.84.0 needs nothing.
 - A turn summarized more than once while it ran opens without your last message: **Edit** is
   offered again once you have sent another.
 - The other limits of 0.84.0 hold.
-
-## Bazilion 0.84.0
-
-Published **2026-12-08**. The timeline is the conversation's scroll bar, and the only one; a
-connection can let an Agent only answer; and Agents upload files in the browser by themselves,
-of any size, dropped too, in their own browser and in your Chrome. Four fixes in open pages. The
-embedded Pi engine stays at 1.8.0; the database moves to schema 14. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.84.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.84.0`. The database is upgraded when 0.84.0 first starts, with a
-copy from before kept in `upgrades/`; 0.83.1 refuses a home that 0.84.0 has run, so going back
-means putting that copy in place ([upgrading](/docs/getting-started/#upgrade)). The connections
-you have are unchanged: each allows any message, as before. Bazilion's extension for Chrome
-needs no update. Reload a Bazilion page left open across the update.
-
-### Added
-
-- **A connection can let an Agent only answer.** Between two Agents a connection was for any
-  message or absent, so an Agent that was asked something could either not answer at all or
-  write whenever it liked. In the Connections view, select the pair or the Agent and tick
-  **… only answers …** (or `bazilion team policy allow <team> <from> <to> --answers-only`): that
-  Agent then writes to the other only in reply to a message the other sent it, once for each
-  message, and never first. It holds in a Team where everyone can message everyone as well as
-  in one set to Connections only, towards other Teams too, and Team templates keep it. Only
-  what the other Agent sends from then on can be answered. Both Agents are told, a refused
-  message says why, and the map shows such a connection with an open arrowhead. See
-  [answers only](/docs/concepts/#answers-only).
-- **Agents upload files in the browser by themselves.** A page that wanted a file (an
-  attachment, a picture, a video, a document to import) needed you: an Agent could press the
-  button, and the file dialog was yours to answer. With `browser_upload` an Agent gives the page
-  files of its workspace or uploads, of any size: in a file field, in the file dialog a button
-  opens, which is answered for it and never shows, or dropped on an area that takes files only
-  when they are dragged onto it. A file dialog that an Agent's plain click opens is not shown
-  either: the Agent is told to give the files itself. It works in an Agent's own browser and in
-  [your Chrome](/docs/tools/#your-running-browser) through Bazilion's extension, which needs no
-  update. The page gets a copy made at that moment, so nothing an Agent in the Docker sandbox
-  puts in the file's place afterwards is sent instead. See
-  [the managed browser](/docs/tools/#managed-browser).
-
-### Changed
-
-- **The timeline is the conversation's scroll bar, and the only one.** A conversation had two
-  bars at its right: the browser's own, and the timeline, which looked like one and was not. The
-  browser's is no longer drawn there, and the timeline does its work: the band for what is in
-  view is a handle you drag, a press on the rail beside it brings the handle to the pointer, and
-  the wheel scrolls the conversation over the rail too. A handle held still keeps the
-  conversation still while a reply is written below. Pointing says what a mark is when the
-  pointer is on it, and the handle is never shorter than a pointer can take. With **Timeline**
-  switched off in the conversation menu, and on a phone, the conversation has the browser's bar
-  as before. See [the web interface](/docs/web-interface/#live-and-notifications).
-
-### Fixed
-
-- **An open conversation could miss the last message of a turn started elsewhere** (from
-  Telegram, a schedule, another Agent's message or the terminal): the reply showed only at the
-  next change or after a reload.
-- **A list changed elsewhere and changed back at once could stay as it was in between** on a
-  page that had loaded it between the two changes, such as a Team moved and moved back.
-- **A message sent in the instant after opening something in the conversation** (an Agent's
-  steps, a summary) could stay below the view, with "1 new message" offered. What you send goes
-  to the end, and you with it.
-- **Choosing the mark of your latest message on the timeline no longer stops a conversation
-  following its end.**
-
-### Limits
-
-- One answer for each message: an Agent that only answers and acknowledged a task cannot report
-  on it later until it is written to again. Both Agents are told so. A message that was never
-  answered can be answered at any later time.
-- In your Chrome, a page is sent the files themselves when they come to less than 50 MB for one
-  call. Larger files and dropped ones Chrome reads from a copy Bazilion keeps while it holds
-  the tab: one the page has not sent when Bazilion stops or updates, or when you press
-  **Cancel** on Chrome's bar, is given again. For those the extension must be allowed to read
-  files (**Allow access to file URLs**, on unless you switched it off).
-- A browser reached at a debugging address takes less than 50 MB for one call, and no drop.
-- A file dialog that a page opens by itself, later than the Agent's click, still shows.
-- The timeline has no control of its own for the keyboard: its marks do, and the keys scroll
-  the conversation. Not tried with a finger on a tablet.
-- Uploads were tried in a Chrome started for the tests, with the extension loaded, not on a
-  real site.

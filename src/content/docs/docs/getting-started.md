@@ -189,6 +189,9 @@ installs it:
 3. If the new release does not start, the one before is put back and started, with the database
    as it was before the update, and every page says so.
 
+Each release installs the packages it depends on at the versions it was checked with, so what
+was published since does not change an update (from 0.90.0 on).
+
 Stopping Bazilion while the release is still being downloaded gives the update up; it can be
 asked for again. From then on, stopping it before the new release has answered puts nothing back:
 the next start goes on with the update, with the release before still kept. Nothing is installed
@@ -203,7 +206,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.89.1` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.90.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
