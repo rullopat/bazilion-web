@@ -1,11 +1,58 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.86.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.87.0 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.87.0
+
+Published **2026-12-09**. About you, a Team's notes, its memory notes, a skill's `SKILL.md` and an
+Agent template's files are written in a Markdown editor: a toolbar, shortcuts, lists that go on,
+Write, Split and Preview, and an outline of the headings. It edits the Markdown itself, so what is
+saved is what you typed. The embedded Pi engine stays at 1.8.0, and the database schema at 16. See
+the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.87.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.87.0`. The schema is the same as 0.86.0's, so 0.86.0 opens a home
+0.87.0 has run.
+
+### Added
+
+- **A Markdown editor wherever Markdown is written**: About you, a Team's notes, its memory notes,
+  a skill's `SKILL.md` and an Agent template's `SOUL.md`, `IDENTITY.md` and `BOOTSTRAP.md`.
+  Headings, emphasis, links and code are marked as you type, and nothing is rewritten on the way.
+  See [writing Markdown](/docs/web-interface/#writing-markdown).
+  - A toolbar for headings, bold, italic, bulleted, numbered and check lists, links, quotes and
+    code; a second press takes the marks off.
+  - ⌘B, ⌘I, ⌘K for a link and ⌘F to find and replace. Enter goes on with a list; Tab puts an item
+    under the one above it, Shift+Tab takes it back.
+  - An address pasted over selected words links them.
+  - **Write**, **Split** and **Preview**, drawn as chat messages are, and an outline of the
+    headings to jump to. The editor grows with its text.
+  - **Escape then Tab** leaves it; in a dialog the first Escape is the editor's.
+- The editor's code is fetched only by a page that shows one.
+
+### Fixed
+
+- A page letting go of the live feed could put an error in the browser's console.
+
+### Limits
+
+- The chat's box, schedule prompts and mailbox messages stay plain boxes.
+- Pictures cannot be pasted into a note.
+- In the editor, ⌘K makes a link instead of opening Jump to.
+- The limits of 0.86.0 hold.
 
 ## Bazilion 0.86.0
 
@@ -524,36 +571,3 @@ Or `npm install -g bazilion@0.81.2`. Going back to 0.81.1 needs nothing.
 
 - The stacks come from the release that is left, so the update to 0.81.2 still prints
   `TypeError: terminated` for each open page, one last time. The update itself is not affected.
-
-## Bazilion 0.81.1
-
-Published **2026-12-06**. Closing or reloading a page no longer makes Bazilion print an error
-where it runs. The embedded Pi engine stays at 1.8.0, and the database schema does not change.
-See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.81.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.81.1`. Going back to 0.81.0 needs nothing.
-
-### Fixed
-
-- **A closed tab no longer prints an error.** In the terminal where `bazilion dashboard` runs, and
-  in the log of the background service, the web server printed `Error: aborted` each time a page
-  that held the live feed was closed or reloaded, and `Client connection prematurely closed.` for
-  a page that left while it read an Agent's answer. Open pages reload after an update, so the
-  lines came in a row right after "Bazilion was updated" and looked like a failed update. Nothing
-  had failed: the page was gone, and its request was ended as it should be. Such an answer now
-  ends without a word.
-
-### Limits
-
-- When Bazilion's server stops while pages hold the live feed, as it does first in an update,
-  the web server still prints `TypeError: terminated`, with a stack, for each of them. The update
-  itself is not affected.
