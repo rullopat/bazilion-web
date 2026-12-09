@@ -1,6 +1,6 @@
 ---
 title: The web interface
-description: A tour of the Bazilion web UI — sign-in and setup, the workspace with its overview, list, conversation, side panel and full-width views, live updates and desktop notifications, Jump to and the keyboard, the Manage pages and Attention.
+description: A tour of the Bazilion web UI — sign-in and setup, the workspace with its overview, list, conversation, side panel and full-width views, live updates and desktop notifications, Jump to and the keyboard, writing Markdown, the Manage pages and Attention.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -241,13 +241,35 @@ key never turns up. From a terminal: `bazilion conversation search "dark mode"`.
 
 | Keys | |
 | --- | --- |
-| ⌘K or Ctrl+K | Jump to |
+| ⌘K or Ctrl+K | Jump to (in a [Markdown editor](#writing-markdown), a link) |
 | `?` | The list of shortcuts |
 | `/` | Write to the open Agent |
 | ⌥↓ ⌥↑, or Alt+↓ Alt+↑ | The next or previous Agent in the list |
 | ⌘. or Ctrl+. | Show or hide the side panel |
 
 The keys without ⌘ or Ctrl wait while you type in a field or a list is open.
+
+## Writing Markdown
+
+About you, a Team's notes, its memory notes, a skill's `SKILL.md` and an Agent template's files
+are written in one editor. It edits the Markdown itself, so what is saved is what you typed:
+nothing is rewritten on the way, which matters because Agents read these files as written.
+
+- **The toolbar**: heading (`#`, then `##`, `###`, then plain text again), bold, italic,
+  bulleted, numbered and check lists, link, quote and code (a block when the selection spans
+  lines). Bold, italic, code, the lists and quote take their marks off when pressed again.
+- **Keys**: ⌘B or Ctrl+B bold, ⌘I or Ctrl+I italic, ⌘K or Ctrl+K a link (there, not Jump to),
+  ⌘F or Ctrl+F find and replace. Enter goes on with a list; Tab puts an item under the one
+  above it and Shift+Tab takes it back; elsewhere Tab indents. **Escape then Tab** leaves the
+  text. In a dialog the first Escape is the editor's and the next closes the dialog.
+- **Pasting an address over selected words** makes them a link.
+- **Write, Split and Preview**: the preview is drawn as messages are in the chat. Where there is
+  no room for two columns (a phone, a narrow side panel), Split shows the text alone.
+- **The outline** (its button beside Write) lists the headings; picking one goes to it.
+- The editor grows with its text and the page scrolls; it never scrolls inside a small box.
+
+Its code is fetched only by a page that shows it. Should it fail to load, a plain text box takes
+its place, and the text can still be written and saved.
 
 ## Full-width views
 
@@ -326,8 +348,8 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   link to a project folder.
 - **Agent templates** (`/templates/agents`): what a new Agent starts with. A template's page has a
   **Settings** card (name, default model, skills at spawn) and a **Files** card for `SOUL.md`
-  (who the Agent is and how it works), `IDENTITY.md` and `BOOTSTRAP.md`, each card saved with one
-  **Save**.
+  (who the Agent is and how it works), `IDENTITY.md` and `BOOTSTRAP.md`, written in the
+  [Markdown editor](#writing-markdown), each card saved with one **Save**.
   Edits affect future spawns only.
 - **Team templates** (`/templates/teams`): rosters, one Agent per slot from an Agent template, and
   the connections between them, drawn as a Team's Connections map is, with **Map / Table**.
@@ -335,7 +357,8 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   that exists. **Export** in a template's menu saves it as a file, and **Import…** takes one.
 - **Skills** (`/skills`): **Import skills** from OpenClaw, a folder or a `.zip`. The skills your
   Agents wrote for themselves are here too, marked **Written by an Agent** with who and when.
-  **Read and edit…** in a row's menu opens its `SKILL.md`. A risky scan finding or a `SKILL.md`
+  **Read and edit…** in a row's menu opens its `SKILL.md` in the
+  [Markdown editor](#writing-markdown). A risky scan finding or a `SKILL.md`
   that cannot be read is shown under the skill. Attach skills through a template or under
   **Skills** in an Agent's side panel ([skills](/docs/concepts/#skills)).
 - **Usage** (`/usage`): what your Agents' model calls used, today or over 7, 30 or 90 days or
@@ -357,8 +380,9 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   gives the context window of a model whose server does not say it
   ([providers and models](/docs/configuration/#providers-and-models),
   [the fallback model](/docs/configuration/#the-fallback-model)).
-- **About you** (`/config/about-you`): what the Agents of every Team are told about you, and
-  which Teams read it ([About you](/docs/concepts/#about-you-and-memory)).
+- **About you** (`/config/about-you`): what the Agents of every Team are told about you, written
+  in the [Markdown editor](#writing-markdown), and which Teams read it
+  ([About you](/docs/concepts/#about-you-and-memory)).
 - **Tools** (`/config/tools`): web search, the page reader, the browser and how commands run,
   one card each. A card says what is in effect and is saved whole
   ([setting the tools](/docs/tools/#setting-the-tools)).
