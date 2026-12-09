@@ -246,6 +246,7 @@ key never turns up. From a terminal: `bazilion conversation search "dark mode"`.
 | `/` | Write to the open Agent |
 | ⌥↓ ⌥↑, or Alt+↓ Alt+↑ | The next or previous Agent in the list |
 | ⌘. or Ctrl+. | Show or hide the side panel |
+| ← or → | The previous or next file in the [file viewer](/docs/results/#the-viewer) |
 
 The keys without ⌘ or Ctrl wait while you type in a field or a list is open.
 
@@ -302,10 +303,10 @@ which it runs as its next turn.
 ### Files
 
 A gallery of everything the Team's Agents delivered. Filter by kind and by whom, as in the Files
-tab, open a file for
-its details and the conversation it came from, put two files side by side, delete one, or
-download them all as one zip. A text file's tile shows its first lines; any text file can be read
-in place (Markdown, CSV, JSON, code, logs), while HTML and SVG are only downloaded.
+tab, open a file for its details and the conversation it came from, **View** it in the
+[viewer](/docs/results/#the-viewer) and go from it to the next file of the gallery, put two
+files side by side, delete one, or download them all as one zip. A text file's tile shows its
+first lines, a PDF's its first page and a video's a still.
 
 ![The Files gallery with a picture open: who delivered it, when, its size and checksum.](/screenshots/files.webp)
 
@@ -325,9 +326,10 @@ The theme, in the menu at the end of the top bar, follows the computer or stays 
 
 Everything on screen is in the query string of `/`, so a link or the back button lands on the same
 screen: `agent`, `team`, `panel` (`agent`, `team`, `connections`, `changes`, `files` or `none`),
-`view` (`connections`, `changes`, `files`), `conversation`, `file`, `result`, `note`, and `section`
-for an open sheet. [Attention](/docs/operations/#attention) items link into the workspace, for
-example `/?agent=<id>&section=schedules`.
+`view` (`connections`, `changes`, `files`), `conversation`, `file`, `result`, `note`, `section`
+for an open sheet, and `shown` or `path` for a file in the viewer.
+[Attention](/docs/operations/#attention) items link into the workspace, for example
+`/?agent=<id>&section=schedules`.
 
 ## Manage
 
