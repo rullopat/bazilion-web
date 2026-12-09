@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.89.0 bundles Pi 1.8.0,
+worker processes and the long-lived browser and MCP connections. Version 0.89.1 bundles Pi 1.8.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -68,8 +68,9 @@ A **Team template** is a reusable roster: one slot (Agent template and Agent nam
 and reasoning) per Agent, plus allow edges between slots and a policy mode. Spawning a template
 creates its Agents and edges; an unknown Team slug creates the Team, with the template's notes
 about you and its answer to whether the Team reads [About you](#about-you-and-memory). You can
-also save a live Team as a new template: each of its Agents becomes an Agent template made from
-it, as it is, except those you keep on the template they were spawned from (`--keep`).
+also save a live Team as a new template. Each of its Agents keeps the Agent template it was
+spawned from, unless you ask for a new one made from it (`--new`), which the web UI shows to choose
+and change first; nothing is saved until you press **Save the Team template**.
 
 ```sh
 bazilion team-template spawn <template> <team> --name "Launch"

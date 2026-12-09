@@ -1,11 +1,50 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.89.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.89.1 bundles Pi 1.8.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.89.1
+
+Published **2026-12-09**. Saving a Team as a template makes nothing until you say so, and a
+schedule on the save pages shows what it holds. The embedded Pi engine stays at 1.8.0 and the
+database schema at 17. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.89.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.89.1`. The schema is the same as 0.89.0's, so 0.89.0 opens a home
+0.89.1 has run. Agent templates a Team save made on 0.89.0 stay; delete one you do not want under
+**Manage → Agent templates** once no Team template uses it.
+
+### Changed
+
+- **A Team is saved as a template on a page of its own**, opened by **Save as a template…** in
+  its settings.
+  - Each Agent keeps the Agent template it was spawned from, with its own model and reasoning.
+    0.89.0 made a new Agent template of every Agent you did not untick.
+  - Choose **A new template made from** an Agent to make one: it shows on the same page, as
+    **Save as a template** shows one in an Agent's panel, to choose and change first.
+  - Nothing is saved before **Save the Team template**; then the Team template and the new Agent
+    templates are made together, or none of them.
+  - `bazilion team-template save <team> <template> [--new <agent>[=<id>],…]` makes a new Agent
+    template only for the Agents named. `--keep` is gone.
+- **A schedule on the save pages shows what it holds**: its message, ticked or not, and who set
+  it, you or the Agent itself. One the Agent set for itself still starts unticked.
+
+### Limits
+
+- The limits of 0.89.0 hold.
 
 ## Bazilion 0.89.0
 
@@ -482,50 +521,3 @@ needs no update. Reload a Bazilion page left open across the update.
   the conversation. Not tried with a finger on a tablet.
 - Uploads were tried in a Chrome started for the tests, with the extension loaded, not on a
   real site.
-
-## Bazilion 0.83.1
-
-Published **2026-12-07**. Three fixes in the conversation: it stays at its end while a reply is
-written, the round button that takes you back down shows as soon as you scroll up, and the line
-that says the day stands above an Agent's steps. The embedded Pi engine stays at 1.8.0, and the
-database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.83.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.83.1`. Going back to 0.83.0 needs nothing.
-
-### Fixed
-
-- **A conversation stays at its end while a reply is written, and lets you go up.** Since 0.80.0
-  a reply's words are laid out a moment after the rest of the conversation is drawn. When a reply
-  came in a few lines at a time, as it does from a fast model, the new lines came in below what
-  had been the end, Bazilion took that for you scrolling up, and stopped following: you were left
-  in the middle of the reply without having touched anything. The conversation now goes to its
-  end whenever it gets longer while you are there. Nothing takes you back down while you scroll
-  up, so you can leave the end while a reply is written. What you open yourself at the end (an
-  Agent's steps, one step, a summary) stays where you opened it instead of being followed.
-- **The round button that takes you back down a conversation shows as soon as you scroll up.**
-  Since 0.82.0 it showed only once the end was more than a whole view away: in a window of
-  ordinary height, going back a few messages never brought it up, and a conversation shorter
-  than two views never showed it at all. It now shows as soon as the end is more than a couple
-  of lines below you, and stays until you are back there or press it. See
-  [the web interface](/docs/web-interface/#live-and-notifications).
-- **The line that says the day stands above an Agent's steps.** Where a day started with the
-  Agent at work, as a summarized conversation often does where it opens, the line stood under
-  the first block of steps. This was a limit of 0.83.0.
-
-### Limits
-
-- A couple of lines above the end still count as the end: stop there, and what comes in next
-  takes you to it.
-- Steps of a turn that is still running have no time yet: a day that starts with them gets its
-  line above them once the turn is over.
-- The other limits of 0.83.0 hold.
