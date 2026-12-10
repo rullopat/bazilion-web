@@ -45,10 +45,11 @@ bazilion`.
 
 With nothing open, the middle of the workspace is an overview: who is waiting for you, who is
 working, every Team with its members, the latest files from every Team, and the Agents that were
-active last. A Team opened on its own shows its members with what each is doing, its views,
-**Today** (its day at a glance: hand-offs and replies between its Agents, files delivered,
-conversations worked in, questions and approvals waiting, newest first), its latest files and
-what its Agents said to each other lately.
+active last. A Team opens from its name in the list, and its page shows its members with what
+each is doing, its views, **Today** (its day at a glance: hand-offs and replies between its
+Agents, files delivered, conversations worked in, questions and approvals waiting, newest first),
+its latest files and what its Agents said to each other lately. A Team without Agents says what a
+Team is for and offers **Add an Agent**; its views wait until it has Agents.
 
 ![The workspace with nothing open: an overview of who is waiting for you, who is working, the Teams and the latest files.](/screenshots/overview.webp)
 
@@ -65,11 +66,12 @@ Every Team is listed with its Agents, and every Agent has a line that says what 
 | `2 new files`, `New activity` | Something happened since this browser last had its conversation open |
 | `Idle`, `No conversation yet` | Nothing is running |
 
-A Team's header sums its Agents up (`1 waiting · 2 working`). **New** spawns an Agent from an
-Agent template or a whole Team from a Team template, or registers a Team. The menu beside an Agent
-renames or archives it.
+A Team's name opens its page, and the arrow beside it folds its Agents away and back. Its line
+sums its Agents up (`1 waiting · 2 working`). **New** spawns an Agent from an Agent template or a
+whole Team from a Team template, or registers a Team. The menu beside an Agent renames or archives
+it; the menu beside a Team opens its **Team settings** in the side panel.
 
-Teams and Agents are in your order: drag a Team by its header, or an Agent within its Team (a
+Teams and Agents are in your order: drag a Team by its name, or an Agent within its Team (a
 row you point at shows a grip), or use **Move up** and **Move down** in their menus. The order is
 kept in Bazilion, so every browser, Manage and the CLI show it (`bazilion team order`,
 `bazilion agent order`). Drag the line at the list's right edge, with a grip at its middle, to
@@ -135,8 +137,9 @@ button, none of them cut.
 
 ### The side panel
 
-The panel has five tabs and remembers the last one; the button at the right of the conversation's
-bar hides it.
+The panel has five tabs, the **Agent** tab only while an Agent is open, and remembers the last
+one. The button at the top right of a conversation or of a Team's page shows or hides it, and the
+panel stays as you left it when you open another Agent or Team.
 
 - **Agent**: model and reasoning, saved as soon as you pick them, with **Undo**; the Team the
   Agent belongs to; rename, archive and delete; and the ways into its schedules,
