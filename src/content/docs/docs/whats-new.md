@@ -1,11 +1,67 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.90.0 bundles Pi 1.8.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.91.0 bundles Pi 1.9.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.91.0
+
+Published **2026-12-10**. The second release candidate for 1.0, with what came up while using the
+first: Bazilion runs on Pi 1.9.0, a Team opens from its name, and three fixes to the conversation
+and a Team's page. From here to 1.0.0 only fixes come, each as the next candidate (0.91.1, …),
+and 1.0.0 ships the code of the last one once it has proved itself on a real home. The database
+schema stays at 17. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.91.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.91.0`. The schema is the same as 0.90.0's, so 0.90.0 opens a home
+0.91.0 has run.
+
+### Changed
+
+- **Pi 1.9.0.** Code Mode's description, which the model reads at every turn, is about a third as
+  long: the tools a script can call are listed in the system prompt instead, and a script looks
+  up a tool's signature before it first calls it. A tool's name written in another case or
+  spelling calls that tool, rather than failing. When an MCP server started by a command ends on
+  its own, the helper processes it started end with it.
+- **A Team opens from its name in the list,** as an Agent opens from its own, and the arrow beside
+  the name folds its Agents away and back. The side panel's icon, which at the end of a Team's
+  line used to open the Team, now only shows or hides the panel: above a conversation, and at the
+  top right of a Team's page. Opening a Team leaves the panel as it was. The Team's menu has
+  **Team settings**, which opens its tab in the side panel.
+- **A Team without Agents** says what a Team is for and offers **Add an Agent**; its Connections
+  and Files wait until it has Agents, and the side panel shows no Agent tab while no Agent is
+  open.
+
+### Fixed
+
+- **A long group of steps closed and opened again while an Agent worked through it.** It now
+  stays open as long as the Agent is at it, and folds to its line once the Agent writes or the
+  turn ends. Shorter groups and groups with a failed step stay open, as before.
+- **A press on the timeline between its marks jumped.** It now takes the conversation there
+  smoothly, as a press on a mark does; from the end of a conversation it goes at once, as a mark
+  does.
+- **On a Team's page, the ways to Connections and Files overlapped** beside the side panel, for a
+  Team whose folder is no Git repository. They now fill the row, as many to a row as fit, and a
+  name too long for its card is cut short within it.
+
+### Limits
+
+- The limits of 0.90.0 hold.
+- Pi 1.9.0 can sign in to Google's AI Ultra plan, but Bazilion does not offer that sign-in: it
+  needs a Google sign-in client of Bazilion's own, approved by Google for the plan. The Gemini 4
+  models are reachable with a Gemini API key.
 
 ## Bazilion 0.90.0
 
@@ -414,65 +470,3 @@ Or `npm install -g bazilion@0.84.2`. Going back to 0.84.1 needs nothing.
   nothing useful is shown as it is.
 - Nothing switches to another model by itself when a limit is reached: you choose it.
 - The limits of 0.84.1 hold.
-
-## Bazilion 0.84.1
-
-Published **2026-12-08**. Six fixes, found by a review of the last three releases: a turn stopped
-while an Agent copies a large file for the browser stops at once and leaves nothing; Telegram's
-commands that make or close a topic no longer hold up the bot; **Edit** is offered on your last
-message again after a summary made in the middle of a turn; and `bazilion open` on Linux says
-when no browser opened. The embedded Pi engine stays at 1.8.0, and the database schema does not
-change. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.84.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.84.1`. Going back to 0.84.0 needs nothing.
-
-### Fixed
-
-- **A turn stopped while an Agent copies a large file for the browser stops at once, and leaves
-  nothing of the copy.** `browser_upload` hands a page a copy of the file, and a video of several
-  gigabytes takes a while to copy. The copy was made in one go, during which the turn heard
-  nothing: **Stop** ended it by force after three seconds, and the half-made copy stayed in the
-  home until Bazilion next started. The copy is now made a piece at a time, a stop ends it and
-  removes it, and whatever a turn that was ended by force left behind is removed as soon as it
-  is gone.
-- **`/spawn`, `/spawn_team`, `/talk` and `/close` no longer hold up the bot while they wait for
-  Telegram's pace.** Making or closing a topic waits for its place among what the bot sends to
-  the group. While one of these commands waited, the bot took no other message and no tap on
-  **Approve**: a Team of eight spawned into a busy group kept everything else waiting for tens of
-  seconds. The bot now goes on with the next message, and the command is answered when its turn
-  comes; one that fails then says why in the chat, and when only a new Agent's topic could not
-  be made, that the Agent is there. See [Telegram](/docs/telegram/).
-- **Edit is offered on your last message again when a summary kept a turn from its middle on.**
-  A conversation opens at what its latest summary kept. When a long turn was summarized while it
-  ran, that is the second half of the turn: the message that asked for it lay in the part before,
-  and a page loaded afterwards offered no **Edit** for it until you had sent another message.
-  The conversation now opens one part earlier in that case
-  ([compact and context](/docs/conversations/#compact-and-context)). A turn summarized more than
-  once while it ran opens at what the latest summary kept, as before.
-- **An old conversation whose last message was saved without a time no longer comes back whole
-  after your next message.** The page was sent the whole conversation at the end of the turn,
-  every earlier part drawn at once, until it was reloaded.
-- **What another source added to an open conversation could come in without its mark.** When the
-  page's own messages changed in the instant it was asking for what had arrived, the new messages
-  showed without "new".
-- **`bazilion open` on a Linux computer without a browser says so, also when the daemon gave no
-  sign-in link.** Without a link (a home whose `auth.json` cannot be read) it said "opened"
-  whatever the command that opens a browser answered. The plain address now goes the same way as
-  a link: a browser that asks for it, within two minutes, is what says it opened.
-
-### Limits
-
-- A conversation summarized in the middle of a turn shows one part more than what the summary
-  kept. The Agent reads what it read before.
-- A turn summarized more than once while it ran opens without your last message: **Edit** is
-  offered again once you have sent another.
-- The other limits of 0.84.0 hold.
