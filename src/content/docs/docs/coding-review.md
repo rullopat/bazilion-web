@@ -43,8 +43,8 @@ bazilion team review feedback <team> --path src/app.ts --line 42 --agent <agent>
   that Agent's next turn.
 - A review that is not sent yet lives in the page: reloading it, or leaving the workspace for
   another page, drops it.
-- The Team's own `memory/` store and credential-shaped paths (`.env`, `*.pem`, `credentials.*`,
-  `.ssh/`, …) never show content; untracked ones are only counted.
+- Credential-shaped paths (`.env`, `*.pem`, `credentials.*`, `.ssh/`, …) never show content:
+  listed ones say so under the list, and new ones are only counted there.
 - A Team whose workspace is not a Git repository says so instead of showing an empty list, and
   `bazilion team review show` says so and exits with an error.
 

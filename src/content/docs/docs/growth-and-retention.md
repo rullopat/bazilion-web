@@ -10,7 +10,8 @@ description: What grows in a Bazilion home, what is pruned by itself, and what y
 | `agents/<id>/sessions/*.jsonl` | Conversation transcripts, tool output included | Turns |
 | `agents/<id>/uploads/` | Files attached to chats | Attachments |
 | `agents/<id>/requests/<conversation>/` | The requests sent to the model, each message and tool kept once | Turns, while [Developer tools](/docs/developer-tools/) are on |
-| `teams/<slug>/` | Team work tree and shared memory notes | The Agents' work |
+| `teams/<slug>/` | Team work tree | The Agents' work |
+| `memory/<team>/` | A Team's shared memory notes and their search index | The Agents' memory tools |
 | `profiles/`, `skills/` | Agent templates and installed skills | You |
 | `browsers/<agent-id>/` | Managed browser profiles (cookies, logins) | Browsing |
 
@@ -32,8 +33,8 @@ sqlite3 ~/.bazilion/bazilion.db "SELECT name, SUM(pgsize) FROM dbstat GROUP BY n
   and conversations.
 - Reset an Agent's browser (`bazilion agent browser reset <agent>`).
 - Delete saved results you no longer need.
-- A Team's `memory/.qmd-index.sqlite` can be deleted at any time; it is rebuilt from the Markdown
-  notes.
+- A Team's `memory/<team>/.qmd-index.sqlite` in the home can be deleted at any time; it is
+  rebuilt from the Markdown notes.
 
 Do not delete session files by hand: the database still lists those conversations, and the active
 one's next turn continues from its file. SQLite reuses freed pages, so the database file does not

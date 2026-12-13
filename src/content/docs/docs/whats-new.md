@@ -1,11 +1,92 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.91.0 bundles Pi 1.9.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.92.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.92.0
+
+Published **2026-12-13**. The third release candidate for 1.0, with what came up while using the
+second: a Team's memory is kept in Bazilion's home instead of the Team's folder, Agents' tabs no
+longer pile up in your Chrome, an emoji an Agent gives itself shows at once, and Bazilion runs on
+Pi 1.10.0. 1.0.0 ships the code of the last candidate once it has proved itself on a real home.
+The database schema stays at 17. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.92.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.92.0`. The schema is the same as 0.91.0's, so 0.91.0 opens a home
+0.92.0 has run, but it finds no memory notes there: they are in the home's `memory/` folder.
+
+### Changed
+
+- **A Team's memory is kept in Bazilion's home** (`~/.bazilion/memory/<team>/`), no longer in a
+  `memory/` folder in the Team's folder. For a Team linked to a project, that folder was inside
+  the project: its Git repository took the notes and their search index along, and backups, which
+  keep a linked Team as the link, held neither. Now every backup holds every Team's notes, a
+  deleted Team takes its memory with it, and **Changes** shows a project's own `memory/` folder
+  like any other. The first time 0.92.0 starts, it moves each Team's `memory/` folder into the
+  home; Teams linked to one project each get its notes. A folder that holds other files too stays
+  where it is: its notes are copied and the search index is removed. If your project's repository
+  tracked `memory/`, commit its removal. From then on a `memory/` folder in a project is the
+  project's own, and Bazilion leaves it alone. In the Docker sandbox, commands read the notes at
+  `/memory` instead of `/workspace/memory`.
+- **Pi 1.10.0 and qmd 2.9.0.** GPT-6.3 Astra can be chosen with ChatGPT and with OpenAI; it
+  always thinks, so its reasoning level Off is taken as the lowest it allows. Memory search finds
+  a note whose name holds spaces or `#` (before, such a note was listed but never found), and
+  finds a number such as `2026.4.10`. Qwen Token Plan models with a thinking switch (Qwen 3.8,
+  DeepSeek V4, Kimi K3.1) no longer think when their reasoning level is Off.
+- **Connecting a provider ticks the model Pi itself uses by default for it,** and on a first run
+  that model becomes the Default template's: GPT-6.2 Sol for ChatGPT and OpenAI, Claude Opus 5.5
+  for Anthropic, Gemini 4 Argon for Google, Kimi K2.7 Code for OpenRouter, and one for each of the
+  other hosted providers, which suggested none, so `bazilion provider connect` no longer needs
+  `--models` for them. A second, cheaper model is no longer ticked: choose more on the same screen
+  or with `--models`. Providers and models already connected keep the models they have.
+- **Changes says which listed files show no content, and why** ("1 file has a name that looks
+  like a credential: its content is not shown"), instead of "Not shown: 3 excluded" under three
+  files it lists. `bazilion team review show` prints the same notes.
+- **Bazilion's other dependencies are updated.** Skills imported from a zip are read with adm-zip
+  0.6.1, which fixes CVE-2026-39244: an archive that declared a huge size could make Bazilion run
+  out of memory.
+
+### Fixed
+
+- **Agents' tabs piled up in your Chrome.** Whenever Bazilion stopped or updated, or the
+  extension lost it (after the computer slept, say), the extension let go of every Agent's tab
+  and left it open, and nothing closed it later. Bazilion now closes them when it stops, and the
+  extension closes the ones it held when it loses Bazilion, as an Agent's tabs already closed when
+  it stopped working in them for a while. **Cancel** on Chrome's debugging bar still leaves the
+  tabs open, as yours. The extension's part takes effect at Chrome's next start, or after
+  reloading Bazilion's extension at `chrome://extensions`.
+- **An emoji or picture an Agent gave itself showed only once another Agent was opened.** It now
+  shows in the list and above its conversation within a second of the Agent writing its
+  `IDENTITY.md`.
+- **A conversation could slide up out of its frame,** out of reach until the page was reloaded,
+  when something brought a reply's hidden label into view (a screen reader moving to a reply).
+  The **Show them** button of an earlier part no longer moves under the pointer either.
+- **Agents of one Team that first searched or wrote memory at the same moment could fail** with
+  "database is locked" or "constraint failed". Bazilion now builds a Team's search index when it
+  starts, before any turn runs.
+
+### Limits
+
+- The limits of 0.91.0 hold.
+- Tabs left open before this release stay open until you close them: closing a Bazilion tab group
+  closes all of its tabs. The update to 0.92.0 is made by 0.91.0, so tabs open at that moment
+  stay too.
+- Tabs Chrome brings back after it quits are not closed: Bazilion cannot tell them from yours.
+- Going back to 0.91.0 leaves the notes in the home's `memory/`, where 0.91.0 does not look, and
+  notes its Agents write then are not moved by a later update.
 
 ## Bazilion 0.91.0
 
@@ -430,43 +511,3 @@ run: to go back, put back the copy of the database the upgrade made, as
 - One fallback, tried once a turn: there is no list of fallbacks tried in turn.
 - A fallback that reads text only answers without the pictures of the conversation.
 - The limits of 0.84.2 hold, except that a refused reply can now be answered by another model.
-
-## Bazilion 0.84.2
-
-Published **2026-12-08**. A reply the model's provider refused says why: which provider and model
-did not reply, and what the provider said, the same way for every provider. When ChatGPT's weekly
-usage ran out, every reply had read only `This reply failed.` The embedded Pi engine stays at
-1.8.0, and the database schema does not change. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.84.2).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.84.2`. Going back to 0.84.1 needs nothing.
-
-### Fixed
-
-- **A reply the provider refused says who did not reply and why.** A usage limit reached, a key
-  refused, a provider that is down: the conversation said `This reply failed.` and nothing else
-  once the turn was over, though the provider had said why. It now shows the provider and the
-  model that did not reply, the provider's own words, and a link to choose another model for the
-  Agent; send your message again to retry. Replies that failed before the upgrade show their
-  reason too. The terminal, Telegram, your devices' notifications and a schedule's runs say it in
-  one line: `ChatGPT (gpt-6.2-sol) did not reply: …`. What to do when a plan's usage runs out is
-  in [Daily operations](/docs/operations/#a-reply-the-provider-refused).
-- **A refusal the Agent got past by asking again is no longer reported as an error.** When a
-  provider failed for a moment and the Agent's next attempt was answered, the chat and Telegram
-  still showed the failure, and `bazilion agent chat` exited with 1. Now nothing is said of it.
-
-### Limits
-
-- The message is the provider's own: Bazilion does not reword it, and a provider that says
-  nothing useful is shown as it is.
-- Nothing switches to another model by itself when a limit is reached: you choose it.
-- The limits of 0.84.1 hold.

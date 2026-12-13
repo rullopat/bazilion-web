@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.91.0 bundles Pi 1.9.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.92.0 bundles Pi 1.10.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -32,8 +32,10 @@ another vendor.
 ### Connect a provider
 
 A provider is connected in one step. Press **Add a provider**, choose one, paste its key (or sign
-in with ChatGPT, or give a local server's address), keep the suggested models or choose others,
-and press **Connect and test**. From a terminal:
+in with ChatGPT, or give a local server's address), keep the suggested model or choose others,
+and press **Connect and test**. The suggested model is the one Pi itself uses by default for that
+provider (a local server's is the first it lists), and on a first run it becomes the Default
+template's model. From a terminal:
 
 ```sh
 bazilion provider connect anthropic       # asks for the key, without echo
@@ -49,7 +51,7 @@ stored. A model the provider refuses for your account is left out and the next o
 local server that is switched off is reported as such, and nothing is saved. **Save without
 testing** (`--no-test`) skips the request and leaves the provider "Not tested yet".
 
-![The connect form on a first run: the API key, the two suggested Claude models with their size and price, and the Connect and test button.](/screenshots/connect.webp)
+![The connect form on a first run: the API key, the suggested Claude model with its size and price, and the Connect and test button.](/screenshots/connect.webp)
 
 | Provider | Id | Connects with |
 | --- | --- | --- |
@@ -249,7 +251,8 @@ daemon refuses too. See [Upgrade](/docs/getting-started/#upgrade) and
   auth.json                   # bootstrap token; the CLI's remote target after `bazilion login`
   daemon.pid                  # PID of the running daemon
   agents/<id>/                # SOUL.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
-  teams/<slug>/               # Team workspace (a directory, or a symlink to a project); memory/
+  teams/<slug>/               # Team workspace (a directory, or a symlink to a project)
+  memory/<team>/              # a Team's memory notes and their search index
   profiles/<id>/              # Agent templates
   skills/<name>/              # SKILL.md and helper files
   browsers/<agent-id>/        # managed browser profile (cookies, logins)

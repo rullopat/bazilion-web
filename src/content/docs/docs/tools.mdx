@@ -227,9 +227,11 @@ For another browser, or a profile you keep the extension out of, start the brows
   Team** under **Agents' tabs in your Chrome** (`BAZILION_BROWSER_TAB_GROUPS=team`), each Team's
   Agents get a group of their own, "Bazilion · " and the Team's name, in a colour of its own.
 - While an Agent works in your Chrome, Chrome shows its bar "Bazilion started debugging this
-  browser"; **Cancel** there takes the Agent's tabs from it. When an Agent's session ends, its tabs
-  close. When Bazilion stops, the extension lets go of them and they stay open, as yours: those of
-  a call the stop cuts short, and a helper's, too.
+  browser"; **Cancel** there takes the Agent's tabs from it, and they stay open as yours.
+  Otherwise an Agent's tabs close when its session ends, when Bazilion stops or updates, and when
+  the extension loses Bazilion (after the computer slept, say): nobody would work in them again.
+  Tabs open when Chrome itself quits are not closed: Chrome brings them back if it continues
+  where you left off, and they are yours then.
 - A release that changes the extension writes the new one into the folder; Chrome takes it at its
   next start, and until then the card asks you to reload it at `chrome://extensions`. One Chrome
   is connected at a time.
@@ -237,8 +239,8 @@ For another browser, or a profile you keep the extension out of, start the brows
   sent the files themselves when they come to less than 50 MB for one call: your tab then has
   them, whatever happens to Bazilion. Larger files, and files dropped on a page, Chrome reads
   itself, at any size, from a copy Bazilion keeps while it holds the tab: a page that still has
-  such a file to send when Bazilion stops or updates, or when you press **Cancel** on Chrome's
-  bar, may not find it any more, and the Agent gives it again. Chrome reads a file for an
+  such a file to send when you press **Cancel** on Chrome's bar may not find it any more, and the
+  Agent gives it again. Chrome reads a file for an
   extension that may read files, which one loaded with **Load unpacked** may: if you switched
   **Allow access to file URLs** off for Bazilion (`chrome://extensions`, **Details**), the Agent
   is told that it must be on for those. A browser reached at `BAZILION_BROWSER_ATTACH_URL` is

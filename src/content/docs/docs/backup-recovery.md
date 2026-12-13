@@ -25,8 +25,9 @@ at that moment may not be, so prefer a moment when no turn runs.
 | --- | --- |
 | `bazilion.db` and `auth.json`, Agent documents and conversations, uploads, Agent templates, skills, Team workspaces and memory notes | Browser profiles (they hold site logins), the qmd search indexes (rebuilt from the notes), the requests to the model [Developer tools](/docs/developer-tools/) recorded, and the pidfile |
 
-A Team registered with `--link` is archived as the link only, not the project it points to: back
-that project up yourself.
+Every Team's memory notes are in the archive (`memory/`), a linked Team's too. A Team registered
+with `--link` is archived as the link only, not the project it points to: back that project up
+yourself.
 
 Without `--recipient` the archive is plaintext and holds every stored credential, together with
 the `auth.json` that decrypts them. Keep the age identity (private key) outside the home and away
