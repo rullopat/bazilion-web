@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.91.0 bundles Pi 1.9.0,
+worker processes and the long-lived browser and MCP connections. Version 0.92.0 bundles Pi 1.10.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -161,10 +161,10 @@ on its card (`bazilion team about-you read <team> off`). Its Agents are then tol
 and can neither read nor change About you. A Team template keeps the switch for the Teams made
 from it. Each text holds at most 12,000 bytes.
 
-Memory is **Team-shared** Markdown notes in `<team>/memory/`, searched with
-[qmd](https://github.com/tobilu/qmd) (BM25). Agents use the `memory_*` tools; keys are Markdown
-paths such as `notes/topic.md`. You can search, browse and edit the notes under **Team** in the
-side panel or with `bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md`
+Memory is **Team-shared** Markdown notes, kept in Bazilion's home (`~/.bazilion/memory/<team>/`)
+and never in the Team's folder, searched with [qmd](https://github.com/tobilu/qmd) (BM25). Agents
+use the `memory_*` tools; keys are Markdown paths such as `notes/topic.md`. You can search, browse
+and edit the notes under **Team** in the side panel or with `bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md`
 instead.
 
 ## Mailbox

@@ -51,15 +51,16 @@ Agent able to reach.
 `apply_patch` works in both: one patch that adds, changes, moves and deletes several files, every
 change worked out before any file is written.
 
-In Docker mode the file tools work on the host folders behind the mounts: `/workspace` (with
-`memory/` read-only), `/inputs` and `/skills` (both read-only). Any other path is refused, and a
+In Docker mode the file tools work on the host folders behind the mounts: `/workspace`, and
+read-only `/memory` (the Team's memory notes), `/inputs` and `/skills`. Any other path is refused, and a
 symbolic link in the workspace cannot lead outside the mounts or into a read-only one.
 
 In Docker mode every command is one `docker run --rm` with:
 
 - no network;
-- the Team directory read/write at `/workspace`, with its `memory/` store read-only;
-- the Agent's uploaded files read-only at `/inputs` and attached skills read-only under `/skills`;
+- the Team directory read/write at `/workspace`;
+- the Team's memory notes read-only at `/memory`, the Agent's uploaded files read-only at
+  `/inputs` and attached skills read-only under `/skills`;
 - a read-only root filesystem and a 64 MiB `/tmp` that does not persist between commands;
 - the daemon user's uid/gid, no capabilities, `no-new-privileges` and at most 256 processes;
 - nothing from the host environment;
