@@ -159,11 +159,11 @@ to choose models and what a provider's state means.
 ## First Agent
 
 **Start chatting** on the first-run screen spawns an Agent from the `default` template and opens
-its conversation. From the workspace, use **Add the first Agent** or **New**, and say what it is
-for so it starts working at once; or:
+its conversation. From the workspace, use **Add the first Agent** or **New**; its first
+conversation asks its name and look, and you tell it what it is for. Or:
 
 ```sh
-bazilion agent spawn --template default --name first --role "Answers questions about my notes"
+bazilion agent spawn --template default --name first
 bazilion agent chat <agent-id> --message "say hi"
 ```
 
@@ -206,7 +206,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.92.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.93.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

@@ -1,11 +1,67 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.92.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.93.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.93.0
+
+Published **2026-12-14**. The fourth release candidate for 1.0, with what came up while using the
+third: you read and edit an Agent's `SOUL.md` and `IDENTITY.md` from its side panel, Agents that
+other Agents add have an identity of their own, memory search answers a question, and an action
+that was alone in a menu is a button. 1.0.0 ships the code of the last candidate once it has
+proved itself on a real home. The database schema stays at 17, and Pi at 1.10.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.93.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.93.0`. The schema is the same as 0.92.0's, so 0.92.0 opens a home
+0.93.0 has run.
+
+### Added
+
+- **Soul and identity.** An Agent's side panel opens its `SOUL.md` (its role, personality and
+  rules) and `IDENTITY.md` (its name, creature, vibe and emoji), one at a time, to read and edit.
+  The Agent reads them at the start of every turn and changes them itself as it learns, so a
+  save is refused when it changed the file since you opened it: you see its version and nothing
+  it wrote is lost. From the CLI: `bazilion agent file show|set|edit <agent> [SOUL.md|IDENTITY.md]`.
+
+### Changed
+
+- **Add an Agent no longer asks "What is it for?",** and `bazilion agent spawn` no longer takes
+  `--role`. Writing a role there also skipped the Agent's first conversation, the one that asks
+  its name and look and about you. Tell a new Agent what it is for in a conversation, or write it
+  in its `SOUL.md` under **Soul and identity**. An Agent that adds another still gives it its role.
+- **An Agent added by another Agent has an identity.** `agent_create` asks for its emoji,
+  creature and vibe, and Bazilion writes them into its `IDENTITY.md` with its name. Until now such
+  Agents had none: no emoji, nothing under their name.
+- **An action that was alone in a menu is a button:** **Unbind…** for a Telegram topic,
+  **Remove** for a command rule and for a model in Chat, **Delete…** for a memory note,
+  **Delete template…** on both template pages (greyed, with the reason under it, while Agents
+  spawned from it remain), and **Delete…** beside **Restore** for an archived Agent with no other
+  Team to move to.
+
+### Fixed
+
+- **Memory search found nothing for a question.** It found only the notes that held every word,
+  so an Agent that searched "what did we decide about the launch date" was told there were no
+  matches, and took it that nothing had been written down. Notes that hold every word still come
+  first; then come those that hold some of them, the rarer words counting more. The search tool
+  also tells Agents how it works: it called itself a substring search. The same search is in a
+  Team's shared memory and in `bazilion memory search`. Searching by meaning comes in 0.94.0.
+- **Agents spawned from a template saved from an Agent all called themselves by that Agent's
+  name,** so teammates could not write to any of them by it. A new Agent now has its own name in
+  its `IDENTITY.md`; the creature, vibe, emoji and avatar still come from the template.
 
 ## Bazilion 0.92.0
 
@@ -459,55 +515,3 @@ to go back, put back the copy of the database the upgrade made, as
 - Telegram sends files as before, up to the 50 MB a bot may send.
 - Video and sound play only in the formats the browser plays.
 - The limits of 0.85.0 hold.
-
-## Bazilion 0.85.0
-
-Published **2026-12-08**. **Setup → Models** starts from what your Agents can do, one line per
-ability, with each account and what it gives below; and a **fallback model** answers a reply the
-provider refused, so a plan that runs out no longer stops your Agents. The embedded Pi engine stays
-at 1.8.0. The database schema goes from 14 to 15, kept by the upgrade. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.85.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.85.0`. The schema changes, so 0.84.2 refuses a home 0.85.0 has
-run: to go back, put back the copy of the database the upgrade made, as
-[going back](/docs/compatibility/#going-back) says. What changed since is lost.
-
-### Added
-
-- **A fallback model.** When a provider refuses a reply for good (a usage limit, an outage, an
-  expired sign-in), the fallback model answers that turn instead, once, and the next turn starts on
-  the Agent's own model again. Choose one for every Agent under **Fallback** on **Setup → Models**
-  (`bazilion config set BAZILION_FALLBACK_MODEL <provider:model>`), or per Agent under **Model** in
-  its **Agent** tab (`bazilion agent edit <agent> --fallback-model <provider:model|off|"">`). The
-  conversation says who did not reply, why, and who answered instead, and marks each reply the
-  fallback wrote; when the fallback fails too, the failure names both. The terminal prints
-  `[fallback: …]` and Telegram a line. See [the fallback model](/docs/configuration/#the-fallback-model).
-
-### Changed
-
-- **Setup → Models starts from what your Agents can do.** One line per ability (Chat, Fallback,
-  Images, Video, Music and sound, Speech, Transcription, Command review) names the model that does
-  it and its account. Chat and Fallback show how your Agents are spread over models, each count
-  opening to their names; every other ability has a chooser, which connects a missing account and
-  comes back with it chosen. **Accounts** lists each account with what it gives and its chat
-  models inside it, with what each reads, its window and who runs on it. When abilities have no
-  account, the page names the ones that would turn on the most.
-- **Add a provider** says what each provider gives and narrows its list to the ones that give an
-  ability; `bazilion provider list` has the same column.
-
-### Limits
-
-- The fallback is for chat replies: images, video, music, speech and transcription keep one model
-  each, with no fallback.
-- One fallback, tried once a turn: there is no list of fallbacks tried in turn.
-- A fallback that reads text only answers without the pictures of the conversation.
-- The limits of 0.84.2 hold, except that a refused reply can now be answered by another model.
