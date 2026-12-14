@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.92.0 bundles Pi 1.10.0,
+worker processes and the long-lived browser and MCP connections. Version 0.93.0 bundles Pi 1.10.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -20,7 +20,8 @@ with Pi's own discovery of extensions, skills, prompt templates and context file
 An **Agent template** is what Agents are made from: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
 an optional first-run `BOOTSTRAP.md`, a default model, a fallback model, a reasoning level, a skills
 mode (`all` attaches every imported skill, `selected` a chosen list) and repeating schedules, which
-each Agent spawned from it starts with as its own. The web UI lists them under **Manage → Agent
+each Agent spawned from it starts with as its own. An Agent takes the template's `IDENTITY.md`
+but not the Name in it: its own name is its name. The web UI lists them under **Manage → Agent
 templates**; the CLI is `bazilion agent-template`. Editing a template affects future spawns only.
 
 An Agent can be saved as a new template as it has become: **Save as a template** in its panel
@@ -39,15 +40,19 @@ only in a conversation you start: a teammate's message or a schedule gets the wo
 You can change an Agent's model, reasoning level and skills after spawning, move it to another
 Team, archive it or delete it.
 
-When you add an Agent you can say what it is for (**What is it for?**, or
-`bazilion agent spawn --role "…"`). The role goes on top of its `SOUL.md` with who added it, and
-the Agent starts working instead of asking its name and purpose. Names are unique within a Team,
-whatever their case. An Agent that gave itself another name in its `IDENTITY.md` shows it next
+When you add an Agent whose template has a `BOOTSTRAP.md`, its first conversation asks its name
+and look and about you. Tell it what it is for in a conversation and ask it to keep that in its
+`SOUL.md`, or write it there yourself: **Soul and identity** in its side panel opens its
+`SOUL.md` and `IDENTITY.md` to read and edit (`bazilion agent file show|set|edit`). The Agent
+reads them at the start of every turn and changes them as it learns, so a save is refused when
+it changed the file since you opened it, and you can load its version. Names are unique within
+a Team, whatever their case. An Agent that gave itself another name in its `IDENTITY.md` shows it next
 to its own, teammates reach it by either, and the Agent tab offers to make it its name.
 
 An Agent can also add Agents to its own Team when you ask it to, with the `agent_create` tool: it
-names them and says what each is for, and they start knowing their role and who made them,
-without the first-run questions. In a restricted Team each is connected with its creator both
+names them, says what each is for and gives each an emoji, a creature and a vibe, and they start
+knowing their role and who made them, with that look in their `IDENTITY.md`, without the
+first-run questions. In a restricted Team each is connected with its creator both
 ways. Agents never add teammates on their own, from a schedule or from a teammate's message.
 
 ## Teams
@@ -162,7 +167,9 @@ and can neither read nor change About you. A Team template keeps the switch for 
 from it. Each text holds at most 12,000 bytes.
 
 Memory is **Team-shared** Markdown notes, kept in Bazilion's home (`~/.bazilion/memory/<team>/`)
-and never in the Team's folder, searched with [qmd](https://github.com/tobilu/qmd) (BM25). Agents
+and never in the Team's folder, searched with [qmd](https://github.com/tobilu/qmd) (BM25): the notes that hold every word of a
+search first, then those that hold some of them, so a question finds the notes that answer it in
+its words. Agents
 use the `memory_*` tools; keys are Markdown paths such as `notes/topic.md`. You can search, browse
 and edit the notes under **Team** in the side panel or with `bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md`
 instead.
