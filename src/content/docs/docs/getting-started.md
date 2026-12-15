@@ -206,7 +206,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.93.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.94.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -244,6 +244,12 @@ becomes About you, which every Team reads from then on, and that Team's own note
 its Agents are told what they were told before. Every other Team keeps its text as its notes. A
 line that both then hold is said twice to those Agents until you or an Agent tidy it; a Team
 that should not be told About you has a switch for that.
+
+0.94.0 searches memory by meaning. After the upgrade the daemon downloads the embedding model
+(about 330 MB) into `models/` once, and each Team's own search index gives way to one for the
+whole home (`memory/.index.sqlite`), made again from the notes. Until the model is there, notes
+are found by their words; **Setup → Tools → Memory search** changes how
+([memory search](/docs/tools/#memory-search)).
 
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop
