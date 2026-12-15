@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.93.0 bundles Pi 1.10.0,
+worker processes and the long-lived browser and MCP connections. Version 0.94.0 bundles Pi 1.10.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -167,12 +167,13 @@ and can neither read nor change About you. A Team template keeps the switch for 
 from it. Each text holds at most 12,000 bytes.
 
 Memory is **Team-shared** Markdown notes, kept in Bazilion's home (`~/.bazilion/memory/<team>/`)
-and never in the Team's folder, searched with [qmd](https://github.com/tobilu/qmd) (BM25): the notes that hold every word of a
-search first, then those that hold some of them, so a question finds the notes that answer it in
-its words. Agents
-use the `memory_*` tools; keys are Markdown paths such as `notes/topic.md`. You can search, browse
-and edit the notes under **Team** in the side panel or with `bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md`
-instead.
+and never in the Team's folder, searched with [qmd](https://github.com/tobilu/qmd) by meaning: a
+note that says it in other words is found too, by a model that runs on your computer
+([memory search](/docs/tools/#memory-search)). Agents use the `memory_*` tools; keys are Markdown
+paths such as `notes/topic.md`. A folder can say what it holds, which every search hit in it
+carries, and a search can keep to the notes whose front matter matches. You can search, browse
+and edit the notes, and say what folders hold, under **Team** in the side panel or with
+`bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md` instead.
 
 ## Mailbox
 

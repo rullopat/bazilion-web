@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.93.0 bundles Pi 1.10.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.94.0 bundles Pi 1.10.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -185,6 +185,8 @@ The settings you are most likely to change:
 | `BAZILION_BASH_SANDBOX` | asked at first run | `docker` runs each `bash` command in a fresh network-less container, `off` on your computer as you ([coding](/docs/coding-environment/#host-or-docker)) |
 | `BAZILION_BASH_SANDBOX_IMAGE` | `debian:bookworm-slim` | the local Docker image |
 | `BAZILION_BASH_APPROVAL` | `off` | `ask` pauses flagged shell commands until you allow them; `review` asks a review model first |
+| `BAZILION_MEMORY_SEARCH` | `meaning` | `keywords` or `reranked`: how Agents find their Team's notes ([memory search](/docs/tools/#memory-search)) |
+| `BAZILION_MEMORY_EMBEDDINGS` | none | a provider's embedding model, as `provider:model`, instead of the one that runs on your computer ([memory search](/docs/tools/#memory-search)) |
 | `BAZILION_WEB_SEARCH` | `auto` | `brave`, `searxng`, `tavily`, `exa`, `native` or `off` ([web research](/docs/tools/#web-research)) |
 | `BAZILION_IMAGE_MODEL` | `off` | the image model and account ([image generation](/docs/tools/#image-generation)) |
 | `BAZILION_VIDEO_MODEL` | `off` | the video model and account ([video and sound](/docs/tools/#video-and-sound)) |
@@ -252,7 +254,9 @@ daemon refuses too. See [Upgrade](/docs/getting-started/#upgrade) and
   daemon.pid                  # PID of the running daemon
   agents/<id>/                # SOUL.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
   teams/<slug>/               # Team workspace (a directory, or a symlink to a project)
-  memory/<team>/              # a Team's memory notes and their search index
+  memory/<team>/              # a Team's memory notes
+  memory/.index.sqlite        # the search index of every Team's notes
+  models/                     # the models memory search runs on, downloaded once
   profiles/<id>/              # Agent templates
   skills/<name>/              # SKILL.md and helper files
   browsers/<agent-id>/        # managed browser profile (cookies, logins)

@@ -19,7 +19,7 @@ Agent's tools except the helper tools, `agent_create` and the ones that ask you 
 | --- | --- |
 | `bash`, `read`, `edit`, `write`, `grep`, `find`, `ls`, `apply_patch` | Work in the Team directory, on the host or in Docker ([coding](/docs/coding-environment/)) |
 | `job_list`, `job_output`, `job_input`, `job_stop` | Commands started with `bash` in the background: a dev server, a watcher, a long build ([background jobs](/docs/coding-environment/#background-jobs)) |
-| `memory_write`, `memory_read`, `memory_search`, `memory_list` | The Team's shared Markdown memory |
+| `memory_write`, `memory_read`, `memory_search`, `memory_list`, `memory_folder` | The Team's shared Markdown memory, [searched by meaning](#memory-search); `memory_read` reads part of a long note, `memory_folder` says what a folder holds |
 | `recall` | Searches and rereads the conversation's messages a summary replaced, and the Agent's other conversations ([compact and context](/docs/conversations/#compact-and-context)) |
 | `home_read`, `home_write`, `home_edit`, `home_list`, `bootstrap_done` | The Agent's own `SOUL.md` and `IDENTITY.md`; `home_edit` changes one passage |
 | `user_md_get`, `user_md_write` | What is written about you: About you, which every Team reads, and the Team's own notes ([About you](/docs/concepts/#about-you-and-memory)) |
@@ -47,8 +47,8 @@ While a tool runs, its output streams into the chat; see
 
 ## Setting the tools
 
-Web search, the page reader, the browser, how commands run and how long a chain of messages
-between Agents may get are set on one page: **Setup → Tools** (`/config/tools`). Each has a card
+Web search, the page reader, the browser, how commands run, how long a chain of messages
+between Agents may get and how memory is searched are set on one page: **Setup → Tools** (`/config/tools`). Each has a card
 that says what is in effect now, and what a choice would meet on this machine before you save
 it: a key that is missing, or whether Docker has the image. A setting that only matters with
 another choice appears with it.
@@ -66,6 +66,44 @@ bazilion config set BAZILION_BROWSER=chrome BAZILION_BROWSER_ATTACH_URL=http://1
 
 A setting that the daemon's own environment carries wins over the stored one: its card shows the
 value in effect and leaves it alone.
+
+## Memory search
+
+How Agents find their Team's notes is the **Memory search** card (`BAZILION_MEMORY_SEARCH`):
+
+- **By their words** (`keywords`): the notes that hold every word of the search first, then those
+  that hold some of them, the rarer words counting more.
+- **By meaning** (`meaning`): also the notes that say it in other words ("the train leaves on
+  Friday" for "when do we travel"), found by an embedding model of about 330 MB.
+- **By meaning, reranked** (`reranked`): two more models (about 1.9 GB) widen the question with
+  other wordings and put what is found in order of how well it answers. Quick with a graphics
+  processor; on a computer without one a search can take many seconds.
+
+A home searches by meaning until you choose otherwise. Its model downloads by itself into
+`models/` in the home, once; **How notes are found now**, under the card, shows how far, and
+offers **Try again** when a download failed. Until it is there, notes are found by their words.
+The card also says whether your computer has a graphics processor the models can use (Apple's
+Metal, CUDA or Vulkan): with one it offers **Turn on reranking**; without one it says reranking
+would take tens of seconds a search. Models a search no longer uses stay until you
+**Remove them**; **By their words** removes every model. A note written a moment ago is found by
+its words before its meaning is embedded.
+
+The models run on your computer, and the notes never leave it. Under **Advanced**, the card can
+name a provider's embedding model instead (`BAZILION_MEMORY_EMBEDDINGS`, as `provider:model`):
+OpenAI or Mistral with the key saved for them, or Ollama, LM Studio or llama.cpp at their
+addresses. The notes are then sent to it to be embedded. Another embedding model embeds every
+note again; until it has, and while a provider does not answer, notes are found by their words.
+
+Each hit says the line it was found on, where an Agent reads on (`memory_read` with `from_line`
+and `lines`). A folder can say what it holds, and every hit in it says so. A note can start with
+front matter (`status: open`), and a search can keep to the notes whose fields match:
+
+```sh
+bazilion memory search <team> "gate" --where status=open
+bazilion memory folder set <team> recipes/ "Dishes we cooked and liked"
+bazilion memory status          # how notes are found now, the models, and what this computer has
+bazilion memory remove-models   # removes the models not in use (asks first; --yes)
+```
 
 ## Web research
 

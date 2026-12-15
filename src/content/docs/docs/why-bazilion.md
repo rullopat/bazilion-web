@@ -30,8 +30,9 @@ A **Team template** spawns a whole Team at once.
 
 ### Memory that is shared and searchable
 
-Team memory is Markdown indexed with **qmd** (BM25 search). One member writes a decision down;
-another finds it later. It is a Team resource, not a per-Agent transcript or a vector database.
+Team memory is Markdown indexed with **qmd**, searched by meaning on a model that runs on your
+computer. One member writes a decision down; another finds it later, asked in other words. It is
+a Team resource, not a per-Agent transcript.
 
 ### A mailbox and a scheduler
 

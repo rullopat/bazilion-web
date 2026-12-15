@@ -1,11 +1,66 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.93.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.94.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.94.0
+
+Published **2026-12-15**. The fifth release candidate for 1.0: Team memory is searched by
+meaning, so a note that says it in other words is found too, on a model that runs on your
+computer. Agents also read part of a long note, a folder can say what it holds, and a search can
+keep to the notes whose front matter matches. 1.0.0 ships the code of the last candidate once it
+has proved itself on a real home. The database schema goes from 17 to 18, kept by the upgrade,
+and Pi stays at 1.10.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.94.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.94.0`. After the upgrade Bazilion downloads the embedding model
+(about 330 MB) into `models/` in its home, once and by itself; until it is there, notes are
+found by their words, as before. Each Team's own search index gives way to one for the whole
+home, made again from the notes. The schema is 18, so 0.93.0 refuses a home 0.94.0 has run: the
+database from before is kept in `upgrades/` ([going back](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **Memory searched by meaning.** Agents find the notes that say it in other words: "the train
+  leaves on Friday" for "when do we travel". So do you, in a Team's memory and with
+  `bazilion memory search`. **Setup → Tools → Memory search** chooses how: by their words, by
+  meaning, or by meaning, reranked ([memory search](/docs/tools/#memory-search)). The model runs
+  on your computer and the notes never leave it; under **Advanced** the card can name a
+  provider's embedding model instead (OpenAI, Mistral, Ollama, LM Studio or llama.cpp).
+- **Reranking where it fits.** By meaning, reranked adds two models (about 1.9 GB) that widen the
+  question with other wordings and put what is found in order. The card says whether your
+  computer has a graphics processor the models can use (Apple's Metal, CUDA or Vulkan): with one
+  it offers **Turn on reranking**, a second or two a search; without one it says reranking would
+  take tens of seconds. Models a search no longer uses stay until you **Remove them**
+  (`bazilion memory remove-models`); **By their words** removes them all.
+- **What a folder holds.** A folder of a Team's memory can say what it holds (`recipes/`: dishes
+  we cooked and liked), and every search hit in it says so. Agents set it with `memory_folder`,
+  you under **Folders** in the Team's memory, or with `bazilion memory folder set`.
+- **Part of a long note.** A search hit says the line it was found on, and an Agent reads on from
+  there (`memory_read` with `from_line` and `lines`) rather than the whole note.
+- **Front matter filters.** A note can start with front matter (`status: open`), and a search can
+  keep to the notes whose fields match: `where` for Agents,
+  `bazilion memory search <team> "gate" --where status=open` for you.
+
+### Limits
+
+- A hit found by meaning points at the start of the part of the note the model read, which in a
+  short note is its first line.
+- On a computer without a graphics processor, a reranked search can take many seconds.
+- Gemini's embedding models cannot be named: their answers leave out what qmd needs.
 
 ## Bazilion 0.93.0
 
@@ -458,60 +513,4 @@ Or `npm install -g bazilion@0.87.0`. The schema is the same as 0.86.0's, so 0.86
 - The chat's box, schedule prompts and mailbox messages stay plain boxes.
 - Pictures cannot be pasted into a note.
 - In the editor, ⌘K makes a link instead of opening Jump to.
-- The limits of 0.86.0 hold.
-
-## Bazilion 0.86.0
-
-Published **2026-12-09**. Files show as what they are, in Files and in the chat: one viewer for
-pictures and SVG, video and sound, PDF, Markdown, HTML and text. The files you send are tiles in
-your message, and a path an Agent names in its reply opens that file. Saved results have no size
-limit. The embedded Pi engine stays at 1.8.0. The database schema goes from 15 to 16, kept by the
-upgrade. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.86.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.86.0`. The first start moves every saved result out of the database
-into `results/` in the home, then compacts the database once: a home with many large results takes
-a moment longer to start that once. The schema changes, so 0.85.0 refuses a home 0.86.0 has run:
-to go back, put back the copy of the database the upgrade made, as
-[going back](/docs/compatibility/#going-back) says. What changed since is lost.
-
-### Added
-
-- **One viewer for every file**, the same in Files and in the chat: a tile shows the file's face,
-  and choosing it opens the viewer, with **Download**. Pictures, SVG included, as pictures (an
-  SVG's scripts do not run); video and sound in a player, or a word that this browser cannot play
-  the format; PDF pages drawn in the page, a tile showing the first and the viewer paging and
-  zooming; Markdown rendered, with **Source**, a picture it names shown by its words rather than
-  fetched; HTML in the sealed frame; text read a part at a time (**Show more**); anything else by
-  its kind and size. See [the viewer](/docs/results/#the-viewer).
-- **The files you send are tiles in your message**, with the same faces: they open in the viewer
-  and download again, and **Edit** keeps them.
-- **A path an Agent names in its reply** (`out/q3.csv`, a Markdown link, `/workspace/notes.md`) is a
-  link that opens the file in the viewer, when it is a file of the Agent's workspace or uploads. A
-  link that leads out of them is not followed.
-
-### Changed
-
-- **Saved results have no size limit.** They are files in the home (`results/`) instead of rows of
-  the database, and `deliver_file` copies a file of any size a piece at a time: the limits of
-  25 MiB a file and 1 GiB in all are gone. Backups hold the files, and `bazilion uninstall` removes
-  them.
-- **Download all** (`bazilion result download --team …`) takes up to 4 GiB, as much as a zip
-  holds, instead of 512 MiB, and the CLI writes a download as it arrives.
-- The `canvas` tool's SVG drawing is a picture in the chat, not a page.
-
-### Limits
-
-- Office documents, CSV as a table and highlighted code are not shown as such: they show as text
-  or by their kind, with **Download**. The viewer does not edit.
-- Telegram sends files as before, up to the 50 MB a bot may send.
-- Video and sound play only in the formats the browser plays.
-- The limits of 0.85.0 hold.
+- The limits of [0.86.0](https://github.com/rullopat/bazilion/releases/tag/v0.86.0) hold.
