@@ -94,9 +94,10 @@ OpenAI or Mistral with the key saved for them, or Ollama, LM Studio or llama.cpp
 addresses. The notes are then sent to it to be embedded. Another embedding model embeds every
 note again; until it has, and while a provider does not answer, notes are found by their words.
 
-Each hit says the line it was found on, where an Agent reads on (`memory_read` with `from_line`
-and `lines`). A folder can say what it holds, and every hit in it says so. A note can start with
-front matter (`status: open`), and a search can keep to the notes whose fields match:
+Each hit says the line it was found on, with the lines around it from the note's text (never its
+front matter), where an Agent reads on (`memory_read` with `from_line` and `lines`). A folder can
+say what it holds, and every hit in it says so. A note can start with front matter
+(`status: open`), and a search can keep to the notes whose fields match:
 
 ```sh
 bazilion memory search <team> "gate" --where status=open
