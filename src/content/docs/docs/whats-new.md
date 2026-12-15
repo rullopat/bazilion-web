@@ -1,11 +1,47 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.94.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.94.1 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.94.1
+
+Published **2026-12-15**. Two fixes to memory search in the fifth release candidate for 1.0: a
+hit's excerpt is the note's text, never its front matter, and `bazilion memory status` says model
+sizes as Setup does. The embedded Pi engine stays at 1.10.0 and the database schema at 18. See
+the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.94.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.94.1`. The schema is the same as 0.94.0's, so 0.94.0 opens a home
+0.94.1 has run. From a release before 0.94.0, the upgrade also does what
+[0.94.0's](#bazilion-0940) does: the embedding model downloads by itself, and the schema goes
+to 18.
+
+### Fixed
+
+- **A search hit's excerpt showed the note's front matter.** When what was found sat just under
+  it, or a note was found by its meaning alone, the excerpt began with the front matter as
+  written (`--- status: open ---`). It is now the note's text under its front matter, and the
+  hit's line is that text's, where `memory_read` reads on. A note that holds nothing but front
+  matter shows its fields alone.
+- **`bazilion memory status` said model sizes in MiB** (318.1 MiB) where Setup says 334 MB. Both
+  now count in thousands.
+
+### Limits
+
+- The limits of 0.94.0 hold; a hit found by meaning in a short note points at the first line of
+  its text, under any front matter.
 
 ## Bazilion 0.94.0
 
@@ -466,51 +502,4 @@ Or `npm install -g bazilion@0.88.0`. The schema is the same as 0.87.0's, so 0.87
 - A delivered file that a reply also names is visited twice: once as its tile, once as the link.
 - With two files side by side in Files, **View** opens one file, without Previous and Next.
 - Video and sound do not zoom: their players have full screen of their own.
-- The limits of 0.87.0 hold.
-
-## Bazilion 0.87.0
-
-Published **2026-12-09**. About you, a Team's notes, its memory notes, a skill's `SKILL.md` and an
-Agent template's files are written in a Markdown editor: a toolbar, shortcuts, lists that go on,
-Write, Split and Preview, and an outline of the headings. It edits the Markdown itself, so what is
-saved is what you typed. The embedded Pi engine stays at 1.8.0, and the database schema at 16. See
-the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.87.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.87.0`. The schema is the same as 0.86.0's, so 0.86.0 opens a home
-0.87.0 has run.
-
-### Added
-
-- **A Markdown editor wherever Markdown is written**: About you, a Team's notes, its memory notes,
-  a skill's `SKILL.md` and an Agent template's `SOUL.md`, `IDENTITY.md` and `BOOTSTRAP.md`.
-  Headings, emphasis, links and code are marked as you type, and nothing is rewritten on the way.
-  See [writing Markdown](/docs/web-interface/#writing-markdown).
-  - A toolbar for headings, bold, italic, bulleted, numbered and check lists, links, quotes and
-    code; a second press takes the marks off.
-  - ⌘B, ⌘I, ⌘K for a link and ⌘F to find and replace. Enter goes on with a list; Tab puts an item
-    under the one above it, Shift+Tab takes it back.
-  - An address pasted over selected words links them.
-  - **Write**, **Split** and **Preview**, drawn as chat messages are, and an outline of the
-    headings to jump to. The editor grows with its text.
-  - **Escape then Tab** leaves it; in a dialog the first Escape is the editor's.
-- The editor's code is fetched only by a page that shows one.
-
-### Fixed
-
-- A page letting go of the live feed could put an error in the browser's console.
-
-### Limits
-
-- The chat's box, schedule prompts and mailbox messages stay plain boxes.
-- Pictures cannot be pasted into a note.
-- In the editor, ⌘K makes a link instead of opening Jump to.
-- The limits of [0.86.0](https://github.com/rullopat/bazilion/releases/tag/v0.86.0) hold.
+- The limits of [0.87.0](https://github.com/rullopat/bazilion/releases/tag/v0.87.0) hold.
