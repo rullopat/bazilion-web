@@ -148,7 +148,7 @@ const features = [
                   <label class="term__tab" for="hero-curl">curl</label>
                   <label class="term__tab" for="hero-npm">npm</label>
                 </div>
-                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.94.1: what's new">v0.94.1</a>
+                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.95.0: what's new">v0.95.0</a>
               </div>
               <div class="cmd term__panel term__panel--curl">
                 <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$ </span>curl -fsSL https://bazilion.com/install.sh | bash</code>
@@ -162,7 +162,8 @@ const features = [
             <p class="hero__then">
               Paste it into Terminal and press Return: it needs nothing installed first. On a Mac,
               Bazilion then opens in your browser and stays in Applications. With npm, run
-              <code>bazilion dashboard</code> next.
+              <code>bazilion dashboard</code> next. On Windows, in beta, PowerShell has
+              <a href="/docs/getting-started/#install-on-windows-beta">a line of its own</a>.
             </p>
           </div>
 
@@ -470,8 +471,8 @@ newest first. Older releases link to their GitHub release notes.</span>
               and opens it in your browser, signed in; Bazilion then keeps running from login on.
             </p>
             <p class="install__note">
-              macOS and Linux, both tested; Windows is not supported yet. The Docker sandbox is
-              tested on Linux only. Upgrading from 0.26 or later? Run the line again, or
+              macOS and Linux, both tested, and Windows in beta. The Docker sandbox is tested on
+              Linux only. Upgrading from 0.26 or later? Run the line again, or
               install the new version with npm and start it again: the home is upgraded in place.
             </p>
           </div>
@@ -479,12 +480,14 @@ newest first. Older releases link to their GitHub release notes.</span>
           <div class="install-tabs">
             <input class="install-tabs__input" type="radio" name="install-method" id="install-macos" checked />
             <input class="install-tabs__input" type="radio" name="install-method" id="install-linux" />
+            <input class="install-tabs__input" type="radio" name="install-method" id="install-windows" />
             <input class="install-tabs__input" type="radio" name="install-method" id="install-npm" />
             <input class="install-tabs__input" type="radio" name="install-method" id="install-hackable" />
 
             <div class="install-tabs__nav">
               <label class="install-tabs__tab" for="install-macos">Mac</label>
               <label class="install-tabs__tab" for="install-linux">Linux</label>
+              <label class="install-tabs__tab" for="install-windows">Windows</label>
               <label class="install-tabs__tab" for="install-npm">npm</label>
               <label class="install-tabs__tab" for="install-hackable">From source</label>
             </div>
@@ -507,6 +510,15 @@ newest first. Older releases link to their GitHub release notes.</span>
 <span class="t-n"># It opens in your browser, signed in.</span>
 <span class="t-n"># Next time:</span>
 <span class="t-p">$</span> <span class="t-c">~/.local/bin/bazilion open</span></code></pre>
+              </div>
+
+              <div class="install-tabs__panel install-tabs__panel--windows">
+<pre class="code" tabindex="0"><code><span class="t-n"># Beta. Install Git for Windows first.</span>
+<span class="t-n"># In PowerShell, paste this line:</span>
+<span class="t-p">PS&gt;</span> <span class="t-c">powershell</span> <span class="t-f">-c</span> "irm https://bazilion.com/install.ps1 | iex"
+
+<span class="t-n"># It opens in your browser, signed in.</span>
+<span class="t-n"># Next time, start Bazilion from the Start menu.</span></code></pre>
               </div>
 
               <div class="install-tabs__panel install-tabs__panel--npm">

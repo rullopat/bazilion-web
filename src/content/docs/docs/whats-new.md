@@ -1,11 +1,55 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.94.1 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.95.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.95.0
+
+Published **2026-12-16**. The sixth release candidate for 1.0, and its last feature: Bazilion runs
+on Windows, in beta, installed with one line in PowerShell. Nothing changes on Linux and macOS.
+The embedded Pi engine stays at 1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.95.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.95.0`. The schema is the same as 0.94.0's, so 0.94.0 and 0.94.1
+open a home 0.95.0 has run. On Windows, see
+[install on Windows](/docs/getting-started/#install-on-windows-beta).
+
+### Added
+
+- **Bazilion on Windows, in beta.** In PowerShell,
+  `powershell -c "irm https://bazilion.com/install.ps1 | iex"` installs it with its own Node.js,
+  checked against the checksums nodejs.org publishes, and asks for no administrator rights.
+  **Bazilion** in the Start menu starts it in a window of its own and opens it in your browser,
+  signed in. Agents run their commands, background jobs included, in Git for Windows' bash,
+  which you install first. A Team, a skill or a memory note cannot take a name Windows keeps for
+  itself (`con`, `nul`, a name ending in a dot), and a Team linked to a project folder is a
+  junction there.
+
+### Limits
+
+- On Windows, Bazilion runs while its window is open, with no background service, and does not
+  start when you log in. It says when a release is out; you update it by closing its window and
+  running the line again.
+- On Windows, commands run on the computer, as you: Docker is not offered there. The Changes view
+  does not review changes yet, and a background job can be stopped but not sent Ctrl-C.
+- On Windows, the browser is handed the one-time sign-in link as a command's argument, which
+  other users of the computer could read while it works; on a shared computer, sign in with
+  `bazilion token show-local`.
+- The Windows beta is checked on GitHub's Windows runners only, and is outside the promise of
+  [compatibility](/docs/compatibility/).
 
 ## Bazilion 0.94.1
 
@@ -452,54 +496,4 @@ Or `npm install -g bazilion@0.88.1`. The schema is the same as 0.88.0's, so 0.88
 
 ### Limits
 
-- The limits of 0.88.0 hold.
-
-## Bazilion 0.88.0
-
-Published **2026-12-09**. A file opens in a viewer as large as the window, with full screen and
-zoom, and **Previous** and **Next** (or ← and →) go to the files around it: in a conversation, the
-files it shows; in Files, the gallery as it is filtered. A Markdown file's switch says which way
-it is shown. The embedded Pi engine stays at 1.8.0, and the database schema at 16. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.88.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.88.0`. The schema is the same as 0.87.0's, so 0.87.0 opens a home
-0.88.0 has run.
-
-### Added
-
-- **A viewer that fills the screen**, with the file's name, kind and size, **Full screen** where
-  the browser has one, **Download** and **Close**. Edge to edge on a phone. See
-  [the viewer](/docs/results/#the-viewer).
-- **From one file to the next**: **Previous** and **Next**, or ← and →, with where it is among
-  them (`3 of 7`).
-  - In a conversation, an earlier one too, the files it shows in order: delivered, sent, and
-    named by a reply.
-  - In Files, the gallery as it is filtered. **View** on the chosen file opens it, and **Close**
-    leaves the choice on the file shown last.
-  - A PDF keeps its own **Previous page** and **Next page**.
-- **Zoom** for pictures (from fitted to the window), PDFs (from the width) and text (from its
-  own size); the percentage puts it back.
-- A delivered picture in the chat opens the viewer; its name leads to it under Files.
-- The address names the file, so a link opens it and Back closes it. Focus comes back to the
-  file shown last.
-
-### Fixed
-
-- A Markdown file's switch said **Source** whether it showed its preview or its source. It is
-  **Preview | Source** now, with the one shown marked.
-
-### Limits
-
-- A delivered file that a reply also names is visited twice: once as its tile, once as the link.
-- With two files side by side in Files, **View** opens one file, without Previous and Next.
-- Video and sound do not zoom: their players have full screen of their own.
-- The limits of [0.87.0](https://github.com/rullopat/bazilion/releases/tag/v0.87.0) hold.
+- The limits of [0.88.0](https://github.com/rullopat/bazilion/releases/tag/v0.88.0) hold.
