@@ -12,8 +12,8 @@ creates its home on first start; there is no separate `init` step.
   **Node.js `^26.12.1`** (26.12.1 or a later 26.x); the CLI refuses any other Node version.
 - **A model provider**: a ChatGPT account, an API key (OpenAI, Anthropic, Google and many others)
   or a local server (LM Studio, Ollama, llama.cpp).
-- **macOS or Linux**, both tested; the Docker sandbox is tested on Linux only. Windows is not
-  supported yet.
+- **macOS or Linux**, both tested; the Docker sandbox is tested on Linux only. Or **Windows**,
+  in [beta](#install-on-windows-beta).
 
 ## Install on a Mac
 
@@ -63,6 +63,41 @@ on a computer without a desktop the installer prints the sign-in link. Next time
 
 Elsewhere, as in most containers, the installer says how to start Bazilion yourself:
 `~/.local/bin/bazilion dashboard`, which opens your browser signed in.
+
+## Install on Windows (beta)
+
+Since 0.95.0 Bazilion runs on Windows, in beta. Agents run their commands in Git for Windows'
+bash, which the installer does not bring: install [Git for Windows](https://git-scm.com/download/win)
+first. Then open **PowerShell** (type `PowerShell` in the Start menu), paste this line and press
+Enter:
+
+```powershell
+powershell -c "irm https://bazilion.com/install.ps1 | iex"
+```
+
+It needs nothing else installed first, and asks for no administrator rights. It puts its own
+Node.js and Bazilion in `%LOCALAPPDATA%\Bazilion`, adds a `bazilion` command to your `PATH` (new
+terminal windows find it), and adds **Bazilion** to the Start menu, which starts Bazilion in a
+window of its own and opens it in your browser, signed in. The installer starts it once. Your
+data is in `%USERPROFILE%\.bazilion`.
+
+What the beta does not do yet:
+
+- **Run in the background.** Bazilion runs while its window is open, and closing the window stops
+  it, with whatever its Agents were doing. It does not start by itself when you log in.
+- **Update itself.** Setup → System says when a release is out: close Bazilion's window, run the
+  line again, and start it from the Start menu.
+- **Keep the sign-in link out of sight.** The browser is handed the link as the argument of a
+  command, which other users of the computer could read in the two minutes it works. On a
+  computer you share, sign in with the token instead (`bazilion token show-local`).
+- **Interrupt a background job.** A command an Agent left running can be stopped, but not sent
+  Ctrl-C.
+- **Review changes.** The Changes view says that it does not review them on Windows yet.
+- **Run commands in Docker.** Commands run on the computer, as you: the first run and Setup →
+  Tools offer no Docker container there.
+
+The beta is checked on GitHub's Windows runners, and is outside the promise of
+[compatibility](/docs/compatibility/).
 
 ## Install with npm
 
@@ -189,6 +224,10 @@ installs it:
 3. If the new release does not start, the one before is put back and started, with the database
    as it was before the update, and every page says so.
 
+On Windows, in beta, the card says so too but does not install it while Bazilion runs: close
+Bazilion's window, run the [installer's line](#install-on-windows-beta) again, and start
+Bazilion from the Start menu.
+
 Each release installs the packages it depends on at the versions it was checked with, so what
 was published since does not change an update (from 0.90.0 on).
 
@@ -206,7 +245,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.94.1` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.95.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 

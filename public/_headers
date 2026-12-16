@@ -1,0 +1,3 @@
+# What irm reads, and what a browser shows rather than downloads.
+/install.ps1
+  Content-Type: text/plain; charset=utf-8
