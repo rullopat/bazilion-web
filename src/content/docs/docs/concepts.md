@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.96.0 bundles Pi 1.10.0,
+worker processes and the long-lived browser and MCP connections. Version 0.97.0 bundles Pi 1.10.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -248,9 +248,10 @@ someone being there is what they do: `ask_user` and `secret_request` say that no
 `agent_create` adds teammates only in a turn you started, and dangerous-command approval is denied
 when nobody can answer. The tools and the system prompt stay the same from turn to turn, and each
 message says when it was sent (`[Sent Fri 2026-12-04 14:05]`), so the model provider can reuse its
-cache of the conversation. The prompt is Bazilion's own from its first word: what an Agent is, its
-`SOUL.md`, what is filled in of its `IDENTITY.md`, then its skills, its Team and what is written
-about you. Most browser and MCP tools come when a conversation first needs them. See
+cache of the conversation. With Claude and Kimi K3, the turns you start ask it to keep that cache
+for an hour instead of five minutes. The prompt is Bazilion's own from its first word: what an
+Agent is, its `SOUL.md`, what is filled in of its `IDENTITY.md`, then its skills, its Team and what
+is written about you. It names the computer's folders from `~`, never by your account. Most browser and MCP tools come when a conversation first needs them. See
 [Tools & integrations](/docs/tools/).
 
 ## State on disk

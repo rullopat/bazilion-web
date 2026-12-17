@@ -101,8 +101,9 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   figures`) tells the summary what to keep, as `chat-compact --instructions` does.
 - The meter under the message box, at the right, says how full the window is (`41k / 272k`,
   amber past 80%).
-- `/context`, or `bazilion agent chat-context <agent>`, shows what the next turn would carry:
-  prompt sections, tools, skills, what is written about you and history size, and how full the window is.
+- `/context`, or `bazilion agent chat-context <agent>`, shows what the next turn would carry,
+  each part once: the prompt and the project's `AGENTS.md`, every tool with its description,
+  skills, what is written about you and history size, and how full the window is.
 - `bazilion agent chat-trim <agent> --keep N` keeps the first N messages for the next turn.
 
 ## API
