@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.96.0 bundles Pi 1.10.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.97.0 bundles Pi 1.10.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -70,6 +70,13 @@ Together, Baseten, Moonshot, Kimi, MiniMax, Qwen Token Plan (Team and Individual
 own key), Xiaomi MiMo, NVIDIA, zAI, Meta,
 Radius, Hugging Face, Cloudflare, Vercel AI Gateway and OpenCode. `--set NAME=value` sets a
 provider's other fields; `bazilion provider models <id>` lists their names.
+
+Claude (through Anthropic, Bedrock, OpenRouter, Vercel, Cloudflare or Radius) and Kimi K3 (through
+Moonshot) keep a conversation cached for five minutes after each use, or for an hour when asked.
+Bazilion asks for an hour in the turns you start and in others within an hour of the model's last
+answer. The hour costs twice the price of input to write instead of 1.25 times, which the first
+answer after a longer pause pays back; for Kimi K3, twice instead of once, paid back by the second.
+Other providers keep a conversation as long as they decide.
 
 The ChatGPT sign-in is stored encrypted and refreshed by the daemon; a worker only ever gets a
 short-lived access token.

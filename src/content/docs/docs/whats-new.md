@@ -1,11 +1,70 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.96.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.0
+
+Published **2026-12-17**. The eighth release candidate for 1.0: with Claude and Kimi K3, a
+conversation stays cached for an hour while you may still answer, and nothing an Agent is told
+names your account on the computer. The embedded Pi engine stays at 1.10.0 and the database
+schema at 18. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.0`. The schema is the same as 0.94.0's, so 0.94.0 to 0.96.0 open
+a home 0.97.0 has run. On Windows, see
+[install on Windows](/docs/getting-started/#install-on-windows-beta).
+
+### Changed
+
+- **Conversations stay cached for an hour.** Every reply sends the model the whole conversation,
+  and what the provider still has of it costs a fraction. Claude, used with an API key, forgot it
+  five minutes after each use, so an answer you took ten minutes to write paid for the whole
+  conversation again. Bazilion now asks for an hour in the turns you start, and in other turns
+  that come within an hour of the model's last answer, with Claude through Anthropic, Amazon
+  Bedrock, OpenRouter, the Vercel and Cloudflare gateways or Radius, and with Kimi K3 through
+  Moonshot AI. The hour costs more to write, which for Claude the first answer after such a pause
+  pays back; a schedule that runs every few hours stays at five minutes.
+- **Providers are told which conversation a request belongs to** where they ask for it: Moonshot
+  AI, Kimi Coding, Together AI, Cerebras and the Vercel gateway. That helps them find what they
+  keep of it. Other providers, and the ChatGPT sign-in, decide by themselves how long they keep a
+  conversation.
+- **No account name in what Agents are told.** The folders in an Agent's instructions were whole
+  paths, such as `/home/you/.bazilion/teams/shop`, sent to the provider with every request; now
+  they start with `~`. The file tools, files named in a reply, Changes and the check for dangerous
+  commands, with the rules you saved for it, read such a path as the whole one. What a command
+  prints, and where a file was saved, can still be a whole path.
+- **`/context` counts everything a message sends**, each part once: every tool with its
+  description, and the project's `AGENTS.md`.
+
+### Fixed
+
+- Holding the timeline's handle at the end of a conversation while a reply is written could
+  leave you a little above the end, no longer following the reply.
+- With the Vercel AI Gateway's optional address set as Setup shows it, every request failed.
+- A file in a folder whose name starts with a dot, named in a reply, is shown as a file there.
+
+### Limits
+
+- A conversation begun before the update goes on. With Claude and GPT models it keeps its old
+  start, followed by the new one: about 11,500 characters more per request until it is compacted.
+  To have the new start sooner, send it a message and then type `/compact`, or start a new
+  conversation.
+- The hour was checked against stand-ins that answer as the providers document, not against the
+  providers themselves. In [Developer tools](/docs/developer-tools/), a request to Claude after a
+  pause shows the conversation read from the cache.
 
 ## Bazilion 0.96.0
 
@@ -472,54 +531,3 @@ Or `npm install -g bazilion@0.89.1`. The schema is the same as 0.89.0's, so 0.89
 ### Limits
 
 - The limits of 0.89.0 hold.
-
-## Bazilion 0.89.0
-
-Published **2026-12-09**. An Agent or a Team is saved as a template as it has become, with what
-the template takes chosen and edited first, and templates hold a fallback model, a reasoning level
-and schedules. The embedded Pi engine stays at 1.8.0; the database schema moves to 17. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.89.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.89.0`. The schema moves from 16 to 17, keeping every row (the
-templates you have reason at `medium` and use Setup's fallback); 0.88.1 refuses a home 0.89.0 has
-run.
-
-### Added
-
-- **Save an Agent as a template.** **Save as a template** in an Agent's panel shows what the
-  template takes, to choose and change before **Save the template**: the name and an ID no
-  template has, its model, fallback and reasoning, its skills, its SOUL.md and IDENTITY.md in the
-  editor, BOOTSTRAP.md only when asked for, and its repeating schedules with their messages.
-  - A skill it wrote or a schedule it set for itself starts unticked: a template that names the
-    skill keeps the Agent from rewriting it, and each new Agent would get the schedule as one you
-    set.
-  - A role it was given keeps its words, without who added it to which Team and when.
-  - The Agent stays as it is; its conversations, memory, uploads, secrets, browser logins and
-    Telegram are never copied.
-  - `bazilion agent-template save <agent> <template>`.
-- **Templates hold a fallback model, a reasoning level and schedules**, which every Agent spawned
-  from them starts with: the Settings card and a new Schedules card on the template's page, and
-  `bazilion agent-template schedule add|edit|list|rm|enable|disable|notify`. A template's schedules
-  repeat.
-- **A Team saved as a template makes an Agent template of each of its Agents** as they are; one
-  unticked in the Team's settings keeps the template it was spawned from (`--keep`).
-
-### Fixed
-
-- Bazilion told to stop while npm installed an update could wait for a process npm was starting
-  at that moment, which missed the stop (with npm's `foreground-scripts` on). Once npm has ended
-  after a stop, what is left of it is ended too.
-
-### Limits
-
-- A Team saved as a template places its Agents on the template's map anew.
-- An Agent kept on its template in a Team save takes that template's fallback, not its own.
