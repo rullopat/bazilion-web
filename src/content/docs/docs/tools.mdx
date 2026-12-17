@@ -10,8 +10,10 @@ schedule or an inbox wake. What depends on you is what they do: `ask_user` and `
 ([questions](/docs/questions/)) say that nobody can answer when nobody is there, `agent_create`
 refuses in a turn you did not start (a schedule, a teammate's message), and dangerous-command
 approval is denied when nobody can answer. Keeping the tools the same every turn is also what
-lets the model provider reuse its cache of the conversation. A [helper](#helpers) gets the
-Agent's tools except the helper tools, `agent_create` and the ones that ask you something.
+lets the model provider reuse its cache of the conversation. Two kinds wait until a conversation
+needs them, and then stay for the rest of it: [MCP tools](#tools-found-when-needed), and most of
+the [browser's](#managed-browser). A [helper](#helpers) gets the Agent's tools except the helper
+tools, `agent_create` and the ones that ask you something.
 
 ## Built-in tools
 
@@ -21,7 +23,7 @@ Agent's tools except the helper tools, `agent_create` and the ones that ask you 
 | `job_list`, `job_output`, `job_input`, `job_stop` | Commands started with `bash` in the background: a dev server, a watcher, a long build ([background jobs](/docs/coding-environment/#background-jobs)) |
 | `memory_write`, `memory_read`, `memory_search`, `memory_list`, `memory_folder` | The Team's shared Markdown memory, [searched by meaning](#memory-search); `memory_read` reads part of a long note, `memory_folder` says what a folder holds |
 | `recall` | Searches and rereads the conversation's messages a summary replaced, and the Agent's other conversations ([compact and context](/docs/conversations/#compact-and-context)) |
-| `home_read`, `home_write`, `home_edit`, `home_list`, `bootstrap_done` | The Agent's own `SOUL.md` and `IDENTITY.md`; `home_edit` changes one passage |
+| `home_read`, `home_write`, `home_edit`, `home_list`, `bootstrap_done` | The Agent's own `SOUL.md` and `IDENTITY.md`; `home_edit` changes one passage, `bootstrap_done` ends its first conversation and is there until then |
 | `user_md_get`, `user_md_write` | What is written about you: About you, which every Team reads, and the Team's own notes ([About you](/docs/concepts/#about-you-and-memory)) |
 | `skill_write` | Writes down how to do something as a skill of the Agent's own, which its next turn has ([skills](/docs/concepts/#skills)) |
 | `send_message`, `read_inbox`, `wait_for_reply` | The mailbox, within [Team Policy](/docs/concepts/#team-policy); `to` is a teammate's id or name. A message can ask for no reply (`reply: false`); a quiet one (`wake: false`) starts no turn and comes with the recipient's next; `wait_for_reply` can wait for several replies |
@@ -161,6 +163,11 @@ To check a web app it also has `browser_errors` (console errors and uncaught pag
 `browser_text` (the readable text), `browser_wait` (until a text or an element shows),
 `browser_emulate` (a phone, dark mode, a locale, a time zone) and `browser_pdf`. A PDF, and a file
 a page downloads in the Agent's own browser, are saved with its uploads.
+
+A conversation starts with three of these: `browser_navigate`, `browser_snapshot` and
+`browser_use`. Its first use of the browser brings the others, for the rest of that conversation,
+so an Agent that never browses does not carry twenty tools in every request. A
+[script](#scripts) can call any of them from the start.
 
 `browser_upload` gives a page files of the Agent's workspace or uploads, of any size: an
 attachment, a picture, a video, a document to import. The Agent names the file field, or the

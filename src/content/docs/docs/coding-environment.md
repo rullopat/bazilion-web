@@ -28,7 +28,8 @@ it, so it reads deeper ones before editing there.
 A file is used when it is a regular file of at most 128 KiB whose real path stays inside the Team
 workspace; a link to another workspace file (such as `AGENTS.md -> CLAUDE.md`) is fine. Anything
 else is skipped with a line in the daemon log. The Agent's own documents are separate. Pi's own
-discovery of extensions, skills and context files stays off, so a repository's `.pi/` runs nothing.
+discovery of extensions, skills, context files and prompt files stays off, so a repository's `.pi/`
+runs nothing and changes nothing an Agent is told.
 
 ## Host or Docker
 

@@ -1,11 +1,66 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.95.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.96.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.96.0
+
+Published **2026-12-17**. The seventh release candidate for 1.0: in a new conversation, each
+request to a model is about a fifth shorter, and speaks of your Agent from its first word. Nothing
+changes in what Agents can do. The embedded Pi engine stays at 1.10.0 and the database schema at
+18. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.96.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.96.0`. The schema is the same as 0.94.0's, so 0.94.0 to 0.95.0 open
+a home 0.96.0 has run. On Windows, see
+[install on Windows](/docs/getting-started/#install-on-windows-beta).
+
+### Changed
+
+- **What an Agent is told is Bazilion's own.** Each request opened with the prompt of Pi, the
+  engine Agents run on: "You are a coding assistant running inside pi", its rules, and where its
+  documentation is. It now opens with what an Agent in Bazilion is, then its `SOUL.md`.
+- **Browser tools wait until they are used.** A conversation starts with the ones that open a
+  page, read it and switch between browsers; the first use of the browser brings the other
+  seventeen for the rest of that conversation. An Agent that never browses no longer carries all
+  twenty in every request. The browser is still on by default.
+- **The first conversation ends whole.** Once its `BOOTSTRAP.md` is gone, nothing an Agent is told
+  speaks of it.
+- **`IDENTITY.md` is sent as far as it is filled in.** Fields still at their placeholders are left
+  out, with the template's words on filling them in.
+
+On a new home, what each request carries besides the conversation went from about 61,200
+characters to 49,400 once an Agent's first conversation is over: about 3,000 tokens less each time
+the model is asked. Once a conversation uses the browser, it is 57,700.
+
+### Fixed
+
+- With commands on the computer (not in Docker), a file named `.pi/SYSTEM.md` in a project a Team
+  is linked to became the first words of its Agents' instructions. A repository's `.pi/` folder
+  now changes nothing an Agent is told. A project's `AGENTS.md` is read as before.
+
+### Limits
+
+- A conversation begun before the update goes on, and one that used its browser keeps all its
+  browser tools. With Claude and GPT models it keeps its old start, followed by the new one, so
+  each of its requests carries about 14,000 characters more than before (about 24,000 if it first
+  uses the browser after the update), until it is compacted. To have the short start sooner, send
+  it a message and then type `/compact`, in that order, or start a new conversation.
+- When the browser tools come, Anthropic's and OpenAI's current models keep what they have cached;
+  others (Google's, Mistral's, local ones, and older ones of Anthropic's and OpenAI's) read the
+  conversation anew once.
 
 ## Bazilion 0.95.0
 
@@ -468,32 +523,3 @@ run.
 
 - A Team saved as a template places its Agents on the template's map anew.
 - An Agent kept on its template in a Team save takes that template's fallback, not its own.
-
-## Bazilion 0.88.1
-
-Published **2026-12-09**. Typing in the chat box no longer moves the conversation above it. The
-embedded Pi engine stays at 1.8.0, and the database schema at 16. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.88.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.88.1`. The schema is the same as 0.88.0's, so 0.88.0 opens a home
-0.88.1 has run.
-
-### Fixed
-
-- Once the chat box held more than one line, every key moved the conversation above it up and
-  back down; with three lines or more it stayed above its end. The box was measured folded to
-  one line, which made the conversation taller for a moment. The form around the box now keeps
-  its height while it is measured.
-
-### Limits
-
-- The limits of [0.88.0](https://github.com/rullopat/bazilion/releases/tag/v0.88.0) hold.
