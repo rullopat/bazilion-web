@@ -1,11 +1,49 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.1 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.1
+
+Published **2026-12-18**. One fix to the eighth release candidate for 1.0: Agents write skills on
+their own for work that comes back, instead of almost only when asked. The embedded Pi engine
+stays at 1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.1`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.0 open
+a home 0.97.1 has run.
+
+### Fixed
+
+- **Agents almost never wrote a skill unless asked.** Their instructions allowed one only after
+  trying more than one way, and when they expected to need it again, which one conversation
+  rarely shows. Now an Agent takes it that work comes back unless it is plainly a one-off, and
+  before it replies it writes down what it had to work out: where things are, which commands
+  work, what counts, the calls it made. It writes one too when you ask for the same kind of task
+  again, and rewrites one when you correct how it did it; the conversation shows **Wrote the
+  skill**. Tried 5 times per task on a local Qwen 4 model, with 0.97.0 and with this release: a
+  weekly orders report went from 2 to 5 skills, meeting notes asked for twice from 0 to 3, a
+  monthly invoice from 0 to 3, and a one-off question and a one-off photo rename stayed at none.
+
+### Limits
+
+- A conversation begun before the update goes on. With Claude and GPT models it keeps its old
+  start, followed by the new one, until it is compacted.
+- Told "every Monday I need…", an Agent sometimes adds a weekly schedule without asking, as
+  0.97.0 did too; it shows under the Agent's schedules, where you can remove it.
 
 ## Bazilion 0.97.0
 
@@ -492,42 +530,3 @@ now** brings it: 0.89 and earlier update only to a plain release.
 
 - The limits of 0.89.1 hold.
 - A fix in one of Bazilion's dependencies reaches an install with the next release of Bazilion.
-
-## Bazilion 0.89.1
-
-Published **2026-12-09**. Saving a Team as a template makes nothing until you say so, and a
-schedule on the save pages shows what it holds. The embedded Pi engine stays at 1.8.0 and the
-database schema at 17. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.89.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.89.1`. The schema is the same as 0.89.0's, so 0.89.0 opens a home
-0.89.1 has run. Agent templates a Team save made on 0.89.0 stay; delete one you do not want under
-**Manage → Agent templates** once no Team template uses it.
-
-### Changed
-
-- **A Team is saved as a template on a page of its own**, opened by **Save as a template…** in
-  its settings.
-  - Each Agent keeps the Agent template it was spawned from, with its own model and reasoning.
-    0.89.0 made a new Agent template of every Agent you did not untick.
-  - Choose **A new template made from** an Agent to make one: it shows on the same page, as
-    **Save as a template** shows one in an Agent's panel, to choose and change first.
-  - Nothing is saved before **Save the Team template**; then the Team template and the new Agent
-    templates are made together, or none of them.
-  - `bazilion team-template save <team> <template> [--new <agent>[=<id>],…]` makes a new Agent
-    template only for the Agents named. `--keep` is gone.
-- **A schedule on the save pages shows what it holds**: its message, ticked or not, and who set
-  it, you or the Agent itself. One the Agent set for itself still starts unticked.
-
-### Limits
-
-- The limits of 0.89.0 hold.
