@@ -1,11 +1,55 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.2 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.3 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.3
+
+Published **2026-12-19**. Fixes to the eighth release candidate for 1.0: a follow-up you queue
+waits for your approval instead of refusing what needs it, and a model on llama.cpp, LM Studio or
+Ollama gets its context window from its server, with nothing to set by hand. The embedded Pi
+engine stays at 1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.3).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.3`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.2 open
+a home 0.97.3 has run.
+
+### Fixed
+
+- **A queued follow-up refused everything that needed approval.** A follow-up queued in the web
+  chat or the CLI had nobody to approve, so a command that needs approval, or an MCP tool that
+  asks first, was refused at once. Now it [waits for you](/docs/follow-up-queue/), as in a chat:
+  its card shows in the open conversation without a reload, and it is in Attention, on your
+  devices, and in the Agent's Telegram topic after half a minute. The open conversation also shows
+  the approvals of a turn started on Telegram, and drops a card once it is answered elsewhere or
+  runs out.
+- **A model on a local server needed its context window set by hand.** llama.cpp's model list
+  gives only the context a model was trained with; Bazilion now reads the window each request gets
+  from the server's properties, also on a server that runs several models. LM Studio and Ollama
+  say the window only once the model is loaded, so a turn on a model they have not loaded yet has
+  the server load it first, as the turn's own request would, and reads the window then; **Stop**
+  ends the wait. **Setup → Models** loads nothing: such a model's row says its window comes from
+  the server once a turn loads the model. See [Context windows](/docs/configuration/#context-windows).
+
+### Limits
+
+- A fallback model on a local server is not loaded for its window, so that it does not take the
+  memory of the model in use: one its server has not loaded still needs a window set by hand.
+- The CLI answers approvals only in its own `agent chat`: a follow-up queued from the CLI waits for
+  an answer in the web chat, in Attention or on Telegram.
 
 ## Bazilion 0.97.2
 
@@ -470,66 +514,10 @@ Or `npm install -g bazilion@0.92.0`. The schema is the same as 0.91.0's, so 0.91
 
 ### Limits
 
-- The limits of 0.91.0 hold.
+- The [limits of 0.91.0](https://github.com/rullopat/bazilion/releases/tag/v0.91.0) hold.
 - Tabs left open before this release stay open until you close them: closing a Bazilion tab group
   closes all of its tabs. The update to 0.92.0 is made by 0.91.0, so tabs open at that moment
   stay too.
 - Tabs Chrome brings back after it quits are not closed: Bazilion cannot tell them from yours.
 - Going back to 0.91.0 leaves the notes in the home's `memory/`, where 0.91.0 does not look, and
   notes its Agents write then are not moved by a later update.
-
-## Bazilion 0.91.0
-
-Published **2026-12-10**. The second release candidate for 1.0, with what came up while using the
-first: Bazilion runs on Pi 1.9.0, a Team opens from its name, and three fixes to the conversation
-and a Team's page. From here to 1.0.0 only fixes come, each as the next candidate (0.91.1, …),
-and 1.0.0 ships the code of the last one once it has proved itself on a real home. The database
-schema stays at 17. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.91.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.91.0`. The schema is the same as 0.90.0's, so 0.90.0 opens a home
-0.91.0 has run.
-
-### Changed
-
-- **Pi 1.9.0.** Code Mode's description, which the model reads at every turn, is about a third as
-  long: the tools a script can call are listed in the system prompt instead, and a script looks
-  up a tool's signature before it first calls it. A tool's name written in another case or
-  spelling calls that tool, rather than failing. When an MCP server started by a command ends on
-  its own, the helper processes it started end with it.
-- **A Team opens from its name in the list,** as an Agent opens from its own, and the arrow beside
-  the name folds its Agents away and back. The side panel's icon, which at the end of a Team's
-  line used to open the Team, now only shows or hides the panel: above a conversation, and at the
-  top right of a Team's page. Opening a Team leaves the panel as it was. The Team's menu has
-  **Team settings**, which opens its tab in the side panel.
-- **A Team without Agents** says what a Team is for and offers **Add an Agent**; its Connections
-  and Files wait until it has Agents, and the side panel shows no Agent tab while no Agent is
-  open.
-
-### Fixed
-
-- **A long group of steps closed and opened again while an Agent worked through it.** It now
-  stays open as long as the Agent is at it, and folds to its line once the Agent writes or the
-  turn ends. Shorter groups and groups with a failed step stay open, as before.
-- **A press on the timeline between its marks jumped.** It now takes the conversation there
-  smoothly, as a press on a mark does; from the end of a conversation it goes at once, as a mark
-  does.
-- **On a Team's page, the ways to Connections and Files overlapped** beside the side panel, for a
-  Team whose folder is no Git repository. They now fill the row, as many to a row as fit, and a
-  name too long for its card is cut short within it.
-
-### Limits
-
-- The limits of [0.90.0](https://github.com/rullopat/bazilion/releases/tag/v0.90.0) hold.
-- Pi 1.9.0 can sign in to Google's AI Ultra plan, but Bazilion does not offer that sign-in: it
-  needs a Google sign-in client of Bazilion's own, approved by Google for the plan. The Gemini 4
-  models are reachable with a Gemini API key.

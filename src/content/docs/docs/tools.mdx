@@ -347,8 +347,9 @@ approves, closes, comments, clicks, types, fills, navigates, kills or follows (`
 call. A name joined by `and` asks when either half does (`find_and_replace`); a name where such a
 word names a thing does not (`get_type`, `list_order_items`, `get_run_logs`). It asks as a risky
 shell command does: in the conversation, in Telegram (at once when the turn answers a message from
-the Agent's topic, after 30 seconds otherwise), and in Attention. In a turn nobody can answer (a
-schedule, a teammate's message, a queued follow-up) it is refused, so nothing goes out unseen.
+the Agent's topic, after 30 seconds otherwise), and in Attention; a follow-up you queued waits the
+same way. In a turn nobody can answer (a schedule, a teammate's message) it is refused, so nothing
+goes out unseen.
 **Always allow this tool** (on the card, `a` in a terminal chat, **Always allow …** on Telegram)
 allows the call and stops the tool asking, for every Agent. After **Test** you can tick or untick
 single tools, the same choice; every other tool, one the server adds later too, keeps following
