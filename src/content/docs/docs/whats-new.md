@@ -1,11 +1,58 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.1 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.2 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.2
+
+Published **2026-12-19**. Fixes to the eighth release candidate for 1.0: an Agent answering a
+Telegram message can get a command or an MCP tool approved in its topic, an MCP tool that asks
+first can be allowed for good with **Always**, and an Agent offers a schedule instead of adding
+one nobody asked for. The embedded Pi engine stays at 1.10.0 and the database schema at 18. See
+the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.2).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.2`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.1 open
+a home 0.97.2 has run.
+
+### Added
+
+- **Always allow this tool** for an [MCP tool that asks first](/docs/tools/#tools-that-ask-first):
+  on the card in the chat, `a` in a terminal chat, and **Always allow …** on Telegram. It allows
+  the call, and the tool asks no more, for every Agent, from its next call on, in the same turn
+  too. It is the same as unticking the tool under **Setup → Tools**, where you tick it again to
+  have it ask.
+
+### Fixed
+
+- **An Agent answering a Telegram message could not get anything approved.** A command that needs
+  approval, or an MCP tool that asks first (sending mail, adding an event), was refused at once in
+  such a turn, and the approval never reached the topic. Now it goes to the topic at once, with
+  **Allow once**, **Deny** and **Always**; only you can answer it, as before.
+- **Agents added schedules nobody asked for.** Told "every Monday I need…", an Agent sometimes
+  set a weekly schedule on its own. Now it offers one and sets it once you say yes; asked for
+  one, it sets it. Tried 5 times per task on a local Qwen 4 model, with 0.97.1 and with this
+  release: "every Monday I need a summary…" went from 4 schedules added unasked to none, each
+  run offering one instead, and "set it up so that every Monday at 9…" added one every time with
+  both.
+
+### Limits
+
+- A follow-up queued in the web chat or the CLI still has nobody to approve: a command or tool
+  that needs approval is refused there, and the Agent says so.
+- Always for an MCP tool is for every Agent: the setting is the server's, not one Agent's.
 
 ## Bazilion 0.97.1
 
@@ -482,51 +529,7 @@ Or `npm install -g bazilion@0.91.0`. The schema is the same as 0.90.0's, so 0.90
 
 ### Limits
 
-- The limits of 0.90.0 hold.
+- The limits of [0.90.0](https://github.com/rullopat/bazilion/releases/tag/v0.90.0) hold.
 - Pi 1.9.0 can sign in to Google's AI Ultra plan, but Bazilion does not offer that sign-in: it
   needs a Google sign-in client of Bazilion's own, approved by Google for the plan. The Gemini 4
   models are reachable with a Gemini API key.
-
-## Bazilion 0.90.0
-
-Published **2026-12-09**. The first release candidate for 1.0: from here to 1.0.0 only fixes
-come, each as the next candidate (0.90.1, …), and 1.0.0 ships the code of the last one once it
-has proved itself on a real home. An update now installs exactly the packages its release was
-checked with. The embedded Pi engine stays at 1.8.0 and the database schema at 17. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.90.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.90.0`. The schema is the same as 0.89.1's, so 0.89.1 opens a home
-0.90.0 has run. The candidate has a plain version number, not `1.0.0-rc.1`, so that **Update
-now** brings it: 0.89 and earlier update only to a plain release.
-
-### Changed
-
-- **An update installs what was checked.** The package carries `npm-shrinkwrap.json`: every
-  package Bazilion depends on, at the version this release was checked with, for Linux and macOS
-  alike. npm installs from it for **Update now**, the installer and `npm install -g`, an update
-  carried out by an older release included. Until now every install chose its own versions of
-  some 400 packages at that moment.
-
-### Fixed
-
-- **An update could fail because of another publisher's slip.** On 2026-12-09 an update from
-  0.89.0 to 0.89.1 failed with npm's `ETARGET`: an AWS package asked for a version of another
-  that was published four minutes after it. The update put 0.89.0 back, as it should, and a
-  retry worked. A package published later no longer changes what a release installs.
-- **The Markdown editor's toolbar named its text before the text was there,** while the editor's
-  code was still loading, which assistive technology could not follow. It names it once the
-  editor has made it.
-
-### Limits
-
-- The limits of 0.89.1 hold.
-- A fix in one of Bazilion's dependencies reaches an install with the next release of Bazilion.

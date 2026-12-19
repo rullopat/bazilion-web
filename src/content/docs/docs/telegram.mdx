@@ -12,8 +12,8 @@ back. The daemon does not need to be reachable from the internet.
 <Aside type="caution">
 Everyone you allow in the bot drives Agents with your rights. With `BAZILION_BASH_SANDBOX=off`
 (the default) their messages can run commands on the host as the daemon's user. Before you allow
-anyone else, set `BAZILION_BASH_SANDBOX=docker`, and `BAZILION_BASH_APPROVAL=ask` so
-Telegram turns deny flagged commands ([coding](/docs/coding-environment/)).
+anyone else, set `BAZILION_BASH_SANDBOX=docker`, and `BAZILION_BASH_APPROVAL=ask` so a
+flagged command waits for you to allow it in its topic ([coding](/docs/coding-environment/)).
 </Aside>
 
 ## Part 1 — Telegram side
@@ -144,7 +144,8 @@ them. A download stops when Telegram has sent nothing for half a minute, and the
 **Transcription** on **Setup → Models**, and with a **Speech** model too, it is answered by a
 voice note after the text ([speech](/docs/tools/#speech)).
 Ask "remind me tomorrow at nine" and the Agent sets the schedule itself; its reply arrives in the
-topic.
+topic. Say only that a task comes back ("every Monday I need the report") and it offers one, and
+sets it once you say yes.
 
 Replies, errors, images and [delivered files](/docs/results/) are mirrored into the topic: a
 video plays, speech is a voice note, a song is in the player, anything else is a document. A
@@ -169,10 +170,12 @@ choice and **Skip**; a question that allows several choices is answered by reply
 numbers. Tap a button, or reply to the question's message with your own answer. When it asks you
 to do something, the message has **Done** and **Can't**.
 
-A command that needs your [approval](/docs/coding-environment/#dangerous-command-approval) in a
-chat you are watching, on the web or in a terminal, and is still waiting after half a minute is posted in the topic too, with **Allow once**,
-**Always** (keeps a rule for that command) and **Deny**. Only the paired owner can use them. Once the command is decided, there, on the web
-or by timing out, the message says how.
+A command that needs your [approval](/docs/coding-environment/#dangerous-command-approval), or an
+[MCP tool that asks first](/docs/tools/#tools-that-ask-first), is posted in the topic with **Allow
+once**, **Always** and **Deny**: at once when the turn answers a message from the topic, and after
+half a minute when it waits in a chat on the web or in a terminal. **Always** keeps a rule for a
+command; for an MCP tool, the tool asks no more, for every Agent. Only the paired owner can use
+them. Once it is decided, there, on the web or by timing out, the message says how.
 
 ## One topic, many conversations
 
