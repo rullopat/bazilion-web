@@ -148,12 +148,13 @@ job; the next start tells their Agents.
 `ask` asks you, and `review` asks a review model first. Commands a classifier flags pause for a decision:
 credential paths, recursive deletes or permission changes outside the Team, piping a download into
 a shell, uploads to remote hosts, `sudo` and environment dumps. The web chat shows **Allow once**
-and **Deny**; `bazilion agent chat` in a terminal asks on stdin. A command still waiting after
-half a minute is also posted in the Agent's [Telegram](/docs/telegram/) topic, when it has one,
-with **Allow once** and **Deny**; only the paired owner can use them, and the message shows the
-outcome once the command is decided anywhere. An unanswered request is denied after five minutes.
-Turns with nobody to ask (Telegram, schedules, inbox wakes, queued follow-ups, piped CLI) deny
-flagged commands.
+and **Deny**; `bazilion agent chat` in a terminal asks on stdin. It is also posted in the
+Agent's [Telegram](/docs/telegram/) topic, when it has one, with **Allow once** and **Deny**: at
+once when the turn answers a message from that topic, after half a minute otherwise; only the
+paired owner can use them, and the message shows the outcome once the command is decided
+anywhere. An unanswered request is denied after five minutes. Turns with nobody to ask
+(schedules, inbox wakes, follow-ups queued on the web or in the CLI, piped CLI) deny flagged
+commands.
 
 **Always for this Agent** (on the card; `a` in a terminal chat; **Always** on Telegram) allows the
 command and keeps a rule: from then on, that Agent's commands that start with the same words run
