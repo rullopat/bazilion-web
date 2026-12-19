@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.97.2 bundles Pi 1.10.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.97.3 bundles Pi 1.10.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -122,12 +122,20 @@ bazilion provider models anthropic claude-fable-5-2,claude-haiku-5-5
 
 How many tokens a model reads in one request sizes when a conversation is summarised and how long
 each reply may be, so Bazilion never assumes it. Pi's catalog says it for the models it knows. A
-local server says the window it loaded the model with, asked at each turn: llama.cpp in its model
-listing, LM Studio (0.4 or later) and Ollama once the model is loaded. Otherwise set it by hand:
-the model's row on **Setup → Models** says **Context window not known**, and **Set** takes the
-number of tokens; or run `bazilion provider window ollama:qwen3 32768` (`--clear` forgets it). What
-a server says wins over it. A turn on a model whose window nothing says is refused at once, saying
-where to set it.
+local server says the window it loaded the model with, asked at each turn: llama.cpp (the window
+one request gets, also on a server of several models), LM Studio (0.4 or later) and Ollama. A
+model the server has not loaded yet is loaded first, the way the turn's first request would have
+it, with the server's own settings, and the window it got is read then: the first turn waits for
+the load, as it would anyway, and **Stop** ends the wait. Looking at **Setup → Models** loads
+nothing: such a model's row says **Context window from the server, once a turn loads the model**.
+A fallback model is not loaded for this, so that it does not take the memory of the one in use:
+one its server has not loaded is used with a window set by hand.
+
+Otherwise set it by hand: the model's row on **Setup → Models** says **Context window not known**,
+and **Set** takes the number of tokens; or run `bazilion provider window ollama:qwen3 32768`
+(`--clear` forgets it). What a server says wins over it, so it matters only while the server does
+not say, such as one that does not load a model when a request names it. A turn on a model whose
+window nothing says is refused at once, saying where to set it.
 
 Wherever a model is chosen (an Agent's **Agent** tab, **Add an Agent**, an Agent template) the
 menu shows these names by provider, with how much each model reads and whether it sees images.
