@@ -1,11 +1,43 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.3 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.4 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.4
+
+Published **2026-12-19**. One fix to the eighth release candidate for 1.0: on a busy computer,
+the Changes view no longer says a repository's layout is not supported. The embedded Pi engine
+stays at 1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.4).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.4`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.3 open
+a home 0.97.4 has run.
+
+### Fixed
+
+- **The Changes view could say "This repository layout is not supported (git_timeout)".**
+  Reading a Team's repository had five seconds in all, two and a half of them to copy its Git
+  metadata, and ran out on a busy computer, an Agent at work for instance. Now a
+  [review](/docs/coding-review/) takes as long as the computer takes; one the page no longer waits
+  for, because it moved on or was closed, is stopped, with its Git commands.
+
+### Limits
+
+- The review's size limits stay: 1 MiB of output per Git command, and 64 MiB in 16,384 entries
+  for the copy of the Git metadata.
 
 ## Bazilion 0.97.3
 
@@ -440,84 +472,3 @@ Or `npm install -g bazilion@0.93.0`. The schema is the same as 0.92.0's, so 0.92
 - **Agents spawned from a template saved from an Agent all called themselves by that Agent's
   name,** so teammates could not write to any of them by it. A new Agent now has its own name in
   its `IDENTITY.md`; the creature, vibe, emoji and avatar still come from the template.
-
-## Bazilion 0.92.0
-
-Published **2026-12-13**. The third release candidate for 1.0, with what came up while using the
-second: a Team's memory is kept in Bazilion's home instead of the Team's folder, Agents' tabs no
-longer pile up in your Chrome, an emoji an Agent gives itself shows at once, and Bazilion runs on
-Pi 1.10.0. 1.0.0 ships the code of the last candidate once it has proved itself on a real home.
-The database schema stays at 17. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.92.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.92.0`. The schema is the same as 0.91.0's, so 0.91.0 opens a home
-0.92.0 has run, but it finds no memory notes there: they are in the home's `memory/` folder.
-
-### Changed
-
-- **A Team's memory is kept in Bazilion's home** (`~/.bazilion/memory/<team>/`), no longer in a
-  `memory/` folder in the Team's folder. For a Team linked to a project, that folder was inside
-  the project: its Git repository took the notes and their search index along, and backups, which
-  keep a linked Team as the link, held neither. Now every backup holds every Team's notes, a
-  deleted Team takes its memory with it, and **Changes** shows a project's own `memory/` folder
-  like any other. The first time 0.92.0 starts, it moves each Team's `memory/` folder into the
-  home; Teams linked to one project each get its notes. A folder that holds other files too stays
-  where it is: its notes are copied and the search index is removed. If your project's repository
-  tracked `memory/`, commit its removal. From then on a `memory/` folder in a project is the
-  project's own, and Bazilion leaves it alone. In the Docker sandbox, commands read the notes at
-  `/memory` instead of `/workspace/memory`.
-- **Pi 1.10.0 and qmd 2.9.0.** GPT-6.3 Astra can be chosen with ChatGPT and with OpenAI; it
-  always thinks, so its reasoning level Off is taken as the lowest it allows. Memory search finds
-  a note whose name holds spaces or `#` (before, such a note was listed but never found), and
-  finds a number such as `2026.4.10`. Qwen Token Plan models with a thinking switch (Qwen 3.8,
-  DeepSeek V4, Kimi K3.1) no longer think when their reasoning level is Off.
-- **Connecting a provider ticks the model Pi itself uses by default for it,** and on a first run
-  that model becomes the Default template's: GPT-6.2 Sol for ChatGPT and OpenAI, Claude Opus 5.5
-  for Anthropic, Gemini 4 Argon for Google, Kimi K2.7 Code for OpenRouter, and one for each of the
-  other hosted providers, which suggested none, so `bazilion provider connect` no longer needs
-  `--models` for them. A second, cheaper model is no longer ticked: choose more on the same screen
-  or with `--models`. Providers and models already connected keep the models they have.
-- **Changes says which listed files show no content, and why** ("1 file has a name that looks
-  like a credential: its content is not shown"), instead of "Not shown: 3 excluded" under three
-  files it lists. `bazilion team review show` prints the same notes.
-- **Bazilion's other dependencies are updated.** Skills imported from a zip are read with adm-zip
-  0.6.1, which fixes CVE-2026-39244: an archive that declared a huge size could make Bazilion run
-  out of memory.
-
-### Fixed
-
-- **Agents' tabs piled up in your Chrome.** Whenever Bazilion stopped or updated, or the
-  extension lost it (after the computer slept, say), the extension let go of every Agent's tab
-  and left it open, and nothing closed it later. Bazilion now closes them when it stops, and the
-  extension closes the ones it held when it loses Bazilion, as an Agent's tabs already closed when
-  it stopped working in them for a while. **Cancel** on Chrome's debugging bar still leaves the
-  tabs open, as yours. The extension's part takes effect at Chrome's next start, or after
-  reloading Bazilion's extension at `chrome://extensions`.
-- **An emoji or picture an Agent gave itself showed only once another Agent was opened.** It now
-  shows in the list and above its conversation within a second of the Agent writing its
-  `IDENTITY.md`.
-- **A conversation could slide up out of its frame,** out of reach until the page was reloaded,
-  when something brought a reply's hidden label into view (a screen reader moving to a reply).
-  The **Show them** button of an earlier part no longer moves under the pointer either.
-- **Agents of one Team that first searched or wrote memory at the same moment could fail** with
-  "database is locked" or "constraint failed". Bazilion now builds a Team's search index when it
-  starts, before any turn runs.
-
-### Limits
-
-- The [limits of 0.91.0](https://github.com/rullopat/bazilion/releases/tag/v0.91.0) hold.
-- Tabs left open before this release stay open until you close them: closing a Bazilion tab group
-  closes all of its tabs. The update to 0.92.0 is made by 0.91.0, so tabs open at that moment
-  stay too.
-- Tabs Chrome brings back after it quits are not closed: Bazilion cannot tell them from yours.
-- Going back to 0.91.0 leaves the notes in the home's `memory/`, where 0.91.0 does not look, and
-  notes its Agents write then are not moved by a later update.
