@@ -1,11 +1,55 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.4 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.5 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.5
+
+Published **2026-12-20**. One addition to the eighth release candidate for 1.0: the commands and
+MCP tool calls waiting for your approval are listed and answered from any terminal. The embedded
+Pi engine stays at 1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.5).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.5`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.4 open
+a home 0.97.5 has run.
+
+### Added
+
+- **Approvals from any terminal.** The CLI answered approvals only inside its own `agent chat`,
+  so a follow-up queued from the CLI waited for the web UI or Telegram. Now:
+
+  ```sh
+  bazilion approval list [--agent <agent>] [--json]
+  bazilion approval allow <id> [--always | --prefix "<words>"]
+  bazilion approval deny <id>
+  ```
+
+  `list` shows what waits, of every Agent or of one: the first 8 characters of its id, the Agent,
+  the command or the call, its risks and when it expires. `allow` and `deny` take the id or its
+  beginning. `--always` does what **Always** does on the card and on Telegram: a rule for the
+  beginning of a shell command, or an MCP tool that asks no more, for every Agent; `--prefix`
+  keeps a rule for other words. See
+  [dangerous-command approval](/docs/coding-environment/#dangerous-command-approval).
+
+### Limits
+
+- A command joined to another, and a request to use your Chrome, are allowed once only, as on the
+  card.
+- A local fallback model is not loaded for its window: if its server has not loaded it, it needs a
+  window set by hand.
 
 ## Bazilion 0.97.4
 
@@ -411,59 +455,3 @@ database from before is kept in `upgrades/` ([going back](/docs/getting-started/
   short note is its first line.
 - On a computer without a graphics processor, a reranked search can take many seconds.
 - Gemini's embedding models cannot be named: their answers leave out what qmd needs.
-
-## Bazilion 0.93.0
-
-Published **2026-12-14**. The fourth release candidate for 1.0, with what came up while using the
-third: you read and edit an Agent's `SOUL.md` and `IDENTITY.md` from its side panel, Agents that
-other Agents add have an identity of their own, memory search answers a question, and an action
-that was alone in a menu is a button. 1.0.0 ships the code of the last candidate once it has
-proved itself in use. The database schema stays at 17, and Pi at 1.10.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.93.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.93.0`. The schema is the same as 0.92.0's, so 0.92.0 opens a home
-0.93.0 has run.
-
-### Added
-
-- **Soul and identity.** An Agent's side panel opens its `SOUL.md` (its role, personality and
-  rules) and `IDENTITY.md` (its name, creature, vibe and emoji), one at a time, to read and edit.
-  The Agent reads them at the start of every turn and changes them itself as it learns, so a
-  save is refused when it changed the file since you opened it: you see its version and nothing
-  it wrote is lost. From the CLI: `bazilion agent file show|set|edit <agent> [SOUL.md|IDENTITY.md]`.
-
-### Changed
-
-- **Add an Agent no longer asks "What is it for?",** and `bazilion agent spawn` no longer takes
-  `--role`. Writing a role there also skipped the Agent's first conversation, the one that asks
-  its name and look and about you. Tell a new Agent what it is for in a conversation, or write it
-  in its `SOUL.md` under **Soul and identity**. An Agent that adds another still gives it its role.
-- **An Agent added by another Agent has an identity.** `agent_create` asks for its emoji,
-  creature and vibe, and Bazilion writes them into its `IDENTITY.md` with its name. Until now such
-  Agents had none: no emoji, nothing under their name.
-- **An action that was alone in a menu is a button:** **Unbind…** for a Telegram topic,
-  **Remove** for a command rule and for a model in Chat, **Delete…** for a memory note,
-  **Delete template…** on both template pages (greyed, with the reason under it, while Agents
-  spawned from it remain), and **Delete…** beside **Restore** for an archived Agent with no other
-  Team to move to.
-
-### Fixed
-
-- **Memory search found nothing for a question.** It found only the notes that held every word,
-  so an Agent that searched "what did we decide about the launch date" was told there were no
-  matches, and took it that nothing had been written down. Notes that hold every word still come
-  first; then come those that hold some of them, the rarer words counting more. The search tool
-  also tells Agents how it works: it called itself a substring search. The same search is in a
-  Team's shared memory and in `bazilion memory search`. Searching by meaning comes in 0.94.0.
-- **Agents spawned from a template saved from an Agent all called themselves by that Agent's
-  name,** so teammates could not write to any of them by it. A new Agent now has its own name in
-  its `IDENTITY.md`; the creature, vibe, emoji and avatar still come from the template.

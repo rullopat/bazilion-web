@@ -153,11 +153,22 @@ Agent's [Telegram](/docs/telegram/) topic, when it has one, with **Allow once** 
 once when the turn answers a message from that topic, after half a minute otherwise; only the
 paired owner can use them, and the message shows the outcome once the command is decided
 anywhere. A follow-up you queued waits too: its card shows in the open conversation, and in
-Attention. An unanswered request is denied after five minutes. Turns with nobody to ask
+Attention. From any terminal, `bazilion approval` lists what waits, of every Agent, and answers
+it:
+
+```sh
+bazilion approval list [--agent <agent>]     # the id's first 8 characters, the command, its risks
+bazilion approval allow <id>                 # once; the id or its beginning
+bazilion approval allow <id> --always        # and keep a rule (see below)
+bazilion approval allow <id> --prefix "git push origin"   # a rule for other words
+bazilion approval deny <id>
+```
+
+An unanswered request is denied after five minutes. Turns with nobody to ask
 (schedules, inbox wakes, piped CLI) deny flagged commands.
 
-**Always for this Agent** (on the card; `a` in a terminal chat; **Always** on Telegram) allows the
-command and keeps a rule: from then on, that Agent's commands that start with the same words run
+**Always for this Agent** (on the card; `a` in a terminal chat; `--always` or `--prefix` with
+`bazilion approval allow`; **Always** on Telegram) allows the command and keeps a rule: from then on, that Agent's commands that start with the same words run
 without asking, in every kind of turn. The card offers the program and its subcommand (`git push`)
 and lets you change it. A rule applies only to a single simple command: one joined to another with
 `;`, `&&` or `|`, or with a redirect or a substitution, still asks. A path in your home folder is
