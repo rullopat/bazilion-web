@@ -119,10 +119,7 @@ a home 0.97.2 has run.
   **Allow once**, **Deny** and **Always**; only you can answer it, as before.
 - **Agents added schedules nobody asked for.** Told "every Monday I need…", an Agent sometimes
   set a weekly schedule on its own. Now it offers one and sets it once you say yes; asked for
-  one, it sets it. Tried 5 times per task on a local Qwen 4 model, with 0.97.1 and with this
-  release: "every Monday I need a summary…" went from 4 schedules added unasked to none, each
-  run offering one instead, and "set it up so that every Monday at 9…" added one every time with
-  both.
+  one, it sets it.
 
 ### Limits
 
@@ -157,9 +154,7 @@ a home 0.97.1 has run.
   before it replies it writes down what it had to work out: where things are, which commands
   work, what counts, the calls it made. It writes one too when you ask for the same kind of task
   again, and rewrites one when you correct how it did it; the conversation shows **Wrote the
-  skill**. Tried 5 times per task on a local Qwen 4 model, with 0.97.0 and with this release: a
-  weekly orders report went from 2 to 5 skills, meeting notes asked for twice from 0 to 3, a
-  monthly invoice from 0 to 3, and a one-off question and a one-off photo rename stayed at none.
+  skill**.
 
 ### Limits
 
@@ -368,7 +363,7 @@ Published **2026-12-15**. The fifth release candidate for 1.0: Team memory is se
 meaning, so a note that says it in other words is found too, on a model that runs on your
 computer. Agents also read part of a long note, a folder can say what it holds, and a search can
 keep to the notes whose front matter matches. 1.0.0 ships the code of the last candidate once it
-has proved itself on a real home. The database schema goes from 17 to 18, kept by the upgrade,
+has proved itself in use. The database schema goes from 17 to 18, kept by the upgrade,
 and Pi stays at 1.10.0. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.94.0).
 
@@ -423,7 +418,7 @@ Published **2026-12-14**. The fourth release candidate for 1.0, with what came u
 third: you read and edit an Agent's `SOUL.md` and `IDENTITY.md` from its side panel, Agents that
 other Agents add have an identity of their own, memory search answers a question, and an action
 that was alone in a menu is a button. 1.0.0 ships the code of the last candidate once it has
-proved itself on a real home. The database schema stays at 17, and Pi at 1.10.0. See the
+proved itself in use. The database schema stays at 17, and Pi at 1.10.0. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.93.0).
 
 ### Install or upgrade

@@ -32,8 +32,8 @@ The canonical page is **`/docs/whats-new/`**, backed by
 There must be exactly one What's new page and one sidebar entry labelled **What's new**.
 Do not create a new page, slug, or sidebar entry for each release.
 
-The page contains **at most ten release sections**, ordered newest first (the owner asked for
-ten on 2026-11-28; `MAX_RELEASES` in `scripts/release-notes-policy.mjs`). Patch releases count as
+The page contains **at most ten release sections**, ordered newest first (`MAX_RELEASES` in
+`scripts/release-notes-policy.mjs`). Patch releases count as
 releases and get sections of their own:
 
 ```md
