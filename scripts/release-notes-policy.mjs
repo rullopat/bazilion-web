@@ -2,7 +2,7 @@
 // never guessed by sorting semver labels (including backfilled final versions).
 const versionPattern = String.raw`\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?`;
 const releaseHeading = new RegExp(`^Bazilion (${versionPattern})$`);
-/** The page keeps the latest ten releases (the owner's choice, 2026-11-28). */
+/** The page keeps the latest ten releases. */
 export const MAX_RELEASES = 10;
 
 export function releaseNotesPolicy({ announcementSlug, announcement, config, pages }) {

@@ -32,7 +32,7 @@ conversation before asking again.
 
 When the model's provider refuses a reply, the conversation says which provider and model did not
 reply and what the provider said, for example
-`ChatGPT (gpt-6.2-sol) did not reply: You have hit your ChatGPT usage limit (plus plan). Try again in ~N min.`
+`ChatGPT (gpt-6.2-sol) did not reply: You have hit your ChatGPT usage limit. Try again in ~N min.`
 The terminal, Telegram and the notification on your devices say the same in one line. A refusal
 the Agent got past by asking again is not shown.
 
