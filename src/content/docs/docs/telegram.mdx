@@ -259,6 +259,11 @@ Telegram can also post new Attention items to the service topic; see
   Bind it again with `/talk`, the web page or `bazilion telegram bind`.
 - **Topic links on iOS open the topic list.** That is a Telegram iOS limitation; open the topic
   from the list.
+- **"No updates from Telegram" in the daemon log.** The network or Telegram is away. The bot asks
+  again every few seconds and carries on where it left off once Telegram answers, which keeps the
+  messages sent meanwhile for a day. The line says why (such as
+  `getaddrinfo ENOTFOUND api.telegram.org` for no network, or `Telegram answered 502: Bad Gateway`),
+  again only when the reason changes, and "updates come again" says how long it lasted.
 - **A 409 conflict in the daemon log.** A webhook is set on the token, or another process polls the
   same bot. Do not run two daemons against one bot token.
 - Clearing the credentials (`bazilion telegram config clear`) stops the bot at once, with

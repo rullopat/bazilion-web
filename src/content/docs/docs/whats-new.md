@@ -1,11 +1,46 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.5 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.97.6 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.97.6
+
+Published **2026-12-20**. One fix to the eighth release candidate for 1.0: while Telegram cannot
+be reached, the log says why once, and when updates come again, instead of a line every few
+seconds. The embedded Pi engine stays at 1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.6).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.97.6`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.5 open
+a home 0.97.6 has run.
+
+### Fixed
+
+- **A Telegram outage filled the log.** While the network or Telegram was away, the bot logged
+  every try, a dozen lines a minute, as `Network request for 'getUpdates' failed!`, which never
+  said why. Now the log says the reason once (such as `getaddrinfo ENOTFOUND api.telegram.org`
+  for no network, or `Telegram answered 502: Bad Gateway`), again only when it changes, and how
+  long it lasted when updates come again. The bot token never shows in it. See
+  [Telegram troubleshooting](/docs/telegram/#troubleshooting).
+
+### Limits
+
+- `bazilion telegram bot status` still shows the bare `Network request … failed!` while
+  Telegram is away; the log has the reason.
+- A local fallback model is not loaded for its window: if its server has not loaded it, it needs a
+  window set by hand.
 
 ## Bazilion 0.97.5
 
@@ -383,7 +418,7 @@ curl -fsSL https://bazilion.com/install.sh | bash
 
 Or `npm install -g bazilion@0.94.1`. The schema is the same as 0.94.0's, so 0.94.0 opens a home
 0.94.1 has run. From a release before 0.94.0, the upgrade also does what
-[0.94.0's](#bazilion-0940) does: the embedding model downloads by itself, and the schema goes
+[0.94.0's](https://github.com/rullopat/bazilion/releases/tag/v0.94.0) does: the embedding model downloads by itself, and the schema goes
 to 18.
 
 ### Fixed
@@ -400,58 +435,3 @@ to 18.
 
 - The limits of 0.94.0 hold; a hit found by meaning in a short note points at the first line of
   its text, under any front matter.
-
-## Bazilion 0.94.0
-
-Published **2026-12-15**. The fifth release candidate for 1.0: Team memory is searched by
-meaning, so a note that says it in other words is found too, on a model that runs on your
-computer. Agents also read part of a long note, a folder can say what it holds, and a search can
-keep to the notes whose front matter matches. 1.0.0 ships the code of the last candidate once it
-has proved itself in use. The database schema goes from 17 to 18, kept by the upgrade,
-and Pi stays at 1.10.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.94.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.94.0`. After the upgrade Bazilion downloads the embedding model
-(about 330 MB) into `models/` in its home, once and by itself; until it is there, notes are
-found by their words, as before. Each Team's own search index gives way to one for the whole
-home, made again from the notes. The schema is 18, so 0.93.0 refuses a home 0.94.0 has run: the
-database from before is kept in `upgrades/` ([going back](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Memory searched by meaning.** Agents find the notes that say it in other words: "the train
-  leaves on Friday" for "when do we travel". So do you, in a Team's memory and with
-  `bazilion memory search`. **Setup → Tools → Memory search** chooses how: by their words, by
-  meaning, or by meaning, reranked ([memory search](/docs/tools/#memory-search)). The model runs
-  on your computer and the notes never leave it; under **Advanced** the card can name a
-  provider's embedding model instead (OpenAI, Mistral, Ollama, LM Studio or llama.cpp).
-- **Reranking where it fits.** By meaning, reranked adds two models (about 1.9 GB) that widen the
-  question with other wordings and put what is found in order. The card says whether your
-  computer has a graphics processor the models can use (Apple's Metal, CUDA or Vulkan): with one
-  it offers **Turn on reranking**, a second or two a search; without one it says reranking would
-  take tens of seconds. Models a search no longer uses stay until you **Remove them**
-  (`bazilion memory remove-models`); **By their words** removes them all.
-- **What a folder holds.** A folder of a Team's memory can say what it holds (`recipes/`: dishes
-  we cooked and liked), and every search hit in it says so. Agents set it with `memory_folder`,
-  you under **Folders** in the Team's memory, or with `bazilion memory folder set`.
-- **Part of a long note.** A search hit says the line it was found on, and an Agent reads on from
-  there (`memory_read` with `from_line` and `lines`) rather than the whole note.
-- **Front matter filters.** A note can start with front matter (`status: open`), and a search can
-  keep to the notes whose fields match: `where` for Agents,
-  `bazilion memory search <team> "gate" --where status=open` for you.
-
-### Limits
-
-- A hit found by meaning points at the start of the part of the note the model read, which in a
-  short note is its first line.
-- On a computer without a graphics processor, a reranked search can take many seconds.
-- Gemini's embedding models cannot be named: their answers leave out what qmd needs.
