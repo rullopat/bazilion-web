@@ -1,11 +1,38 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.98.0 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.98.1 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.98.1
+
+Published **2026-12-21**. One fix to the ninth release candidate for 1.0: a picture an Agent
+makes in a conversation is shown once. The embedded Pi engine stays at 1.10.0 and the database
+schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.98.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.98.1`. The schema is the same as 0.94.0's, so 0.94.0 to 0.98.0 open
+a home 0.98.1 has run.
+
+### Fixed
+
+- **A picture showed twice.** A picture made during a turn is in the conversation as soon as it
+  is saved, but `image_generate` told the Agent only that it was saved, not that you see it, as
+  video, music and speech do. An Agent could then show it again with `deliver_file`. Its answer
+  now says that you see it. A picture made in the background is shown by the Agent when it is
+  ready, as before. See [image generation](/docs/tools/#image-generation).
 
 ## Bazilion 0.98.0
 
@@ -406,47 +433,3 @@ the model is asked. Once a conversation uses the browser, it is 57,700.
 - When the browser tools come, Anthropic's and OpenAI's current models keep what they have cached;
   others (Google's, Mistral's, local ones, and older ones of Anthropic's and OpenAI's) read the
   conversation anew once.
-
-## Bazilion 0.95.0
-
-Published **2026-12-16**. The sixth release candidate for 1.0, and its last feature: Bazilion runs
-on Windows, in beta, installed with one line in PowerShell. Nothing changes on Linux and macOS.
-The embedded Pi engine stays at 1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.95.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.95.0`. The schema is the same as 0.94.0's, so 0.94.0 and 0.94.1
-open a home 0.95.0 has run. On Windows, see
-[install on Windows](/docs/getting-started/#install-on-windows-beta).
-
-### Added
-
-- **Bazilion on Windows, in beta.** In PowerShell,
-  `powershell -c "irm https://bazilion.com/install.ps1 | iex"` installs it with its own Node.js,
-  checked against the checksums nodejs.org publishes, and asks for no administrator rights.
-  **Bazilion** in the Start menu starts it in a window of its own and opens it in your browser,
-  signed in. Agents run their commands, background jobs included, in Git for Windows' bash,
-  which you install first. A Team, a skill or a memory note cannot take a name Windows keeps for
-  itself (`con`, `nul`, a name ending in a dot), and a Team linked to a project folder is a
-  junction there.
-
-### Limits
-
-- On Windows, Bazilion runs while its window is open, with no background service, and does not
-  start when you log in. It says when a release is out; you update it by closing its window and
-  running the line again.
-- On Windows, commands run on the computer, as you: Docker is not offered there. The Changes view
-  does not review changes yet, and a background job can be stopped but not sent Ctrl-C.
-- On Windows, the browser is handed the one-time sign-in link as a command's argument, which
-  other users of the computer could read while it works; on a shared computer, sign in with
-  `bazilion token show-local`.
-- The Windows beta is checked on GitHub's Windows runners only, and is outside the promise of
-  [compatibility](/docs/compatibility/).
