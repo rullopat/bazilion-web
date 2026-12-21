@@ -1,11 +1,62 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.97.6 bundles Pi 1.10.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.98.0 bundles Pi 1.10.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.98.0
+
+Published **2026-12-21**. The ninth release candidate for 1.0: a local server's list of models is
+read again when you ask, and multi-gufo, which runs chat, pictures, speech, transcription, video
+and music models behind one address, is a provider of its own. The embedded Pi engine stays at
+1.10.0 and the database schema at 18. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.98.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.98.0`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.6 open
+a home 0.98.0 has run.
+
+### Added
+
+- **A local server's list of models, read again.** **Refresh** in the settings of LM Studio,
+  Ollama, llama.cpp or multi-gufo, beside **Choose models**, and on its part of **Chat models**,
+  asks the server again and keeps the ticks. Its settings then say what it lists that is not in
+  Chat. A model in Chat that the server no longer lists stays there until you take it out, marked
+  "No longer listed by the server", and `bazilion provider models <id>` marks it too. See
+  [Chat models](/docs/configuration/#chat-models).
+- **multi-gufo.** It runs Gufo's models behind llama-swap, and connects under **Add a provider**
+  or **On this computer**. Bazilion goes by what its listing says each model makes: **Chat** offers
+  its chat models, and **Images**, **Video**, **Music and sound**, **Speech** and
+  **Transcription** each offer the models it lists for them, as `multi-gufo:<model>`. Memory
+  search can use its embedding model. A tool says when the model it calls is still loading, and no
+  request has a time limit of its own. See [multi-gufo](/docs/configuration/#multi-gufo).
+
+### Fixed
+
+- **A picture made in the background** now goes the way of a video or a sound: an update waits
+  for it, stopping Bazilion ends it, and its Agent is told at the next start that it was not made.
+- **A long recording was refused for a transcription model that states no limit.** Without Docker,
+  a file over 25 MiB for Mistral's model was refused as "larger than the 0 MB … takes". It is now
+  read whole, and the provider says if it is too large.
+
+### Limits
+
+- A multi-gufo video can be lost when llama-swap swaps its model out for another request while it
+  renders; the Agent is told the job was not found. Gufo now says when a job runs, which a busy
+  check proposed for llama-swap would read.
+- Sound effects need a music model that makes them, and speech models that make a voice from words
+  or a recording are not offered yet. multi-gufo's speech is WAV, which Telegram shows as a file.
 
 ## Bazilion 0.97.6
 
@@ -399,39 +450,3 @@ open a home 0.95.0 has run. On Windows, see
   `bazilion token show-local`.
 - The Windows beta is checked on GitHub's Windows runners only, and is outside the promise of
   [compatibility](/docs/compatibility/).
-
-## Bazilion 0.94.1
-
-Published **2026-12-15**. Two fixes to memory search in the fifth release candidate for 1.0: a
-hit's excerpt is the note's text, never its front matter, and `bazilion memory status` says model
-sizes as Setup does. The embedded Pi engine stays at 1.10.0 and the database schema at 18. See
-the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.94.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.94.1`. The schema is the same as 0.94.0's, so 0.94.0 opens a home
-0.94.1 has run. From a release before 0.94.0, the upgrade also does what
-[0.94.0's](https://github.com/rullopat/bazilion/releases/tag/v0.94.0) does: the embedding model downloads by itself, and the schema goes
-to 18.
-
-### Fixed
-
-- **A search hit's excerpt showed the note's front matter.** When what was found sat just under
-  it, or a note was found by its meaning alone, the excerpt began with the front matter as
-  written (`--- status: open ---`). It is now the note's text under its front matter, and the
-  hit's line is that text's, where `memory_read` reads on. A note that holds nothing but front
-  matter shows its fields alone.
-- **`bazilion memory status` said model sizes in MiB** (318.1 MiB) where Setup says 334 MB. Both
-  now count in thousands.
-
-### Limits
-
-- The limits of 0.94.0 hold; a hit found by meaning in a short note points at the first line of
-  its text, under any front matter.
