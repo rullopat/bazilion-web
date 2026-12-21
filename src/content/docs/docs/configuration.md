@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.97.6 bundles Pi 1.10.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.98.0 bundles Pi 1.10.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -63,6 +63,7 @@ testing** (`--no-test`) skips the request and leaves the provider "Not tested ye
 | LM Studio | `lmstudio` | `LMSTUDIO_URL` (default `http://127.0.0.1:1234/v1`), optional `LMSTUDIO_API_KEY` |
 | Ollama | `ollama` | `OLLAMA_URL` (default `http://127.0.0.1:11434/v1`) |
 | llama.cpp | `llamacpp` | `LLAMACPP_URL` (default `http://127.0.0.1:9931/v1`, llama-server's own default) |
+| multi-gufo | `multi-gufo` | `MULTI_GUFO_URL` (default `http://127.0.0.1:9931/v1`), optional `MULTI_GUFO_API_KEY`; chat and media models ([multi-gufo](#multi-gufo)) |
 
 Many more are behind **Add a provider** (`bazilion provider list --all`): Azure OpenAI, Amazon
 Bedrock, Google Vertex AI, GitHub Copilot, DeepSeek, Mistral, xAI, Groq, Cerebras, Fireworks,
@@ -111,7 +112,10 @@ sign-in; a key two providers share stays while the other one is on.
 **Add a model from …**, under an account's models, lists every model of the connected providers with its name, how much it can read,
 whether it takes images, whether it reasons and its list price per million tokens. These facts
 come from Pi's catalog; a model the catalog does not know is listed by its id, and a local server
-lists what it has loaded.
+lists what it has loaded, asked when the list opens. **Refresh** on its part of the list, and in
+its settings beside **Choose models**, asks it again, the ticks kept. Its settings then say what it
+lists that is not in Chat, and mark a model in Chat it no longer lists (it stays there until you
+take it out); `bazilion provider models <id>` asks it each time and marks such a model too.
 
 ```sh
 bazilion provider models anthropic       # in use, and offered
@@ -148,6 +152,32 @@ provider when none remains), and the save reports each move. A template on a mod
 listed and an Agent's own model override are not rewritten; change them with
 `bazilion agent-template edit <id> --model …`, under **Agent** in the side panel or with
 `bazilion agent edit <id> --model …`.
+
+### multi-gufo
+
+[multi-gufo](https://github.com/rullopat/multi-gufo) runs Gufo's models behind llama-swap at one
+address: chat, pictures, speech, transcription, video, music, and embeddings. Connect it under
+**Add a provider** or **On this computer**; it needs a key only when llama-swap asks for one. Set
+it up with `multi-gufo pull extended && multi-gufo gen` to have a model of every kind.
+
+Bazilion goes by what its listing says each model makes, never by a model's name. **Chat** offers
+its chat models, the one named or aliased `chat` first. **Images**, **Video**, **Music and
+sound**, **Speech** and **Transcription** each offer the models it lists for them, as
+`multi-gufo:<model>`, asked when the chooser opens; a speech model is offered when it names its
+voices. Memory search by meaning can use its embedding model (`multi-gufo:embed`). Its settings,
+after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
+other models.
+
+```sh
+bazilion provider connect multi-gufo
+bazilion provider models multi-gufo
+bazilion config set BAZILION_IMAGE_MODEL multi-gufo:image
+```
+
+A model loads when it is first asked, from seconds to a few minutes: a tool says so under its call.
+Bazilion sets no time limit on a multi-gufo request; stopping the turn ends it. What the server
+refuses reaches the Agent in its words. A video job ends if llama-swap swaps its model out for
+another request meanwhile, and sound effects need a music model that makes them.
 
 ### The fallback model
 

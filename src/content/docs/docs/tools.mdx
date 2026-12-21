@@ -92,8 +92,8 @@ its words before its meaning is embedded.
 
 The models run on your computer, and the notes never leave it. Under **Advanced**, the card can
 name a provider's embedding model instead (`BAZILION_MEMORY_EMBEDDINGS`, as `provider:model`):
-OpenAI or Mistral with the key saved for them, or Ollama, LM Studio or llama.cpp at their
-addresses. The notes are then sent to it to be embedded. Another embedding model embeds every
+OpenAI or Mistral with the key saved for them, or Ollama, LM Studio, llama.cpp or multi-gufo at
+their addresses. The notes are then sent to it to be embedded. Another embedding model embeds every
 note again; until it has, and while a provider does not answer, notes are found by their words.
 
 Each hit says the line it was found on, with the lines around it from the note's text (never its
@@ -438,12 +438,14 @@ off until you pick a model with `BAZILION_IMAGE_MODEL`: under **Images** on **Se
 | `openai:gpt-image-2` | `OPENAI_API_KEY`; billed per image by OpenAI |
 | `openrouter:google/gemini-3.1-flash-image` | `OPENROUTER_API_KEY`; billed by OpenRouter |
 | `openrouter:openai/gpt-image-2` | `OPENROUTER_API_KEY`; billed by OpenRouter |
+| `multi-gufo:<model>` | A picture model your [multi-gufo](/docs/configuration/#multi-gufo) server lists; runs on your own hardware |
 
 The Agent can give pictures to start from (`references`): files in the workspace or its uploads,
 for an edit, a variation or a style. With `background: true` the call answers at once and the
 Agent is woken to show the picture when it is ready.
 
-At most four calls per turn, each waiting up to 180 seconds. Nothing is retried, and a call that
+At most four calls per turn, each waiting up to 180 seconds (a multi-gufo model as long as it
+takes to load and draw). Nothing is retried, and a call that
 failed after the request was sent may still have been billed. Set spending limits in the
 provider's own account.
 
@@ -460,8 +462,10 @@ and **Music and sound** cards) or with `bazilion config set`:
 | `BAZILION_VIDEO_MODEL` | `xai:grok-imagine-video-1.5` | `XAI_API_KEY`; 1 to 15 seconds |
 | | `google:gemini-omni-1.2-flash` | `GEMINI_API_KEY`; 3 to 15 seconds, landscape or portrait |
 | | `minimax:MiniMax-H3` | `MINIMAX_API_KEY`; 4 to 15 seconds |
+| | `multi-gufo:<model>` | A video model your [multi-gufo](/docs/configuration/#multi-gufo) server lists; on your own hardware |
 | `BAZILION_AUDIO_MODEL` | `elevenlabs:music_v2_5` | `ELEVENLABS_API_KEY`; music and sound effects |
 | | `google:lyria-3.5` | `GEMINI_API_KEY`; music, with its lyrics |
+| | `multi-gufo:<model>` | A music model your multi-gufo server lists; music, and sound effects where the model makes them |
 
 A video always runs in the background: the Agent is woken in the same conversation when it is
 saved, or with the provider's reason. Music and sound wait, or run in the background. Bazilion
@@ -486,6 +490,7 @@ voices with a sample, or with `bazilion config set BAZILION_SPEECH_MODEL …` an
 | `google:gemini-3.8-flash-tts` | `GEMINI_API_KEY` (WAV: Telegram shows it as a file) |
 | `xai:tts` | `XAI_API_KEY` |
 | `minimax:speech-2.8-hd` | `MINIMAX_API_KEY` |
+| `multi-gufo:<model>` | A speech model your [multi-gufo](/docs/configuration/#multi-gufo) server lists with its voices (WAV) |
 
 A **Transcription** model turns speech into words: voice notes and audio you send (before the
 turn), dictation with the microphone beside the paperclip (on `https://` or this computer), and
@@ -493,7 +498,8 @@ turn), dictation with the microphone beside the paperclip (on `https://` or this
 `BAZILION_TRANSCRIPTION_MODEL` is `openai:gpt-transcribe`, `google:gemini-3.5-transcribe`,
 `xai:grok-voice-transcribe-2.0`, `groq:whisper-large-v3-turbo`,
 `mistral:voxtral-mini-transcribe-3` or `elevenlabs:scribe_v3`, each on its provider's key and up
-to the largest file it takes.
+to the largest file it takes, or `multi-gufo:<model>` for a transcription model your
+[multi-gufo](/docs/configuration/#multi-gufo) server lists.
 
 ## Files in and out
 
