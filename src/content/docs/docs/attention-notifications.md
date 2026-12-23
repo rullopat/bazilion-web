@@ -23,8 +23,17 @@ A turn nobody was watching can fail where you would not see it: a follow-up sent
 terminal or Telegram, or a turn an Agent ran for new mail. Attention lists them as one item per
 Agent and cause, so an expired key or a rate limit is one line however many turns it stopped,
 with what the provider said. **Acknowledge** sets it aside; a later failure of the same cause opens
-it again. Retrying or removing the failed follow-ups takes them off. Turns for new mail are kept in
-the daemon's memory, so a restart forgets them.
+it again. Once what failed is set right (another model, a key, a server back up), **Try again**
+(**Try all 3 again** for an item of several) gives a failed follow-up its place in the queue again,
+with its text and attachments, and the messages a turn for new mail was given back to their
+Agent; `bazilion attention retry <key>` does the same. Trying again or removing the failed
+follow-ups takes them off. Turns for new mail are kept in the daemon's memory, so a restart
+forgets them; their messages stay failed in the Mailbox, where **Try again** still works. A turn
+for an update (a job that ended, a picture that is ready) keeps nothing to give again, so its item
+has no **Try again**.
+
+A failed schedule run has **Try again** too, which runs the schedule once more now, in the
+conversation it ran in; a queue paused by a restart has **Resume queue**.
 
 They can be sent to Telegram like the other kinds: tick **Failed background turns**. A choice of
 kinds saved before 0.56.0 does not include them.

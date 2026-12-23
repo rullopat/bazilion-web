@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.99.0 bundles Pi 1.11.0,
+worker processes and the long-lived browser and MCP connections. Version 0.99.1 bundles Pi 1.11.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -202,7 +202,11 @@ Each message says where it is: **waiting** until a turn takes it, **being worked
 was asked, **failed** with the reason, **withdrawn** by its sender, or **stopped** by you. The
 daemon keeps it, so a restart keeps it too, and a message being worked on when Bazilion stopped
 is waiting again at the next start. When the turn working on a request fails, its sender is told
-why, in the conversation it asked from. `wait_for_reply` returns as soon as something changes for
+why, in the conversation it asked from, and that you can try it again. **Try again** on the
+failure in the conversation the request opened, on the failed message in the Mailbox, or on its
+item in Attention (`bazilion inbox retry <message-id>`) gives it to its recipient once more, in
+that same conversation; choose another model for the Agent first if its model is what failed. A
+message in an exchange you stopped is not tried again. `wait_for_reply` returns as soon as something changes for
 the messages it waits on, and waits as long as the turn lasts (or `timeout_ms`).
 `withdraw_message` takes one back: one still waiting is never delivered, and a turn started for
 it is stopped. The Mailbox, `bazilion inbox list` and `bazilion inbox show` show the states and
@@ -230,8 +234,9 @@ bazilion schedule add <agent> --cron '0 9 * * 1-5' --message 'Summarise yesterda
 bazilion schedule history <schedule-id>
 ```
 
-Each occurrence runs at most once. A busy Agent leaves it pending, and nothing is retried; a
-failure shows in Attention and in the schedule's history. A minute missed while the daemon was down
+Each occurrence runs at most once. A busy Agent leaves it pending, and nothing is retried by
+itself; a failure shows in Attention, where **Try again** runs it once more now in its
+conversation, and in the schedule's history. A minute missed while the daemon was down
 is not caught up. The end of a run notifies your devices unless the schedule is quiet
 (`bazilion schedule notify <schedule-id> off`, or **Stop notifying me** in its menu under
 **Schedules**; [notifications](/docs/private-access/#notifications)).
