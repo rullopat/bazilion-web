@@ -1,11 +1,62 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.0 bundles Pi 1.11.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.1 bundles Pi 1.11.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.1
+
+Published **2026-12-23**. A fix to the tenth release candidate for 1.0: what failed can be tried
+again. A request between Agents whose turn failed is tried again from its conversation, the
+Mailbox or Attention, and so are a failed follow-up and a schedule's failed run. The embedded Pi
+engine stays at 1.11.0 and the database schema at 19. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.1`. The schema is the same as 0.99.0's, so 0.99.0 opens a home
+0.99.1 has run.
+
+### Added
+
+- **Try again on Attention items.** A failed follow-up goes back in its queue with its text and
+  attachments, the messages a failed turn for new mail was given wait for their Agent again, and
+  a schedule's failed run runs once more now, in its conversation. An item of several failures of
+  one cause tries them all again (**Try all 3 again**). A queue paused by a restart has **Resume
+  queue**. From the CLI: `bazilion attention retry <key>`. See
+  [Attention](/docs/attention-notifications/).
+- **`bazilion inbox retry <message-id>`**, and **Try again** on a failed message in the Mailbox.
+
+### Fixed
+
+- **A request between Agents whose turn failed could not be recovered.** The failure in the
+  conversation the request opened told you to send your message again, but you had not sent one.
+  It now offers **Try again**: the request waits again as if it had just come, and its recipient
+  takes it in that same conversation, where the steps of the failed turn are. If its model is
+  what failed, choose another model for the Agent first. See the
+  [Mailbox](/docs/concepts/#mailbox).
+- The sender of a request that failed is no longer told to send it again itself: it tells you
+  what failed, and the answer comes to it where it asked once you try it again. Bazilion's word
+  that it failed is taken back with the retry while the sender has not read it.
+- On a connection for answers only, Bazilion's word that a turn failed counted as the
+  recipient's one answer, so the real answer was refused after a retry. It no longer counts.
+
+### Limits
+
+- A turn for an update (a job that ended, a picture that is ready) keeps nothing to give again,
+  and a message in an exchange you stopped is not tried again: their items have no **Try again**.
+- A failed turn for new mail is listed in Attention until Bazilion restarts; the message stays
+  failed in the Mailbox, where **Try again** still works.
 
 ## Bazilion 0.99.0
 
@@ -405,39 +456,3 @@ a home 0.97.2 has run.
 - A follow-up queued in the web chat or the CLI still has nobody to approve: a command or tool
   that needs approval is refused there, and the Agent says so.
 - Always for an MCP tool is for every Agent: the setting is the server's, not one Agent's.
-
-## Bazilion 0.97.1
-
-Published **2026-12-18**. One fix to the eighth release candidate for 1.0: Agents write skills on
-their own for work that comes back, instead of almost only when asked. The embedded Pi engine
-stays at 1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.1`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.0 open
-a home 0.97.1 has run.
-
-### Fixed
-
-- **Agents almost never wrote a skill unless asked.** Their instructions allowed one only after
-  trying more than one way, and when they expected to need it again, which one conversation
-  rarely shows. Now an Agent takes it that work comes back unless it is plainly a one-off, and
-  before it replies it writes down what it had to work out: where things are, which commands
-  work, what counts, the calls it made. It writes one too when you ask for the same kind of task
-  again, and rewrites one when you correct how it did it; the conversation shows **Wrote the
-  skill**.
-
-### Limits
-
-- A conversation begun before the update goes on. With Claude and GPT models it keeps its old
-  start, followed by the new one, until it is compacted.
-- Told "every Monday I need…", an Agent sometimes adds a weekly schedule without asking, as
-  0.97.0 did too; it shows under the Agent's schedules, where you can remove it.

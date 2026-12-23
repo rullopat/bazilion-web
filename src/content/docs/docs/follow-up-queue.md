@@ -50,7 +50,10 @@ message that fails, is cancelled or is removed gets a short reply in the topic.
 ## Restarts and limits
 
 - A follow-up that was running when the daemon stopped is marked failed and not run again, and the
-  Agent's queue is paused; **Attention** shows it until you resume.
+  Agent's queue is paused; **Attention** shows it until you resume (**Resume queue** on its item).
+- A follow-up that fails for any other reason (a refused key, a rate limit) is a failed turn in
+  **Attention**, where **Try again** puts it back in the queue with its text and attachments
+  (`bazilion attention retry <key>`).
 - Restoring a backup behaves like a restart at the moment the backup was taken: follow-ups still
   waiting in the backup run again, even if they already ran after the backup was made.
 - Up to 20 waiting or running follow-ups per Agent, 64 KiB of text and 16 attachments (25 MiB) each,

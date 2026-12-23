@@ -96,10 +96,13 @@ bazilion attention summary
 bazilion attention list
 bazilion attention acknowledge <key>
 bazilion attention acknowledge-all          # asks first; --yes to skip
+bazilion attention retry <key>              # try again what failed (list --json: retry)
 ```
 
 Acknowledging a failure, or Agents that went round in circles, records that you saw it; it repairs nothing. A failed
-background turn opens again when another fails for the same cause. Questions,
+background turn opens again when another fails for the same cause. **Try again** on a failed
+follow-up, turn for new mail or schedule run gives it once more, once what failed is set right
+([Attention notifications](/docs/attention-notifications/#failed-background-turns)). Questions,
 commands and paused queues leave the list when you act on them; a question or a command
 also leaves it when it stops waiting, or when the daemon restarts. Attention items can also go to Telegram; see
 [Attention notifications](/docs/attention-notifications/).
