@@ -12,12 +12,12 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.98.2 bundles Pi 1.11.0,
+worker processes and the long-lived browser and MCP connections. Version 0.99.0 bundles Pi 1.11.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
 
-An **Agent template** is what Agents are made from: `SOUL.md` (who the Agent is and how it works), `IDENTITY.md`,
+An **Agent template** is what Agents are made from: `SOUL.md` (who the Agent is), `ROLE.md` (what it does and the rules it keeps), `IDENTITY.md`,
 an optional first-run `BOOTSTRAP.md`, a default model, a fallback model, a reasoning level, a skills
 mode (`all` attaches every imported skill, `selected` a chosen list) and repeating schedules, which
 each Agent spawned from it starts with as its own. An Agent takes the template's `IDENTITY.md`
@@ -34,7 +34,7 @@ never copied.
 
 An **Agent** is spawned from an Agent template into one Team. Its documents and conversations live in
 `~/.bazilion/agents/<id>/`: it edits its own documents with the `home_*` tools (`home_edit`
-changes one passage, so a rule you give it goes under **How you work** in its `SOUL.md`), and
+changes one passage, so a rule you give it goes under **How you work** in its `ROLE.md`), and
 `BOOTSTRAP.md` stays until the Agent calls `bootstrap_done`. The first-run questions are asked
 only in a conversation you start: a teammate's message or a schedule gets the work done first.
 You can change an Agent's model, reasoning level and skills after spawning, move it to another
@@ -42,16 +42,20 @@ Team, archive it or delete it.
 
 When you add an Agent whose template has a `BOOTSTRAP.md`, its first conversation asks its name
 and look and about you. Tell it what it is for in a conversation and ask it to keep that in its
-`SOUL.md`, or write it there yourself: **Soul and identity** in its side panel opens its
-`SOUL.md` and `IDENTITY.md` to read and edit (`bazilion agent file show|set|edit`). The Agent
+`ROLE.md`, or write it there yourself: **Soul and identity** in its side panel opens its
+`SOUL.md`, `ROLE.md` and `IDENTITY.md` to read and edit (`bazilion agent file show|set|edit`). The Agent
 reads them at the start of every turn and changes them as it learns, so a save is refused when
 it changed the file since you opened it, and you can load its version. Names are unique within
 a Team, whatever their case. An Agent that gave itself another name in its `IDENTITY.md` shows it next
 to its own, teammates reach it by either, and the Agent tab offers to make it its name.
 
+The Agents that may message an Agent read its card before asking it for something (`agent_card`,
+`bazilion agent card <agent>`): its `IDENTITY.md` and `ROLE.md` for a teammate, the role at the
+top of `ROLE.md` alone for an Agent of another Team. Nobody but the Agent reads its `SOUL.md`.
+
 An Agent can also add Agents to its own Team when you ask it to, with the `agent_create` tool: it
 names them, says what each is for and gives each an emoji, a creature and a vibe, and they start
-knowing their role and who made them, with that look in their `IDENTITY.md`, without the
+knowing their role and who made them in their `ROLE.md`, with that look in their `IDENTITY.md`, without the
 first-run questions. In a restricted Team each is connected with its creator both
 ways. Agents never add teammates on their own, from a schedule or from a teammate's message.
 
@@ -177,23 +181,41 @@ and edit the notes, and say what folders hold, under **Team** in the side panel 
 
 ## Mailbox
 
-Agents message each other with `send_message`, `read_inbox` and `wait_for_reply`. Every turn
+Agents message each other with `send_message`, `read_inbox`, `wait_for_reply` and
+`withdraw_message`. Every turn
 tells an Agent its teammates' names and ids, and which of them [Team Policy](#team-policy) lets
 it message, so it can write to a teammate by name; you never pass ids around. An idle Agent
-with unread mail wakes up and gets one turn with those messages, in its current conversation.
+with mail waiting wakes up and gets one turn with those messages. A request opens a conversation
+of its own on the Agent that gets it, titled after its sender and its first line ("From Ada: …"),
+where the rest of that exchange goes; the conversation you have open stays the active one. A
+reply is read in the conversation its question was sent from.
 A message that asks for no reply (`reply: false`), such as something you asked to be passed on,
 wakes the teammate, which reads it and is told not to answer; an answer sent anyway starts no turn.
 A quiet message (`wake: false`), for something that can wait, starts no turn: the recipient's next
-turn, whatever starts it, is given it in full. `wait_for_reply` can wait for the replies to
-several messages at once. It must answer a new message. A reply is not answered back: the Agent tells you what it brought
+turn, whatever starts it, is given it in full, and is never told to answer it. A message can
+carry files: the recipient gets copies in its own `uploads/messages/<message-id>/`, also across
+Teams. It must answer a new message. A reply is not answered back: the Agent tells you what it brought
 back and delivers the files it names, so they show in [Files](/docs/results/).
+
+Each message says where it is: **waiting** until a turn takes it, **being worked on**, then
+**answered** once its recipient replied, **read** when the turn ended without an answer or none
+was asked, **failed** with the reason, **withdrawn** by its sender, or **stopped** by you. The
+daemon keeps it, so a restart keeps it too, and a message being worked on when Bazilion stopped
+is waiting again at the next start. When the turn working on a request fails, its sender is told
+why, in the conversation it asked from. `wait_for_reply` returns as soon as something changes for
+the messages it waits on, and waits as long as the turn lasts (or `timeout_ms`).
+`withdraw_message` takes one back: one still waiting is never delivered, and a turn started for
+it is stopped. The Mailbox, `bazilion inbox list` and `bazilion inbox show` show the states and
+files.
 
 Messages form exchanges: the first, sent in a turn someone started, opens one, and every message
 sent in a turn that messages woke continues it. An exchange has no length limit. A woken Agent
 reads the exchange so far and ends it when it no longer moves the first request forward. A
 message its sender already sent the same Agent in the exchange is not delivered: the Agents are
-going round in circles, so the sender tells you where the work stands, and Attention says so.
-While an exchange goes on, **Connections** shows it under **Going on now**, with **Stop**
+going round in circles, so the sender is told to say where the work stands, Attention says so,
+and the exchange goes on.
+While an exchange goes on, **Connections** shows it under **Going on now**, with each message
+still open in it and **Stop**
 (`bazilion team exchange list <team>`, `bazilion team exchange stop <exchange>`); stopped exchanges are in
 `bazilion inbox stopped <agent>`. From outside the loop: `bazilion send`, `bazilion inbox` and
 **Mailbox** in the Agent's side panel.
@@ -254,7 +276,7 @@ when nobody can answer. The tools and the system prompt stay the same from turn 
 message says when it was sent (`[Sent Fri 2026-12-04 14:05]`), so the model provider can reuse its
 cache of the conversation. With Claude and Kimi K3, the turns you start ask it to keep that cache
 for an hour instead of five minutes. The prompt is Bazilion's own from its first word: what an
-Agent is, its `SOUL.md`, what is filled in of its `IDENTITY.md`, then its skills, its Team and what
+Agent is, its `ROLE.md`, its `SOUL.md`, what is filled in of its `IDENTITY.md`, then its skills, its Team and what
 is written about you. It names the computer's folders from `~`, never by your account. Most browser and MCP tools come when a conversation first needs them. See
 [Tools & integrations](/docs/tools/).
 

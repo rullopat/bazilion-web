@@ -37,8 +37,9 @@ a Team resource, not a per-Agent transcript.
 ### A mailbox and a scheduler
 
 Agents coordinate through messages (`send_message`, `read_inbox`, `wait_for_reply`), not only live
-chat. An idle Agent with unread mail wakes up, and schedules wake an Agent to do
-recurring work.
+chat. An idle Agent with mail waiting wakes up and works on each request in a conversation of its
+own; every request says whether it is waiting, being worked on, answered or failed. Schedules
+wake an Agent to do recurring work.
 
 ## Architecture differences
 

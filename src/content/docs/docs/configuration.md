@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.98.2 bundles Pi 1.11.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.99.0 bundles Pi 1.11.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -297,7 +297,7 @@ daemon refuses too. See [Upgrade](/docs/getting-started/#upgrade) and
   bazilion.db                 # every record, settings, encrypted secrets, tokens, saved results
   auth.json                   # bootstrap token; the CLI's remote target after `bazilion login`
   daemon.pid                  # PID of the running daemon
-  agents/<id>/                # SOUL.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
+  agents/<id>/                # SOUL.md ROLE.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
   teams/<slug>/               # Team workspace (a directory, or a symlink to a project)
   memory/<team>/              # a Team's memory notes
   memory/.index.sqlite        # the search index of every Team's notes

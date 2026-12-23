@@ -142,7 +142,7 @@ one. The button at the top right of a conversation or of a Team's page shows or 
 panel stays as you left it when you open another Agent or Team.
 
 - **Agent**: model and reasoning, saved as soon as you pick them, with **Undo**; the Team the
-  Agent belongs to; rename, archive and delete; and the ways into its `SOUL.md` and
+  Agent belongs to; rename, archive and delete; and the ways into its `SOUL.md`, `ROLE.md` and
   `IDENTITY.md` (**Soul and identity**), schedules, mailbox, skills, Telegram topic and managed
   browser. The model is chosen by name, under its
   provider, with how much it reads and whether it sees images.
@@ -152,8 +152,9 @@ panel stays as you left it when you open another Agent or Team.
   settings (the workspace folder and its commands in Docker, Telegram topic names, **Save as a
   Team template**), and the Team folder behind **Show the folder**. A new Team's notes start
   empty: its Agents are told About you, and add what holds in that Team only.
-- **Connections**: the exchanges between its Agents going on now, each with how many messages,
-  what it used and **Stop**; whether everyone can message everyone or only along connections,
+- **Connections**: the exchanges between its Agents going on now, each with the messages still
+  open in it (a request waiting or being worked on, an answer waiting), how many messages, what
+  it used and **Stop**; whether everyone can message everyone or only along connections,
   who may message whom, and the latest messages between its Agents
   ([mailbox](/docs/concepts/#mailbox)).
 - **Changes**: the files the Team's workspace changed since a commit, with the Agent that wrote
@@ -355,7 +356,8 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   link to a project folder.
 - **Agent templates** (`/templates/agents`): what a new Agent starts with. A template's page has a
   **Settings** card (name, default model, skills at spawn) and a **Files** card for `SOUL.md`
-  (who the Agent is and how it works), `IDENTITY.md` and `BOOTSTRAP.md`, written in the
+  (who the Agent is), `ROLE.md` (what it does and the rules it keeps), `IDENTITY.md` and
+  `BOOTSTRAP.md`, written in the
   [Markdown editor](#writing-markdown), each card saved with one **Save**.
   Edits affect future spawns only.
 - **Team templates** (`/templates/teams`): rosters, one Agent per slot from an Agent template, and

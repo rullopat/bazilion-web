@@ -1,11 +1,85 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.98.2 bundles Pi 1.11.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.0 bundles Pi 1.11.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.0
+
+Published **2026-12-23**. The tenth release candidate for 1.0: Agents' requests to each other are
+tracked from start to end, and an Agent's role moves into a file of its own that its teammates
+read as its card. Both change commands and files that 1.0 keeps, so they come before it. The
+embedded Pi engine stays at 1.11.0; the database schema goes from 18 to 19. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.0`. The schema changes: once 0.99.0 has run a home, 0.94.0 to
+0.98.2 refuse to open it and leave it untouched; to go back, put back the copy of the database
+the upgrade keeps in `upgrades/` ([upgrading](/docs/getting-started/#upgrade)).
+
+### Added
+
+- **Requests between Agents have a state:** waiting, being worked on, answered, read, failed (with
+  the reason), withdrawn or stopped, kept across a restart. The Mailbox, `bazilion inbox list`
+  and `inbox show` show it. When the turn working on a request fails, its sender is told why,
+  where it asked; a request being worked on when Bazilion stopped is waiting again at the next
+  start. See the [Mailbox](/docs/concepts/#mailbox).
+- **A request opens a conversation of its own** on the Agent that gets it, titled after its sender
+  and its first line ("From Ada: …"), where the rest of that exchange goes. The conversation you
+  have open stays the active one; the menu marks the ones a request opened.
+- **`withdraw_message`** takes back a message: one still waiting is never delivered, and a turn
+  started for it is stopped. **`send_message` takes files**, also across Teams: the recipient
+  gets copies in `uploads/messages/<message-id>/`.
+- **Going on now** and `bazilion team exchange list` show each message still open in an exchange.
+- **An Agent's role in `ROLE.md`, and its card.** What an Agent does and the rules it keeps are
+  in `ROLE.md`, beside `SOUL.md` (who it is) and `IDENTITY.md` (its name and look). `agent_card`
+  and `bazilion agent card` show a teammate `IDENTITY.md` and `ROLE.md`, another Team the role
+  alone, and nobody `SOUL.md`. **Soul and identity** has a ROLE.md tab, and templates have one.
+
+### Changed
+
+- **`wait_for_reply`** returns as soon as something changes and waits as long as the turn lasts,
+  or for `timeout_ms`; the fixed 30 seconds are gone. **`send_message`** says whether the
+  recipient reads the message now or is busy.
+- A role given when an Agent is added, and a rule you give it, go to `ROLE.md`. The built-in
+  `SOUL.md`'s **Vibe** section is now **Voice**.
+- A message an Agent repeats in an exchange is refused and its sender told, as before; the
+  exchange goes on, where the guide said it stopped.
+
+### Fixed
+
+- A schedule you add runs in the conversation that was active when you added it, as the guide
+  says; before, it ran in whichever one was active when it fired.
+- A message's sender is the Agent of the turn that sent it, and the files it lists and the notice
+  that a request failed are the daemon's to write. A quiet message is never told it must be
+  answered, a `reply_to` that names no message is refused, and `bazilion inbox stopped` lists
+  the 50 its help names.
+
+### Upgrading
+
+At the first start every message gets the state its record shows (waiting when unread, answered
+when replied to, stopped when you stopped its exchange, read otherwise), and every conversation
+from before stays one with you. Each Agent and template moves its role and its **How you work**
+rules from `SOUL.md` into `ROLE.md`; each `SOUL.md` as it was is kept in
+`upgrades/role-files-<time>/`.
+
+### Limits
+
+- Withdrawal stops only a turn started for the message; a message taken into a turn about
+  something else stays with that turn.
+- The files sent are copies made when the message is sent, and a request worked on again after a
+  restart starts over.
 
 ## Bazilion 0.98.2
 
@@ -367,62 +441,3 @@ a home 0.97.1 has run.
   start, followed by the new one, until it is compacted.
 - Told "every Monday I need…", an Agent sometimes adds a weekly schedule without asking, as
   0.97.0 did too; it shows under the Agent's schedules, where you can remove it.
-
-## Bazilion 0.97.0
-
-Published **2026-12-17**. The eighth release candidate for 1.0: with Claude and Kimi K3, a
-conversation stays cached for an hour while you may still answer, and nothing an Agent is told
-names your account on the computer. The embedded Pi engine stays at 1.10.0 and the database
-schema at 18. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.0`. The schema is the same as 0.94.0's, so 0.94.0 to 0.96.0 open
-a home 0.97.0 has run. On Windows, see
-[install on Windows](/docs/getting-started/#install-on-windows-beta).
-
-### Changed
-
-- **Conversations stay cached for an hour.** Every reply sends the model the whole conversation,
-  and what the provider still has of it costs a fraction. Claude, used with an API key, forgot it
-  five minutes after each use, so an answer you took ten minutes to write paid for the whole
-  conversation again. Bazilion now asks for an hour in the turns you start, and in other turns
-  that come within an hour of the model's last answer, with Claude through Anthropic, Amazon
-  Bedrock, OpenRouter, the Vercel and Cloudflare gateways or Radius, and with Kimi K3 through
-  Moonshot AI. The hour costs more to write, which for Claude the first answer after such a pause
-  pays back; a schedule that runs every few hours stays at five minutes.
-- **Providers are told which conversation a request belongs to** where they ask for it: Moonshot
-  AI, Kimi Coding, Together AI, Cerebras and the Vercel gateway. That helps them find what they
-  keep of it. Other providers, and the ChatGPT sign-in, decide by themselves how long they keep a
-  conversation.
-- **No account name in what Agents are told.** The folders in an Agent's instructions were whole
-  paths, such as `/home/you/.bazilion/teams/shop`, sent to the provider with every request; now
-  they start with `~`. The file tools, files named in a reply, Changes and the check for dangerous
-  commands, with the rules you saved for it, read such a path as the whole one. What a command
-  prints, and where a file was saved, can still be a whole path.
-- **`/context` counts everything a message sends**, each part once: every tool with its
-  description, and the project's `AGENTS.md`.
-
-### Fixed
-
-- Holding the timeline's handle at the end of a conversation while a reply is written could
-  leave you a little above the end, no longer following the reply.
-- With the Vercel AI Gateway's optional address set as Setup shows it, every request failed.
-- A file in a folder whose name starts with a dot, named in a reply, is shown as a file there.
-
-### Limits
-
-- A conversation begun before the update goes on. With Claude and GPT models it keeps its old
-  start, followed by the new one: about 11,500 characters more per request until it is compacted.
-  To have the new start sooner, send it a message and then type `/compact`, or start a new
-  conversation.
-- The hour was checked against stand-ins that answer as the providers document, not against the
-  providers themselves. In [Developer tools](/docs/developer-tools/), a request to Claude after a
-  pause shows the conversation read from the cache.
