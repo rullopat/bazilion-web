@@ -15,7 +15,7 @@ Telegram. One daemon on your machine owns all state in `~/.bazilion`.
 It is not a hosted platform: it is a daemon, a CLI and a web UI you run yourself, under the MIT
 license.
 
-**Bazilion 0.98.2**, the ninth release candidate for 1.0 with its fixes, runs on Linux, macOS and, in beta,
+**Bazilion 0.99.0**, the tenth release candidate for 1.0, runs on Linux, macOS and, in beta,
 Windows. It installs with one line and nothing installed first, and on a Mac opens like any app,
 signed in: see [getting started](/docs/getting-started/#install-on-a-mac). It bundles
 Pi 1.11.0 and runs on Node.js `^26.12.1`, which the installer brings. It asks where your Agents
@@ -71,8 +71,8 @@ in beta; the Docker sandbox is tested on Linux only.
 
 <CardGrid stagger>
   <Card title="Templates become Agents" icon="seti:config">
-    An Agent template holds SOUL.md (who the Agent is and how it works), IDENTITY.md, a
-    default model and skills. Spawning one creates an Agent with its own documents and conversations.
+    An Agent template holds SOUL.md (who the Agent is), ROLE.md (what it does and the rules it
+    keeps), IDENTITY.md, a default model and skills. Spawning one creates an Agent with its own documents and conversations.
   </Card>
   <Card title="Pi runs the agent loop" icon="settings">
     Pi owns the turn loop, provider calls, compaction and the JSONL transcript. Bazilion adds
@@ -89,7 +89,8 @@ in beta; the Docker sandbox is tested on Linux only.
   </Card>
   <Card title="A mailbox between them" icon="email">
     Agents message each other with `send_message`, `read_inbox` and `wait_for_reply`; an idle
-    Agent with unread mail wakes up.
+    Agent with mail waiting wakes up, each request in a conversation of its own, and every
+    message says where it is.
   </Card>
   <Card title="Shared memory, indexed" icon="magnifier">
     Each Team keeps Markdown notes in Bazilion's home, searched with qmd by meaning, so decisions

@@ -45,7 +45,7 @@ const asks = [
 const steps = [
   {
     title: 'Describe an Agent once',
-    body: 'An Agent template describes an Agent: who it is and how it works, in its SOUL.md and IDENTITY.md, with a default model and its skills.',
+    body: 'An Agent template describes an Agent: who it is, what it does and the rules it keeps, in its SOUL.md, ROLE.md and IDENTITY.md, with a default model and its skills.',
   },
   {
     title: 'Put Agents in a Team',
@@ -86,7 +86,7 @@ const features = [
   },
   {
     title: 'Agents that message each other',
-    body: 'Each Agent has an inbox. One that gets mail wakes up, works as long as the job needs, and stops when it goes round in circles. You decide who may message whom.',
+    body: 'Each Agent has an inbox. One that gets a request wakes up and works on it in a conversation of its own, as long as the job needs, and you see where every request is. You decide who may message whom.',
     tells: ['send_message', 'wait_for_reply'],
   },
   {
@@ -148,7 +148,7 @@ const features = [
                   <label class="term__tab" for="hero-curl">curl</label>
                   <label class="term__tab" for="hero-npm">npm</label>
                 </div>
-                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.98.2: what's new">v0.98.2</a>
+                <a class="hero__release" href="/docs/whats-new/" aria-label="Bazilion 0.99.0: what's new">v0.99.0</a>
               </div>
               <div class="cmd term__panel term__panel--curl">
                 <code class="cmd__text"><span class="cmd__prompt" aria-hidden="true">$ </span>curl -fsSL https://bazilion.com/install.sh | bash</code>
@@ -332,6 +332,7 @@ const features = [
               <div class="sheet">
                 <span class="sheet__name">profiles/researcher</span>
                 <span>SOUL.md</span>
+                <span>ROLE.md</span>
                 <span>IDENTITY.md</span>
                 <span class="sheet__meta">a default model and skills</span>
               </div>

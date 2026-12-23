@@ -245,7 +245,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.98.2` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.99.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -289,6 +289,15 @@ that should not be told About you has a switch for that.
 whole home (`memory/.index.sqlite`), made again from the notes. Until the model is there, notes
 are found by their words; **Setup → Tools → Memory search** changes how
 ([memory search](/docs/tools/#memory-search)).
+
+0.99.0 moved what an Agent does out of `SOUL.md` into `ROLE.md`, which its teammates read as its
+card. At its first start the daemon moves, for each Agent and template, the role at the top of
+`SOUL.md` (**Your role**) and each **How you work** section into `ROLE.md`; the rest stays,
+lessons and tool notes included, and a `SOUL.md` that is still the built-in one becomes today's.
+Each `SOUL.md` as it was is kept in `upgrades/role-files-<time>/`; one that is a link is left as
+it is until the link is replaced with the file. The same start gives every message between
+Agents the state its record shows ([Mailbox](/docs/concepts/#mailbox)), and every conversation
+from before stays one with you.
 
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop
