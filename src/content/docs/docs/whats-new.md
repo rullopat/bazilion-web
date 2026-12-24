@@ -1,11 +1,52 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.1 bundles Pi 1.11.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.2 bundles Pi 1.11.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.2
+
+Published **2026-12-24**. A fix to the tenth release candidate for 1.0: a conversation can no
+longer fill its window with the tools `tool_search` loads and stay full after it is compacted.
+The embedded Pi engine stays at 1.11.0 and the database schema at 19. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.2).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.2`. The schema is the same as 0.99.0's, so 0.99.0 and 0.99.1
+open a home 0.99.2 has run.
+
+### Fixed
+
+- **A conversation stuck at its full window.** Every reply was cut at once, so each tool call
+  failed with "the response hit the output token limit", and the context meter stayed above the
+  window after compacting. A connection's tool can have a schema that shares many definitions,
+  which OpenAI writes out in full for its models, so one search could add several hundred
+  thousand tokens. And a tool a search loaded stayed for the rest of the conversation, where
+  compacting could not make room again.
+- **A search loads only the tools that fit** in what the conversation has left before it is
+  compacted, in the order it ranks them, and names the others with their size, for a `codemode`
+  script to call. See [tools found when needed](/docs/tools/#tools-found-when-needed).
+- **A compaction takes away the tools the searches before it loaded**, which frees their room;
+  the Agent searches again for a tool it still needs. Browser tools stay once the browser has
+  been used, as before.
+- A conversation already stuck this way no longer declares those tools at its next message, and
+  goes on.
+
+### Limits
+
+- A tool's size is estimated before it is loaded, and the estimate leans high, so on some
+  providers a search can leave out a tool that would have fitted. A script still calls it.
 
 ## Bazilion 0.99.1
 
@@ -412,47 +453,3 @@ a home 0.97.3 has run.
   memory of the model in use: one its server has not loaded still needs a window set by hand.
 - The CLI answers approvals only in its own `agent chat`: a follow-up queued from the CLI waits for
   an answer in the web chat, in Attention or on Telegram.
-
-## Bazilion 0.97.2
-
-Published **2026-12-19**. Fixes to the eighth release candidate for 1.0: an Agent answering a
-Telegram message can get a command or an MCP tool approved in its topic, an MCP tool that asks
-first can be allowed for good with **Always**, and an Agent offers a schedule instead of adding
-one nobody asked for. The embedded Pi engine stays at 1.10.0 and the database schema at 18. See
-the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.2).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.2`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.1 open
-a home 0.97.2 has run.
-
-### Added
-
-- **Always allow this tool** for an [MCP tool that asks first](/docs/tools/#tools-that-ask-first):
-  on the card in the chat, `a` in a terminal chat, and **Always allow …** on Telegram. It allows
-  the call, and the tool asks no more, for every Agent, from its next call on, in the same turn
-  too. It is the same as unticking the tool under **Setup → Tools**, where you tick it again to
-  have it ask.
-
-### Fixed
-
-- **An Agent answering a Telegram message could not get anything approved.** A command that needs
-  approval, or an MCP tool that asks first (sending mail, adding an event), was refused at once in
-  such a turn, and the approval never reached the topic. Now it goes to the topic at once, with
-  **Allow once**, **Deny** and **Always**; only you can answer it, as before.
-- **Agents added schedules nobody asked for.** Told "every Monday I need…", an Agent sometimes
-  set a weekly schedule on its own. Now it offers one and sets it once you say yes; asked for
-  one, it sets it.
-
-### Limits
-
-- A follow-up queued in the web chat or the CLI still has nobody to approve: a command or tool
-  that needs approval is refused there, and the Agent says so.
-- Always for an MCP tool is for every Agent: the setting is the server's, not one Agent's.
