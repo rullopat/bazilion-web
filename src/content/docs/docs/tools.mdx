@@ -318,9 +318,12 @@ Tools from Model Context Protocol servers reach every turn as `mcp__<server>__<t
 
 An Agent is not given every MCP tool up front. Its prompt lists each connection with how many
 tools it has, and the Agent loads the tools a task needs with `tool_search`, from their names and
-descriptions; they stay loaded for the rest of the conversation. A [script](#scripts) can call any
-of them, loaded or not. So many connections with many tools no longer fill the model's window
-before the conversation starts.
+descriptions; they stay loaded until the conversation is next compacted, which takes them away to
+free their room, and the Agent searches again for a tool it still needs. A search loads only the
+tools that fit in what the conversation has left before it is compacted: a tool whose schema is
+very large, which some connections have, is named instead, with its size. A [script](#scripts) can
+call any of them, loaded or not. So many connections with many tools no longer fill the model's
+window.
 
 ### Common connections
 
