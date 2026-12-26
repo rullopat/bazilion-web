@@ -1,11 +1,77 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.2 bundles Pi 1.11.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.3 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.3
+
+Published **2026-12-26**. A fix to the tenth release candidate for 1.0: support for multi-gufo
+0.4.1, Pi 1.12.0, and **Try again** for a failed turn for an update. The embedded Pi engine moves
+to 1.12.0; the database schema stays at 19. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.3).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.3`. The schema is the same as 0.99.0's, so 0.99.0 to 0.99.2
+open a home 0.99.3 has run.
+
+### multi-gufo 0.4.1
+
+- **A turn knows the model's context window before the model is loaded.** Bazilion reads it from
+  multi-gufo's model list, which states it for every model, loaded or not. A turn on a model that
+  was not loaded yet, such as a schedule run right after Bazilion started, could fail with
+  "multi-gufo did not say the context window it was started with".
+- **Two sizes of one model are told apart.** Each chat model shows its window where it is chosen:
+  `qwen4-35b` with 524,288 tokens and `qwen4-35b-1m` with 1,048,576. Bazilion never moves a
+  conversation from one to the other; choose the `-1m` model for one you expect to be very long.
+  See [multi-gufo](/docs/configuration/#multi-gufo).
+- **A model's other names can be chosen.** From 0.4.1 a model has its own name, and what it is
+  for (`chat`, `chat-1m`, `image`, `video`) is another name the server gives it. Both are offered,
+  in Chat and in every media chooser, and the other name says which model it is now: `chat`
+  follows the stack's default chat model. A chat model saved as `chat` is no longer shown as
+  "No longer listed by the server", nor offered twice.
+- **Video goes to llama-swap's own `/v1/videos`**, which keeps the video model loaded until the
+  video is downloaded, so another request can no longer unload it mid-render and lose the video.
+  Video needs multi-gufo 0.3.0 or later.
+
+### Pi 1.12.0
+
+- Claude Opus 5.6 and Sonnet 5.6 on Amazon Bedrock (by region), Cloudflare AI Gateway, GitHub
+  Copilot and Radius; Kimi K3.2 Flash on Kimi Coding, OpenRouter and Vercel AI Gateway; Qwen4
+  35B-A3B on the Qwen token plans.
+- An update of `semver` against a slow-down in reading version ranges (GHSA-rfgr-cjwv-66j6), and
+  a bash command that ended at once is no longer said to have ended "after 0 seconds".
+- **Models Pi no longer lists:** on Amazon Bedrock the ids without a region
+  (`anthropic.claude-fable-5-2`, `anthropic.claude-sonnet-4-5-20250929-v1:0` and others; the
+  `us.`, `eu.` and `global.` ones stay), and a few on Hugging Face, OpenRouter, Vercel AI Gateway
+  and OpenCode. A turn on one of those is refused because its context window is no longer known:
+  choose another model under **Setup → Models**, or set its window there
+  (`bazilion provider window`).
+
+### Fixed
+
+- **A failed turn for an update can be tried again.** A job that ended, a picture or video that
+  is ready, an answer: when the turn that tells the Agent fails, **Try again** in
+  [Attention](/docs/attention-notifications/) or `bazilion attention retry` gives it the same
+  updates once more, in their conversation.
+
+### Limits
+
+- Music and sound from multi-gufo still go straight to the model's server, where a swap to
+  another model can lose the job.
+- A failed turn for an update is kept in the daemon's memory: after a restart its item has no
+  **Try again**.
 
 ## Bazilion 0.99.2
 
@@ -409,47 +475,3 @@ a home 0.97.4 has run.
 
 - The review's size limits stay: 1 MiB of output per Git command, and 64 MiB in 16,384 entries
   for the copy of the Git metadata.
-
-## Bazilion 0.97.3
-
-Published **2026-12-19**. Fixes to the eighth release candidate for 1.0: a follow-up you queue
-waits for your approval instead of refusing what needs it, and a model on llama.cpp, LM Studio or
-Ollama gets its context window from its server, with nothing to set by hand. The embedded Pi
-engine stays at 1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.3).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.3`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.2 open
-a home 0.97.3 has run.
-
-### Fixed
-
-- **A queued follow-up refused everything that needed approval.** A follow-up queued in the web
-  chat or the CLI had nobody to approve, so a command that needs approval, or an MCP tool that
-  asks first, was refused at once. Now it [waits for you](/docs/follow-up-queue/), as in a chat:
-  its card shows in the open conversation without a reload, and it is in Attention, on your
-  devices, and in the Agent's Telegram topic after half a minute. The open conversation also shows
-  the approvals of a turn started on Telegram, and drops a card once it is answered elsewhere or
-  runs out.
-- **A model on a local server needed its context window set by hand.** llama.cpp's model list
-  gives only the context a model was trained with; Bazilion now reads the window each request gets
-  from the server's properties, also on a server that runs several models. LM Studio and Ollama
-  say the window only once the model is loaded, so a turn on a model they have not loaded yet has
-  the server load it first, as the turn's own request would, and reads the window then; **Stop**
-  ends the wait. **Setup → Models** loads nothing: such a model's row says its window comes from
-  the server once a turn loads the model. See [Context windows](/docs/configuration/#context-windows).
-
-### Limits
-
-- A fallback model on a local server is not loaded for its window, so that it does not take the
-  memory of the model in use: one its server has not loaded still needs a window set by hand.
-- The CLI answers approvals only in its own `agent chat`: a follow-up queued from the CLI waits for
-  an answer in the web chat, in Attention or on Telegram.
