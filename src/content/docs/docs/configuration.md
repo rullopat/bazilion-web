@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.99.2 bundles Pi 1.11.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.99.3 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -161,7 +161,7 @@ address: chat, pictures, speech, transcription, video, music, and embeddings. Co
 it up with `multi-gufo pull extended && multi-gufo gen` to have a model of every kind.
 
 Bazilion goes by what its listing says each model makes, never by a model's name. **Chat** offers
-its chat models, the one named or aliased `chat` first. **Images**, **Video**, **Music and
+its chat models, each with its context window, and a new connection starts with `chat`. **Images**, **Video**, **Music and
 sound**, **Speech** and **Transcription** each offer the models it lists for them, as
 `multi-gufo:<model>`, asked when the chooser opens; a speech model is offered when it names its
 voices. Memory search by meaning can use its embedding model (`multi-gufo:embed`). Its settings,
@@ -172,12 +172,28 @@ other models.
 bazilion provider connect multi-gufo
 bazilion provider models multi-gufo
 bazilion config set BAZILION_IMAGE_MODEL multi-gufo:image
+bazilion provider models multi-gufo chat,chat-1m   # both sizes in Chat
 ```
+
+From multi-gufo 0.4.1 each model has its own name (`qwen4-35b`), and what it is for is another
+name the server gives it (`chat`, `image`, `video`). Both can be chosen, and the choosers say
+which is which: a model's own name stays on that model, while `chat` follows whichever model the
+stack makes its default chat model. In the chat-model picker, **Show other names** lists them.
+
+Each chat model with a context of a million tokens is listed twice: the plain name with 524,288
+tokens, and `<name>-1m` with 1,048,576 (`chat` and `chat-1m`). The smaller one fits beside the
+video model, so an Agent can go on chatting while a video renders. Bazilion never moves a
+conversation from one to the other: each name has its own prompt cache and the two are not loaded
+together, so a conversation that moves is read again from its start. Choose the `-1m` model for a
+conversation you expect to be very long; the plain one is compacted near its window like any
+other. A turn reads the window from the listing, so it knows it before the model is loaded.
 
 A model loads when it is first asked, from seconds to a few minutes: a tool says so under its call.
 Bazilion sets no time limit on a multi-gufo request; stopping the turn ends it. What the server
-refuses reaches the Agent in its words. A video job ends if llama-swap swaps its model out for
-another request meanwhile, and sound effects need a music model that makes them.
+refuses reaches the Agent in its words. Video needs multi-gufo 0.3.0 or later: it goes to
+llama-swap's own `/v1/videos`, which keeps the video model loaded until the video is downloaded.
+A music or sound job still ends if llama-swap swaps its model out for another request meanwhile,
+and sound effects need a music model that makes them.
 
 ### The fallback model
 
