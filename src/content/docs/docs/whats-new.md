@@ -1,11 +1,53 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.5 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.6 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.6
+
+Published **2026-12-28**. A fix to the tenth release candidate for 1.0: an Agent's reasoning level
+reaches multi-gufo's models, the menu offers the levels each model has, and a model can be left at
+its own default. The database schema moves to 21; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.6).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.6`.
+
+### Reasoning levels for multi-gufo's models
+
+- **The level reaches the model.** An Agent's reasoning level was never sent to a multi-gufo model,
+  which reasoned as its server does by default. Bazilion now reads from the server which levels
+  each model has and sends the Agent's.
+- **The Reasoning menu** of Agents and templates offers the model's own levels, and says which one
+  is used in place of a saved level the model lacks.
+- **Model's default** (`--reasoning default`), offered for local models, leaves it to the server.
+  With multi-gufo 0.5.0 or later the menu names the level that is.
+- **`max`** is a new level above `xhigh`, for the models that have it. See
+  [reasoning levels](/docs/configuration/#reasoning-levels).
+
+### Upgrading
+
+- Agents, Agent templates and Team templates' places that run on multi-gufo move to **Model's
+  default**, so they reason as they did, also where a level was chosen: it had no effect until now.
+  What runs on other providers keeps its level.
+- An earlier release refuses the upgraded database, which is copied before the upgrade.
+
+### Limits
+
+- LM Studio, Ollama and llama.cpp are still sent no level, and reason as they do by default.
+- On a hosted model, **Model's default** means `medium`.
 
 ## Bazilion 0.99.5
 
@@ -461,38 +503,3 @@ a home 0.98.0 has run.
   check proposed for llama-swap would read.
 - Sound effects need a music model that makes them, and speech models that make a voice from words
   or a recording are not offered yet. multi-gufo's speech is WAV, which Telegram shows as a file.
-
-## Bazilion 0.97.6
-
-Published **2026-12-20**. One fix to the eighth release candidate for 1.0: while Telegram cannot
-be reached, the log says why once, and when updates come again, instead of a line every few
-seconds. The embedded Pi engine stays at 1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.6).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.6`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.5 open
-a home 0.97.6 has run.
-
-### Fixed
-
-- **A Telegram outage filled the log.** While the network or Telegram was away, the bot logged
-  every try, a dozen lines a minute, as `Network request for 'getUpdates' failed!`, which never
-  said why. Now the log says the reason once (such as `getaddrinfo ENOTFOUND api.telegram.org`
-  for no network, or `Telegram answered 502: Bad Gateway`), again only when it changes, and how
-  long it lasted when updates come again. The bot token never shows in it. See
-  [Telegram troubleshooting](/docs/telegram/#troubleshooting).
-
-### Limits
-
-- `bazilion telegram bot status` still shows the bare `Network request … failed!` while
-  Telegram is away; the log has the reason.
-- A local fallback model is not loaded for its window: if its server has not loaded it, it needs a
-  window set by hand.
