@@ -25,7 +25,7 @@ the name Tailscale gave your network then appear in public certificate logs.
 
 ## 3. One command on the computer
 
-In Bazilion on the computer, open **Setup → Access**. The **From other devices** card shows the
+In Bazilion on the computer, open **Setup → You and your devices**, **From other devices**. It shows the
 command for this computer:
 
 1. Copy it, paste it into Terminal and press Return. It prints an address that ends in
@@ -40,8 +40,8 @@ is `tailscale serve …`. Your computer keeps opening Bazilion at `http://127.0.
 
 ## 4. A token for the phone
 
-Still on **Setup → Access**, under **Mint a new token**, give it a name such as `iphone` and press
-**Create**. The token is shown once: copy it to the phone. Between a Mac and an iPhone on the same
+Still under **Setup → You and your devices**, open **Signed in** and press **Add a token**. Give it a
+name such as `iphone` and press **Create**. The token is shown once: copy it to the phone. Between a Mac and an iPhone on the same
 Apple Account, copying on one and pasting on the other works; a password manager or AirDrop does
 too.
 
@@ -66,7 +66,7 @@ device**, and allow it when the phone asks.
 <img src="/screenshots/phone-notify.webp" width="320" alt="On a phone: the menu of the person icon, open, with Notify me on this device under the theme choices." />
 
 To try it, lock the phone, and on the computer press **Send a test** on the phone's row under
-**Notifications on your devices**, on **Setup → Access**. From then on your phone is told when:
+**Setup → You and your devices**, **Notifications**. From then on your phone is told when:
 
 - an Agent waits for you: a question, a choice, something to approve;
 - an Agent has finished what you asked it;

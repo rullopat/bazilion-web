@@ -18,7 +18,7 @@ Available in Bazilion 0.79.0.
 
 ## Turn them on
 
-Under **Setup → System**, the **Developer tools** card has one switch, **Record requests to the
+**Setup → System**, **Developer tools** has one switch, **Record requests to the
 model**. From a terminal:
 
 ```sh

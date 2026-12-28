@@ -36,7 +36,7 @@ Then, on the host:
    tailscale serve status --json       # must show Serve on the web port, never Funnel
    ```
 
-2. Give Bazilion that address: **Setup → Access**, **From other devices**, or
+2. Give Bazilion that address: **Setup → You and your devices**, **From other devices**, or
 
    ```sh
    bazilion config set BAZILION_PUBLIC_ORIGIN https://your-host.your-tailnet.ts.net
@@ -76,8 +76,8 @@ Open the HTTPS origin on a tailnet device and log in with a token: the bootstrap
 (`bazilion token show-local` on the host) or a device token. The daemon turns it into a session
 cookie; the browser does not keep the token. A session ends after 30 days without use.
 
-Give each browser, phone or remote CLI its own device token, on **Setup → Access**
-(`/config/access`) or with the CLI. The plaintext is shown once. Every token has full access (with
+Give each browser, phone or remote CLI its own device token, on **Setup → You and your devices**,
+**Signed in**, or with the CLI. The plaintext is shown once. Every token has full access (with
 `BAZILION_BASH_SANDBOX=off` that includes running host commands through an Agent) and expires only
 when you ask:
 
@@ -104,7 +104,7 @@ browser does: a session ends after 30 days without use.
 ### Notifications
 
 They are off until you turn them on, on each device, from that device: the person menu, **Notify
-me on this device**, or **Setup → Access**, **Notifications on your devices**. The browser asks
+me on this device**, or **Setup → You and your devices**, **Notifications**. The browser asks
 you once. On an iPhone or iPad this works for the installed app only, not in a Safari tab. A
 browser that never did this before first signs on to its push service, which can take half a
 minute: the device is listed once that is done, and an open page notifies meanwhile.
@@ -141,7 +141,7 @@ locks.
 
 ### The devices that are notified
 
-**Setup → Access** lists them, with when each last was, and has **Send a test** and **Remove**
+That page lists them, with when each last was, and has **Send a test** and **Remove**
 for each. From a terminal:
 
 ```sh
@@ -196,17 +196,16 @@ elsewhere use the two environment variables.
 
 ## Lost device
 
-Revoke its token with `bazilion token revoke <id>` or on the Tokens page; every browser session
+Revoke its token with `bazilion token revoke <id>` or under **Setup → You and your devices**, **Signed in**; every browser session
 opened with it ends at once. A single session can be revoked with `bazilion session revoke <id>`.
-The bootstrap token cannot be revoked, but it can be replaced: **Replace** on its row under
-**Setup → Access**, or `bazilion token replace` on the server. The old one stops signing in at
+The bootstrap token cannot be revoked, but it can be replaced: **Replace** on its row there, or `bazilion token replace` on the server. The old one stops signing in at
 once, and `bazilion token show-local` prints the new one on the server. A remote CLI that used
 the old one signs in again ([security](/docs/security/#when-something-leaked)).
 
 ## Troubleshooting
 
 - **"Bazilion is not set to answer at this address":** give Bazilion the address the device used,
-  exactly as Tailscale Serve prints it, under **Setup → Access** on the host. If the card there
+  exactly as Tailscale Serve prints it, under **Setup → You and your devices** on the host. If the card there
   reads **Not in use**, Bazilion was told to listen beyond the host (`BAZILION_DAEMON_HOST` or `BAZILION_HOST`): have
   it listen on `127.0.0.1` again.
 - **"Its daemon does not answer":** Bazilion is restarting; try again in a moment.

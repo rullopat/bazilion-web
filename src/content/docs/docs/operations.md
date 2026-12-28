@@ -13,7 +13,7 @@ bazilion attention list
 
 1. `bazilion doctor` checks the home, the database, skills, providers, web search and the Docker
    image. Make sure the CLI talks to the daemon you mean (`BAZILION_SERVER`, `BAZILION_HOME`).
-2. Check the Agent's provider. **Setup → Models** and `bazilion provider list` say what its last
+2. Check the Agent's provider. **Setup → Accounts and apps** and `bazilion provider list` say what its last
    test found; `bazilion provider test <provider:model>` asks the Agent's own model now.
 3. Open the Agent's chat and read the error or the failed tool result. For Telegram, also run
    `bazilion telegram health`.
@@ -37,12 +37,12 @@ The terminal, Telegram and the notification on your devices say the same in one 
 the Agent got past by asking again is not shown.
 
 A [fallback model](/docs/configuration/#the-fallback-model) answers such a turn instead, once, and
-the conversation says so: choose one under **Fallback** on **Setup → Models**, on another account
+the conversation says so: choose one on **Setup → What Agents can do**, **Chat**, on another account
 than the one that runs out, and a plan that runs out no longer stops your Agents. Without one, or
 when the fallback refuses too, move the Agents that use the plan to another provider until it is
 back:
 
-1. Connect another provider under **Setup → Models**, if none is there yet. An API key of the same
+1. Connect another provider on **Setup → Accounts and apps**, if none is there yet. An API key of the same
    vendor (OpenAI beside ChatGPT, for example) is billed apart from the plan.
 2. Choose another model for the Agent: the link in the failed reply opens its **Agent** tab, or
    run `bazilion agent edit <agent> --model <provider:model>`. For every Agent of a template that

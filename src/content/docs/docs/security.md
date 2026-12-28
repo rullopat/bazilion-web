@@ -184,10 +184,10 @@ set with `npm_config_registry` is trusted the same way.
 
 ## When something leaked
 
-- **A device token, or a lost device:** revoke its token under **Setup → Access**, or with
+- **A device token, or a lost device:** revoke its token under **Setup → You and your devices**, or with
   `bazilion token revoke <id>`. Its browser sessions end at once.
 - **The bootstrap token** (`auth.json`): replace it, with **Replace** on its row under
-  **Setup → Access** or `bazilion token replace`. The old one stops signing in at once, the
+  **Setup → You and your devices** or `bazilion token replace`. The old one stops signing in at once, the
   browsers signed in with it are signed out (other than the one that asked), and the saved
   secrets are encrypted again with the new one, which `bazilion token show-local` prints.
   Device tokens and their sessions stay: whoever held the token could have made one, so look
