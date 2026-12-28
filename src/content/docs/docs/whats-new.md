@@ -1,11 +1,47 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.4 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.5 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.5
+
+Published **2026-12-28**. A fix to the tenth release candidate for 1.0: models on your own computer
+or server get the pictures you send them, and a conversation says when its model reads text only.
+The database schema stays at 20 and the embedded Pi engine at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.5).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.5`.
+
+### Local models see pictures
+
+- **Pictures reach the model.** A model of multi-gufo, llama.cpp, LM Studio or Ollama was taken to
+  read text only, so the pictures you attached and the screenshots its tools took were left out.
+  Bazilion now asks the server which models read pictures, at each turn, and sends them.
+- **Setup, the model menus and `bazilion provider models`** say **sees images** or **text only**
+  for each model the server tells about.
+- **A model that reads text only** gets the message without its pictures, and the conversation says
+  so under the message, also when you open it later. The terminal and Telegram say it too. See
+  [pictures](/docs/configuration/#pictures).
+
+### Limits
+
+- A model is taken to read text only when its server does not say what it reads, as older servers
+  may not, and when it is one Pi's catalog does not know on a hosted provider's own endpoint.
+- Chat models get text and pictures, no sound or video. Audio you send is turned into words when a
+  [transcription model](/docs/tools/#speech) is chosen.
 
 ## Bazilion 0.99.4
 
@@ -458,49 +494,5 @@ a home 0.97.6 has run.
 
 - `bazilion telegram bot status` still shows the bare `Network request … failed!` while
   Telegram is away; the log has the reason.
-- A local fallback model is not loaded for its window: if its server has not loaded it, it needs a
-  window set by hand.
-
-## Bazilion 0.97.5
-
-Published **2026-12-20**. One addition to the eighth release candidate for 1.0: the commands and
-MCP tool calls waiting for your approval are listed and answered from any terminal. The embedded
-Pi engine stays at 1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.5).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.5`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.4 open
-a home 0.97.5 has run.
-
-### Added
-
-- **Approvals from any terminal.** The CLI answered approvals only inside its own `agent chat`,
-  so a follow-up queued from the CLI waited for the web UI or Telegram. Now:
-
-  ```sh
-  bazilion approval list [--agent <agent>] [--json]
-  bazilion approval allow <id> [--always | --prefix "<words>"]
-  bazilion approval deny <id>
-  ```
-
-  `list` shows what waits, of every Agent or of one: the first 8 characters of its id, the Agent,
-  the command or the call, its risks and when it expires. `allow` and `deny` take the id or its
-  beginning. `--always` does what **Always** does on the card and on Telegram: a rule for the
-  beginning of a shell command, or an MCP tool that asks no more, for every Agent; `--prefix`
-  keeps a rule for other words. See
-  [dangerous-command approval](/docs/coding-environment/#dangerous-command-approval).
-
-### Limits
-
-- A command joined to another, and a request to use your Chrome, are allowed once only, as on the
-  card.
 - A local fallback model is not loaded for its window: if its server has not loaded it, it needs a
   window set by hand.

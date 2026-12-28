@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.99.4 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.99.5 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -152,6 +152,17 @@ listed and an Agent's own model override are not rewritten; change them with
 `bazilion agent-template edit <id> --model …`, under **Agent** in the side panel or with
 `bazilion agent edit <id> --model …`.
 
+#### Pictures
+
+A model that reads pictures gets the ones you attach and those its tools return, such as a browser
+screenshot. Pi's catalog says which models do; a local server (multi-gufo, llama.cpp, LM Studio,
+Ollama) says it for its own, asked at each turn. A model reads text only when its server says so or
+does not say, and so does one the catalog does not know on a hosted provider's endpoint.
+
+A model that reads text only gets the message without its pictures, and the conversation says so
+under the message, as the terminal and Telegram do. Chat models get no sound or video: audio you
+send is [turned into words](/docs/tools/#speech) when a transcription model is chosen.
+
 ### multi-gufo
 
 [multi-gufo](https://github.com/rullopat/multi-gufo) runs Gufo's models behind llama-swap at one
@@ -159,7 +170,7 @@ address: chat, pictures, speech, transcription, video, music, and embeddings. Co
 it up with `multi-gufo pull extended && multi-gufo gen` to have a model of every kind.
 
 Bazilion goes by what its listing says each model makes, never by a model's name. **Chat** offers
-its chat models, each with its context window, and a new connection starts with `chat`. **Images**, **Video**, **Music and
+its chat models, each with its context window and whether it reads pictures, and a new connection starts with `chat`. **Images**, **Video**, **Music and
 sound**, **Speech** and **Transcription** each offer the models it lists for them, as
 `multi-gufo:<model>`, asked when the chooser opens; a speech model is offered when it names its
 voices. Memory search by meaning can use its embedding model (`multi-gufo:embed`). Its page, after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
