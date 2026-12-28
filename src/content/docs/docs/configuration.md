@@ -10,28 +10,27 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.99.3 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.99.4 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
-**Setup → Models** (`/config`) starts from what your Agents can do:
+Setup keeps two things apart:
 
-- **What your Agents can do**: one line per ability (Chat, Fallback, Images, Video, Music and
-  sound, Speech, Transcription, Command review) with the model that does it and its account.
-  Chat and Fallback can differ from Agent to Agent, so their lines show how your Agents are
-  spread over models; each count opens to the Agents' names. Every other ability is one choice
-  for all Agents: **Turn on** or **Change** opens its chooser, where a model whose account is not
-  connected offers to connect it and comes back with it chosen.
-- **Accounts**: the accounts and local servers the models run on. Each says what it **gives**
-  (filled while your Agents use it from there) and lists its chat models with what each reads,
-  whether it reasons, its window and who runs on it.
-- When abilities have no account yet, the accounts that would turn on the most of them.
+- **What Agents can do** (`/config`): one line per ability (Chat, Web search, Images, Speech and the
+  others) with what does it. A line opens the ability's page: the default model and its fallback,
+  the models you can choose from, and what each Agent template and Agent has.
+- **Accounts and apps** (`/config/accounts`): what Bazilion is connected to, and whether it works:
+  the [apps your Agents work in](/docs/tools/#mcp-servers), the accounts and local servers that
+  give models, and the web services. A line opens everything about that one: its state, its key,
+  its models, and **Disconnect** or **Delete**.
 
-![Setup, Models: what your Agents can do, one line per ability, with Chat and Fallback spread over the Agents' models, then each account with what it gives and its chat models.](/screenshots/models.webp)
+![Setup, What Agents can do: one line per ability, from Chat and Web search to Images and Speech, each with what does it and whether it is on.](/screenshots/abilities.webp)
+
+![Setup, Accounts and apps: a line per account that gives models, with its key or address, its chat models and what its last test found, then the web services.](/screenshots/accounts.webp)
 
 ### Connect a provider
 
-A provider is connected in one step. Press **Add a provider**, choose one, paste its key (or sign
+A provider is connected in one step. Press **Add** on **Accounts and apps**, choose one, paste its key (or sign
 in with ChatGPT, or give a local server's address), keep the suggested model or choose others,
 and press **Connect and test**. The suggested model is the one Pi itself uses by default for that
 provider (a local server's is the first it lists), and on a first run it becomes the Default
@@ -109,12 +108,12 @@ sign-in; a key two providers share stays while the other one is on.
 
 ### Chat models
 
-**Add a model from …**, under an account's models, lists every model of the connected providers with its name, how much it can read,
+**Add chat models**, on the page of **Chat**, lists every model of the connected providers with its name, how much it can read,
 whether it takes images, whether it reasons and its list price per million tokens. These facts
 come from Pi's catalog; a model the catalog does not know is listed by its id, and a local server
 lists what it has loaded, asked when the list opens. **Refresh** on its part of the list, and in
-its settings beside **Choose models**, asks it again, the ticks kept. Its settings then say what it
-lists that is not in Chat, and mark a model in Chat it no longer lists (it stays there until you
+its own page beside **Choose models**, asks it again, the ticks kept. Its page then says what it
+lists that is not in Chat, and marks a model in Chat it no longer lists (it stays there until you
 take it out); `bazilion provider models <id>` asks it each time and marks such a model too.
 
 ```sh
@@ -130,12 +129,12 @@ local server says the window it loaded the model with, asked at each turn: llama
 one request gets, also on a server of several models), LM Studio (0.4 or later) and Ollama. A
 model the server has not loaded yet is loaded first, the way the turn's first request would have
 it, with the server's own settings, and the window it got is read then: the first turn waits for
-the load, as it would anyway, and **Stop** ends the wait. Looking at **Setup → Models** loads
+the load, as it would anyway, and **Stop** ends the wait. Looking at its page loads
 nothing: such a model's row says **Context window from the server, once a turn loads the model**.
 A fallback model is not loaded for this, so that it does not take the memory of the one in use:
 one its server has not loaded is used with a window set by hand.
 
-Otherwise set it by hand: the model's row on **Setup → Models** says **Context window not known**,
+Otherwise set it by hand: the model's row on its account's page says **Context window not known**,
 and **Set** takes the number of tokens; or run `bazilion provider window ollama:qwen3 32768`
 (`--clear` forgets it). What a server says wins over it, so it matters only while the server does
 not say, such as one that does not load a model when a request names it. A turn on a model whose
@@ -156,16 +155,14 @@ listed and an Agent's own model override are not rewritten; change them with
 ### multi-gufo
 
 [multi-gufo](https://github.com/rullopat/multi-gufo) runs Gufo's models behind llama-swap at one
-address: chat, pictures, speech, transcription, video, music, and embeddings. Connect it under
-**Add a provider** or **On this computer**; it needs a key only when llama-swap asks for one. Set
+address: chat, pictures, speech, transcription, video, music, and embeddings. Connect it with **Add** on **Accounts and apps**; it needs a key only when llama-swap asks for one. Set
 it up with `multi-gufo pull extended && multi-gufo gen` to have a model of every kind.
 
 Bazilion goes by what its listing says each model makes, never by a model's name. **Chat** offers
 its chat models, each with its context window, and a new connection starts with `chat`. **Images**, **Video**, **Music and
 sound**, **Speech** and **Transcription** each offer the models it lists for them, as
 `multi-gufo:<model>`, asked when the chooser opens; a speech model is offered when it names its
-voices. Memory search by meaning can use its embedding model (`multi-gufo:embed`). Its settings,
-after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
+voices. Memory search by meaning can use its embedding model (`multi-gufo:embed`). Its page, after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
 other models.
 
 ```sh
@@ -202,7 +199,7 @@ will not ask again), the **fallback model** answers that turn instead, once. The
 on the Agent's own model again. It never steps in for a turn you stop, for a conversation too large
 for any summary, or in place of itself.
 
-- **For every Agent**: **Fallback** on **Setup → Models**, or
+- **For every Agent**: **Setup → What Agents can do**, **Chat**, or
   `bazilion config set BAZILION_FALLBACK_MODEL anthropic:claude-sonnet-5-5`. None until you choose
   one.
 - **Per Agent**: **Fallback** under **Model** in the **Agent** tab, or
@@ -215,10 +212,36 @@ left out of the turn it answers); and when its window is not known, since it can
 The conversation says who did not reply, who answered instead, and marks each reply the fallback
 wrote ([conversations](/docs/conversations/)).
 
+### A model and a fallback for each ability
+
+[Images](/docs/tools/#image-generation), [video, music and sound](/docs/tools/#video-and-sound), and
+[speech and transcription](/docs/tools/#speech) work as chat models do: a default for every Agent, a
+fallback behind it, and a choice of its own for any Agent template or Agent.
+
+![Setup, Images: the default model and its fallback for every Agent, the models you can choose from with the accounts that would add more, then each template and Agent with Change.](/screenshots/ability.webp)
+
+| | Web | CLI |
+| --- | --- | --- |
+| Every Agent | the ability's page, **For every Agent** | `bazilion config set BAZILION_IMAGE_MODEL …`, `BAZILION_IMAGE_FALLBACK_MODEL …` |
+| A template | the same page, **Templates and Agents**, or the template's settings | `bazilion agent-template edit writer --ability images=…` |
+| One Agent | the same page, or **Pictures, sound and speech** in its **Agent** tab | `bazilion agent edit mira --ability images=… --ability-fallback images=…` |
+
+The abilities are `images`, `video`, `audio`, `transcription` and `speech`; the settings are
+`BAZILION_<IMAGE|VIDEO|AUDIO|TRANSCRIPTION|SPEECH>_MODEL` and `…_FALLBACK_MODEL`.
+
+- An Agent follows its template, and a template follows Setup, each for the model and for the
+  fallback apart, until you choose. **None** (`off`) is a choice too: that Agent does not have the
+  ability, or has no fallback. `--ability images=` follows again.
+- The fallback steps in when the provider cannot take the request: a usage limit, no credit, a
+  sign-in that ran out, an outage, a server that is not running. It does not when the provider
+  refuses what was asked for, nor once a video or a picture has been started, since both would be
+  paid for. The Agent is told which model answered.
+- An account you disconnect leaves these choices as they are: the fallback does the work, or the
+  ability stops, until you choose again.
+
 ## Settings and secrets
 
-Settings are environment-variable-shaped keys. Set them under **Setup** (the tools on
-[**Setup → Tools**](/docs/tools/#setting-the-tools)), or:
+Settings are environment-variable-shaped keys. Set them under **Setup** ([the tools](/docs/tools/#setting-the-tools) on **What Agents can do**), or:
 
 ```sh
 bazilion config list                              # every setting, and what is in effect
@@ -278,11 +301,10 @@ Read only from the process environment:
 
 The bootstrap token in `auth.json` is created on first start. The CLI uses it by itself, and the
 web login accepts it. It cannot be revoked, but it can be replaced when it has leaked: **Replace**
-on its row under **Setup → Access**, or `bazilion token replace`. The old one stops signing in at
+on its row under **Setup → You and your devices**, **Signed in**, or `bazilion token replace`. The old one stops signing in at
 once, the browsers signed in with it are signed out (other than the one that asked), and the
 saved secrets are encrypted again with the new one ([security](/docs/security/#when-something-leaked)).
-Give every other browser, phone or remote CLI its own device token, on **Setup → Access**
-(`/config/access`) or:
+Give every other browser, phone or remote CLI its own device token, on the same page or:
 
 ```sh
 bazilion token create personal-laptop          # --expires-days 90 for one that expires

@@ -147,7 +147,7 @@ The screen then asks where your Agents run commands, and chooses neither for you
   Team's folder and nothing else of your computer. It needs Docker and an image; the screen says
   whether they are there.
 
-You can change it later on the Commands card under **Setup → Tools**.
+You can change it later on **Setup → What Agents can do**, **Commands**.
 [Security](/docs/security/) says what each choice leaves an Agent able to reach.
 
 ![The first-run screen: its four steps, then tiles for a ChatGPT account, OpenAI, Anthropic, Google Gemini, a model server on this computer and another provider.](/screenshots/first-run.webp)
@@ -166,8 +166,7 @@ Add it once:
    button to copy it).
 
 The card says **Connected** as soon as Chrome is, and Bazilion shows in Chrome's extensions menu
-with Baziu for its icon. It can wait: the same card is under **Setup → Tools**, below the Browser
-card, and an Agent you ask to use your Chrome before then tells you these steps in the
+with Baziu for its icon. It can wait: the same card is on **Setup → What Agents can do**, **Browser**, and an Agent you ask to use your Chrome before then tells you these steps in the
 conversation. [Your running browser](/docs/tools/#your-running-browser) has the rest.
 
 ![The end of first run: LM Studio connected and Start chatting, then, marked optional, the card of Bazilion's extension for Chrome, not connected yet, with its folder, a button to copy it and the three steps.](/screenshots/first-run-done.webp)
@@ -211,7 +210,7 @@ What an upgrade keeps working through 1.x is in [compatibility](/docs/compatibil
 
 Since 0.68.0 Bazilion says when a newer release is out. When it starts and once a day it asks the
 npm registry for the latest release; when one is newer, **Update** shows at the top of every
-page, and the Version card under **Setup → System** names it, with a link to
+page, and the version line on **Setup → System** names it, with a link to
 [what's new](/docs/whats-new/). **Update now** on that card, or `bazilion update` in a terminal,
 installs it:
 
@@ -245,7 +244,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.99.3` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.99.4` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -287,7 +286,7 @@ that should not be told About you has a switch for that.
 0.94.0 searches memory by meaning. After the upgrade the daemon downloads the embedding model
 (about 330 MB) into `models/` once, and each Team's own search index gives way to one for the
 whole home (`memory/.index.sqlite`), made again from the notes. Until the model is there, notes
-are found by their words; **Setup → Tools → Memory search** changes how
+are found by their words; **Memory search** on **Setup → What Agents can do** changes how
 ([memory search](/docs/tools/#memory-search)).
 
 0.99.0 moved what an Agent does out of `SOUL.md` into `ROLE.md`, which its teammates read as its
@@ -307,7 +306,7 @@ is lost; conversations, memory and Team workspaces are files and are not touched
 
 Coming from 0.26 or 0.27, the web UI is laid out anew: see the
 [tour of the web interface](/docs/web-interface/). Coming from 0.50 or earlier, providers you had
-switched on keep working and read "Not tested yet" under **Setup → Models** until their first test.
+switched on keep working and read "Not tested yet" on **Setup → Accounts and apps** until their first test.
 
 ## Reset a home
 

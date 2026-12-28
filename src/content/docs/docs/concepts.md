@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.99.3 bundles Pi 1.12.0,
+worker processes and the long-lived browser and MCP connections. Version 0.99.4 bundles Pi 1.12.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -155,7 +155,7 @@ What your Agents are told about you is in two parts, both in the instructions of
 
 - **About you** belongs to the installation: who you are, how you like to be addressed, your
   time zone, preferences that hold in all your work. The Agents of every Team read it. You
-  write it under **Setup → About you** or with `bazilion about-you set`.
+  write it under **Setup → You and your devices**, **About you**, or with `bazilion about-you set`.
 - **A Team's own notes** hold what is true there only: your role in that Team and what the Team
   is for. They are under **Team** in the workspace's side panel (**About you in this Team**),
   or `bazilion team about-you set <team>`.

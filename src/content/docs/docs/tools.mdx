@@ -51,12 +51,17 @@ While a tool runs, its output streams into the chat; see
 ## Setting the tools
 
 Web search, the page reader, the browser, how commands run, how long a chain of messages
-between Agents may get and how memory is searched are set on one page: **Setup → Tools** (`/config/tools`). Each has a card
-that says what is in effect now, and what a choice would meet on this machine before you save
+between Agents may get and how memory is searched are set on **Setup → What Agents can do**
+(`/config`), beside the abilities that are a choice of
+[models](/docs/configuration/#a-model-and-a-fallback-for-each-ability). Each has a line that says
+what is in effect now, and opens its page: the choices, and what a choice would meet on this machine before you save
 it: a key that is missing, or whether Docker has the image. A setting that only matters with
 another choice appears with it.
 
-![Setup, Tools: the Web search card with its seven choices, the Posts on X switch, a saved Brave key, the Tavily and Exa keys and the SearXNG address, then the Web pages card with the Firecrawl key.](/screenshots/tools.webp)
+![Setup, What Agents can do: one line per ability, from Chat and Web search to Images and Speech, each with what does it and whether it is on.](/screenshots/abilities.webp)
+
+The keys and addresses of web services (Brave, SearXNG, Tavily, Exa, Firecrawl) are on **Setup →
+Accounts and apps**, each with a page of its own and **Delete**.
 
 A card is saved whole. Every value is checked first, and when one is refused nothing of the card
 is stored. The same settings from a terminal, one or several together:
@@ -72,7 +77,7 @@ value in effect and leaves it alone.
 
 ## Memory search
 
-How Agents find their Team's notes is the **Memory search** card (`BAZILION_MEMORY_SEARCH`):
+How Agents find their Team's notes is **Memory search** on **Setup → What Agents can do** (`BAZILION_MEMORY_SEARCH`):
 
 - **By their words** (`keywords`): the notes that hold every word of the search first, then those
   that hold some of them, the rarer words counting more.
@@ -121,8 +126,8 @@ bazilion memory remove-models   # removes the models not in use (asks first; --y
   `{{secret:…}}`): Firecrawl would fetch it without them, and learn its address. A page longer than what it returns is saved
   whole with the Agent's uploads, and the Agent is told where to read the rest.
 
-`BAZILION_WEB_SEARCH` picks the search backend: the **Web search** card under
-[**Setup → Tools**](#setting-the-tools), or `bazilion config set BAZILION_WEB_SEARCH <value>`:
+`BAZILION_WEB_SEARCH` picks the search backend:
+[**Setup → What Agents can do**](#setting-the-tools), **Web search**, or `bazilion config set BAZILION_WEB_SEARCH <value>`:
 
 | Value | Backend |
 | --- | --- |
@@ -134,17 +139,22 @@ bazilion memory remove-models   # removes the models not in use (asks first; --y
 | `native` | The search built into the Agent's own model: OpenAI models with `OPENAI_API_KEY`, or ChatGPT models with the ChatGPT login. Other models get no `web_search` |
 | `off` | No `web_search` tool |
 
+`BAZILION_WEB_SEARCH_FALLBACK` (**When that one cannot answer**; `off` by default) names a second
+backend, for every Agent: it searches when the first cannot take the request (no credit, a limit,
+an outage), and when the first is chosen but not set up.
+
 A backend that is chosen but not configured leaves Agents without `web_search`; nothing falls
 back to another one. A query has at most 512 characters and returns up to 10 results. `web_fetch`
 reads at most 3 MiB of a page and returns 20,000 characters by default.
 
 ### Posts on X
 
-`x_search` searches posts on X through xAI, while an xAI key is saved under **Setup → Models**. The
+`x_search` searches posts on X through xAI, while an xAI key is saved on
+**Setup → Accounts and apps**. The
 daemon makes the call with the key: Grok searches X, reads the posts and answers from them, and the
 Agent gets that answer, the links of the posts it cites and how many posts it read. It takes
 `handles` (only these accounts) or `exclude_handles`, and `from`/`to` days (`YYYY-MM-DD`; `to` is
-the first day left out). **Posts on X** on the **Web search** card turns it off
+the first day left out). **Posts on X** on the **Web search** page turns it off
 (`BAZILION_X_SEARCH=false`); **X search model** (`BAZILION_X_SEARCH_MODEL`) picks the Grok model,
 `grok-4.7` by default. xAI bills by the posts it reads, on the xAI account.
 
@@ -180,8 +190,8 @@ made at that moment, never the file's own place, so what an Agent in the Docker 
 there afterwards is not what the page sends.
 
 The browser starts at the Agent's first browser action and stops after `BAZILION_BROWSER_IDLE_MS` of
-inactivity. Its settings are on the **Browser** card under
-[**Setup → Tools**](#setting-the-tools), the rarer ones under **More settings**:
+inactivity. Its settings are on
+[**Setup → What Agents can do**](#setting-the-tools), **Browser**, the rarer ones under **More settings**:
 
 | Key | Default | |
 | --- | --- | --- |
@@ -238,18 +248,17 @@ Bazilion's extension: in a conversation that moved there, or in every conversati
 `BAZILION_BROWSER=chrome`. Once the extension is added, Chrome asks nothing, not after
 Bazilion updates or restarts, nor after Chrome or the computer does.
 
-1. Add the extension to Chrome, once. Bazilion keeps it in its home, in `chrome-extension/`: the
-   card below the **Browser** card under **Setup → Tools** shows the folder with a button to copy
+1. Add the extension to Chrome, once. Bazilion keeps it in its home, in `chrome-extension/`: **Setup → What Agents can do**, **Browser** shows the folder with a button to copy
    it, as the end of first run does, and so does `bazilion chrome-extension`. In Chrome, open
    `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick that
    folder (in that dialog, ⌘⇧G on a Mac or Ctrl+L on Linux lets you paste the path). It shows
    there, and in Chrome's extensions menu, as Bazilion, with Baziu for its icon. Leave
    **Developer mode** on: with it off, Chrome's Safety check lists the extension as one it cannot
    verify and suggests removing it.
-2. Ask the Agent to use your Chrome, or choose **My running Chrome** on the **Browser** card
+2. Ask the Agent to use your Chrome, or choose **My running Chrome** on the **Browser** page
    (`bazilion config set BAZILION_BROWSER chrome`) to make it the default.
 
-![Setup, Tools: the card of Bazilion's extension for Chrome, not connected yet, with its folder, a button to copy it and the three steps.](/screenshots/chrome-extension.webp)
+![Setup, Browser: the card of Bazilion's extension for Chrome, not connected yet, with its folder, a button to copy it and the three steps.](/screenshots/chrome-extension.webp)
 
 An Agent asked to use your Chrome while the extension is not connected asks you nothing: it tells
 you these steps in the conversation, with the folder. Once it is added, ask again. After the
@@ -327,12 +336,12 @@ window.
 
 ### Common connections
 
-**Common connections** on **Setup → MCP** lists four third-party servers for the services a
+**Add** on **Setup → Accounts and apps** lists four third-party servers for the services a
 business Team works in. Each runs on your computer, and connecting one asks only for what it needs:
 
 | Connection | What Agents can do | Needs |
 | --- | --- | --- |
-| Microsoft 365 | Outlook mail and calendar, OneDrive, Excel; Teams and SharePoint with a work account | Nothing to paste: ask an Agent to sign in, and it gives a link and a code |
+| Microsoft 365 | Outlook mail and calendar, OneDrive, Excel; Teams and SharePoint with a work account | Nothing to paste: **Sign in** on its page gives a link and a code |
 | Google Workspace | Gmail, Calendar, Drive, Docs, Sheets | `uv`, and an OAuth client of your own from Google Cloud |
 | Slack | Read channels, threads and search; post when you allow it | A user token (`xoxp-…`) |
 | Notion | Pages and databases shared with it | An integration secret (`ntn_…`) |
@@ -341,6 +350,22 @@ business Team works in. Each runs on your computer, and connecting one asks only
 bazilion mcp presets
 bazilion mcp add notion --preset notion --env NOTION_TOKEN=ntn_…
 ```
+
+### When an app is signed out
+
+An app can run while its service has no sign-in for it: every call an Agent makes then fails.
+Bazilion notices when an Agent uses the app and when its page is opened, never on a timer, and says
+so: on its line and at the top of **Accounts and apps**, and in
+[Attention](/docs/attention-notifications/). **Sign in** on its page, or
+`bazilion mcp sign-in <server>`, goes the app's own way:
+
+- **A code** (Microsoft 365): open the page it gives and enter the code. Bazilion sees when it is
+  done.
+- **An address** (Google Workspace): give the address to sign in with, and open the page. This
+  server cannot say whether it is signed in, so tell Bazilion that you did (**I have signed in**, or
+  `bazilion mcp sign-in <server> --done`); if a call still asks for a sign-in, it shows as signed
+  out again.
+- **A link** a server prints while it connects (`mcp-remote`): open it.
 
 ### Tools that ask first
 
@@ -355,26 +380,34 @@ the Agent's topic, after 30 seconds otherwise), in Attention, and with `bazilion
 terminal; a follow-up you queued waits the same way. In a turn nobody can answer (a schedule, a teammate's message) it is refused, so nothing
 goes out unseen.
 **Always allow this tool** (on the card, `a` in a terminal chat, `bazilion approval allow <id>
---always`, **Always allow …** on Telegram) allows the call and stops the tool asking, for every Agent. After **Test** you can tick or untick
+--always`, **Always allow …** on Telegram) allows the call and stops the tool asking, for every Agent. Under **Tools** on the app's page you can tick or untick
 single tools, the same choice; every other tool, one the server adds later too, keeps following
-the rule. The rule reads names only, so look at the list after **Test**.
+the rule. The rule reads names only, so look at that list.
 
 ### Adding any server
 
-Servers are configured once for the whole installation, on `/config/mcp` or with the CLI:
+Servers are configured once for the whole installation, with **Add**,
+**Another app** on **Setup → Accounts and apps** or with the CLI:
 
 ```sh
 bazilion mcp add files --command npx --arg -y --arg @modelcontextprotocol/server-filesystem --arg /my/project
 bazilion mcp add docs --transport http --url https://mcp.example.com/mcp --ask-token
 bazilion mcp list
-bazilion mcp test <server-id>      # connect afresh and list the tools
-bazilion mcp disable <server-id>   # or enable
-bazilion mcp rm <server-id>
+bazilion mcp set files --name project   # or --command, --arg, --url, --ask-token
+bazilion mcp sign-in outlook            # the page to open, and its code
+bazilion mcp test files                 # connect afresh, say how it is and list the tools
+bazilion mcp disable files              # or enable
+bazilion mcp rm files
 ```
+
+Its page says how it is, and changes its name, its command or address, its variables and which
+tools ask first, turns it off, and deletes it. A tool's name reaches the model with the app's name
+in front, and models take 64 characters at most: the page and `mcp test` say how many tools are
+left out for that, and a shorter name for the app brings them back.
 
 - **stdio** servers run as daemon child processes. They get the daemon's environment with your
   provider keys, but never Bazilion's own credentials, plus variables of their own (a token, a
-  client id: `--env`, or **Variables** on the server's row). Those are stored encrypted and given
+  client id: `--env`, or **Keys and variables** on its page). Those are stored encrypted and given
   to that server only, never to an Agent's environment. Treat these servers as trusted local
   programs.
 - **http** servers use Streamable HTTP. The bearer token is stored encrypted and redirects are
@@ -431,8 +464,9 @@ are its Agent's tabs, in the same group.
 ## Image generation
 
 `image_generate` creates an image from a prompt and saves it as a [result](/docs/results/). It is
-off until you pick a model with `BAZILION_IMAGE_MODEL`: under **Images** on **Setup → Models**
-(`/config`), where a choice whose account is missing has a button that connects it, or with
+off until you pick a model with `BAZILION_IMAGE_MODEL`: **Images** on
+**Setup → What Agents can do**, where a model whose account is missing has a button that connects
+it, or with
 `bazilion config set BAZILION_IMAGE_MODEL <value>`:
 
 | Value | Account |
@@ -443,6 +477,10 @@ off until you pick a model with `BAZILION_IMAGE_MODEL`: under **Images** on **Se
 | `openrouter:google/gemini-3.1-flash-image` | `OPENROUTER_API_KEY`; billed by OpenRouter |
 | `openrouter:openai/gpt-image-2` | `OPENROUTER_API_KEY`; billed by OpenRouter |
 | `multi-gufo:<model>` | A picture model your [multi-gufo](/docs/configuration/#multi-gufo) server lists; runs on your own hardware |
+
+A template or an Agent can have a model of its own, and a
+[fallback](/docs/configuration/#a-model-and-a-fallback-for-each-ability) can stand in when the
+provider cannot take the request.
 
 The Agent can give pictures to start from (`references`): files in the workspace or its uploads,
 for an edit, a variation or a style. With `background: true` the call answers at once and the
@@ -458,8 +496,8 @@ provider's own account.
 `video_generate` makes a short clip with sound, from a prompt or from a picture as its first
 frame; `audio_generate` makes a song, a jingle, background music or a sound effect. What they make
 is saved as a [result](/docs/results/), plays in the chat and under **Files**, and goes to a bound
-Agent's Telegram topic. Each is off until you choose a model on **Setup → Models** (the **Video**
-and **Music and sound** cards) or with `bazilion config set`:
+Agent's Telegram topic. Each is off until you choose a model for
+**Video** or **Music and sound** on **Setup → What Agents can do**, or with `bazilion config set`:
 
 | Setting | Value | Account |
 | --- | --- | --- |
@@ -477,14 +515,14 @@ asks the provider until it says the job is done or failed, and asks again after 
 or a sleeping computer, since the job, and its price, go on there. An update waits for what is
 being made; stopping Bazilion ends it, and its Agent is told at the next start that it was not
 made (the provider may bill it all the same).
-**ElevenLabs** is under **Add a provider** as an account for media only, with no chat models.
+**ElevenLabs** is under **Add** as an account for media only, with no chat models.
 OpenAI's Sora and Veo on the Gemini API are not offered: their providers shut them down.
 
 ## Speech
 
 A **Speech** model reads text out: `speak` (the audio is saved and sent to Telegram as a voice
 note), the speaker under each Agent message in the web chat, and voice replies to the voice notes
-you send on Telegram. Choose it and its voice on the **Speech** card, which lists the provider's
+you send on Telegram. Choose it and its voice on the **Speech** page, which lists the provider's
 voices with a sample, or with `bazilion config set BAZILION_SPEECH_MODEL …` and
 `bazilion speech voices`:
 
@@ -511,8 +549,7 @@ to the largest file it takes, or `multi-gufo:<model>` for a transcription model 
 the CLI. Images reach the model as images; any other file is saved to the Agent's `uploads/`
 directory and the Agent gets its path, and reads a PDF with `pdf_read`, page by page (a scanned page has no
 text, and there is no OCR). Video is stored as a file. Audio, such as a Telegram voice note, is
-stored too; with a model chosen under **Transcription** on **Setup → Models**
-([speech](#speech)) it is also turned into words before the turn, which the Agent gets with the
+stored too; with a model chosen for **Transcription** ([speech](#speech)) it is also turned into words before the turn, which the Agent gets with the
 file's path. Transcription is off by default.
 
 `view_image` shows the model several pictures at once: files in the workspace or uploads,

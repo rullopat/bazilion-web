@@ -40,7 +40,7 @@ kinds saved before 0.56.0 does not include them.
 
 ## Configure
 
-On the web: **Attention notifications** under **Setup → Telegram** (`/config/telegram`). Switch
+On the web: **Attention notifications** on **Setup → You and your devices**, **Telegram**. Switch
 it on, pick the kinds, optionally set quiet hours, and save. From the CLI:
 
 ```sh

@@ -1,11 +1,72 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.3 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.99.4 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.99.4
+
+Published **2026-12-28**. A fix to the tenth release candidate for 1.0: Setup is rebuilt with one
+line per thing, every ability has a default model and a fallback, and an app that lost its sign-in
+says so and is signed in again from Bazilion. The database schema moves to 20; the embedded Pi
+engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.4).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.99.4`. The first start copies the database into `upgrades/` and moves
+it to schema 20; every setting, Agent, template and app stays as it was. An earlier release refuses
+a home 0.99.4 has run ([going back](/docs/getting-started/#upgrade)).
+
+### Setup, one line per thing
+
+![Setup, What Agents can do: one line per ability, from Chat and Web search to Images and Speech, each with what does it and whether it is on.](/screenshots/abilities.webp)
+
+- **Four pages:** **What Agents can do**, **Accounts and apps**, **You and your devices** and
+  **System**. A line opens everything about that thing on one page, **Delete** or **Disconnect**
+  included, and one **Add** finds every provider, app and web service.
+- The old pages (Models, Tools, MCP, Telegram, Access, About you) are parts of these four. Settings
+  and CLI commands keep their names. See [Setup](/docs/web-interface/#setup-config).
+
+### A model and a fallback for each ability
+
+- Images, video, music and sound, transcription and speech each have a default model and a
+  fallback, and a template or an Agent can choose its own, or none: on the ability's page, in the
+  template's settings, in the **Agent** tab, or with `--ability images=<provider:model>` and
+  `--ability-fallback`.
+- The fallback steps in when a provider cannot take the request (a usage limit, no credit, an
+  expired sign-in, an outage), not when it refuses what was asked for, and never once something was
+  started. See [a model and a fallback for each
+  ability](/docs/configuration/#a-model-and-a-fallback-for-each-ability).
+- Web search takes a second backend the same way, for every Agent
+  (`BAZILION_WEB_SEARCH_FALLBACK`).
+
+### Apps say how they are
+
+- **An app that lost its sign-in**, such as Microsoft 365, is named in Setup and in Attention.
+  **Sign in** on its page, or `bazilion mcp sign-in`, gives the page to open and the code.
+- **An app can be changed:** its name, command, arguments and address, on its page or with
+  `bazilion mcp set`.
+- **Tools left out are listed.** A tool's name with the app's name in front may have 64 characters
+  at most; the app's page says how many are longer, and a shorter name for the app brings them
+  back. See [apps](/docs/tools/#mcp-servers).
+
+### Limits
+
+- A fallback for images, video or sound does not stand in when a gateway lost the answer to a
+  request that had reached the provider: it may have been made, and billed.
+- Google Workspace's server cannot say whether it is signed in: Bazilion goes by your word, and by
+  what its calls answer.
 
 ## Bazilion 0.99.3
 
@@ -443,35 +504,3 @@ a home 0.97.5 has run.
   card.
 - A local fallback model is not loaded for its window: if its server has not loaded it, it needs a
   window set by hand.
-
-## Bazilion 0.97.4
-
-Published **2026-12-19**. One fix to the eighth release candidate for 1.0: on a busy computer,
-the Changes view no longer says a repository's layout is not supported. The embedded Pi engine
-stays at 1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.97.4).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.97.4`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.3 open
-a home 0.97.4 has run.
-
-### Fixed
-
-- **The Changes view could say "This repository layout is not supported (git_timeout)".**
-  Reading a Team's repository had five seconds in all, two and a half of them to copy its Git
-  metadata, and ran out on a busy computer, an Agent at work for instance. Now a
-  [review](/docs/coding-review/) takes as long as the computer takes; one the page no longer waits
-  for, because it moved on or was closed, is stopped, with its Git commands.
-
-### Limits
-
-- The review's size limits stay: 1 MiB of output per Git command, and 64 MiB in 16,384 entries
-  for the copy of the Git metadata.

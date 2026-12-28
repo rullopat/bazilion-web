@@ -36,8 +36,8 @@ runs nothing and changes nothing an Agent is told.
 `BAZILION_BASH_SANDBOX` applies to every turn: chat, Telegram, follow-ups, schedules and inbox
 wakes. A new installation is asked for it on the first-run screen, after the provider is
 connected: nothing is chosen for you, and until it is said no Agent can be made. From a terminal,
-`bazilion config set BAZILION_BASH_SANDBOX docker` (or `off`) answers it. Change it later on the
-**Commands** card under [**Setup → Tools**](/docs/tools/#setting-the-tools), which says whether
+`bazilion config set BAZILION_BASH_SANDBOX docker` (or `off`) answers it. Change it later on
+[**Setup → What Agents can do**](/docs/tools/#setting-the-tools), **Commands**, which says whether
 Docker has the image before you save. It can be changed, not removed: there is nothing to fall
 back on. A place named in the daemon's own environment answers the question too, and is stored.
 A home that had Agents before 0.69.0 is not asked: `off`, what it lived with, is stored the
@@ -70,7 +70,7 @@ In Docker mode every command is one `docker run --rm` with:
 Cancelling a turn removes its running container. Background jobs have containers of their own,
 which outlive the turn (below). If Docker or the image is missing, the command fails and the
 Agent sees the error; nothing falls back to the host. `bazilion doctor` and
-**Setup → System** (`/config/system`) show whether the configured image is available.
+**Commands** in Setup show whether the configured image is available.
 
 ## The image
 
@@ -180,7 +180,7 @@ bazilion approval rule list [--agent <agent>]
 bazilion approval rule rm <rule-id>
 ```
 
-With `review`, a flagged command first goes to the **Command review** model (Setup → Models, or
+With `review`, a flagged command first goes to the **Review model** (Setup → What Agents can do, **Commands**, or
 `BAZILION_COMMAND_REVIEW_MODEL` as `provider:model`), which allows it, refuses it or passes it to
 you; the card shows what it said. What it passes on asks you as with `ask`, and is denied
 when nobody can answer. A model that cannot be reached, or whose answer cannot be read, passes the
