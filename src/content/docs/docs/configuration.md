@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.99.5 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.99.6 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -162,6 +162,18 @@ does not say, and so does one the catalog does not know on a hosted provider's e
 A model that reads text only gets the message without its pictures, and the conversation says so
 under the message, as the terminal and Telegram do. Chat models get no sound or video: audio you
 send is [turned into words](/docs/tools/#speech) when a transcription model is chosen.
+
+#### Reasoning levels
+
+An Agent's reasoning level (its **Agent** tab, its template, `--reasoning`) is `off`, `minimal`,
+`low`, `medium`, `high`, `xhigh` or `max`. multi-gufo says which of them each of its models has: the
+**Reasoning** menu then offers those only, and `bazilion provider models multi-gufo` lists them. An
+Agent set to a level its model lacks runs at the next one up the model has, else the next one down;
+for multi-gufo's models the menu says which.
+
+**Model's default** (`--reasoning default`), offered for local models, sends no level: the server
+decides. From multi-gufo 0.5.0 on the menu names the level that is. On a hosted model it means
+`medium`. LM Studio, Ollama and llama.cpp are sent no level, whatever the Agent is set to.
 
 ### multi-gufo
 
