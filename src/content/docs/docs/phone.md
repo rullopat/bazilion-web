@@ -33,10 +33,10 @@ command for this computer:
 2. Paste that address into **Address for other devices** and press **Save**. The card then reads
    **On**.
 
-![The From other devices card on a Mac: the Tailscale command to run, and the address it printed, saved.](/screenshots/access.webp)
+![The From other devices card on Linux: the Tailscale command to run, and the address it printed, saved.](/screenshots/access.webp)
 
-On a Mac with Tailscale's app, the command starts with the app's own path, as above; on Linux it
-is `tailscale serve …`. Your computer keeps opening Bazilion at `http://127.0.0.1:22945` as before.
+On Linux the command is `tailscale serve …`, as above; on a Mac with Tailscale's app it starts
+with the app's own path. Your computer keeps opening Bazilion at `http://127.0.0.1:22945` as before.
 
 ## 4. A token for the phone
 

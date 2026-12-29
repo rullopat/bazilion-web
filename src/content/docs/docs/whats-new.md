@@ -1,11 +1,58 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.99.6 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.100.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.100.0
+
+Published **2026-12-29**. The eleventh release candidate for 1.0: a denser look. The list of
+Agents, the conversation and the side panel are one frame, rows are lower, and corners come in one
+family; nothing works differently. The database schema stays at 21; the embedded Pi engine stays
+at 1.12.0. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.100.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.100.0`.
+
+### More room for the work
+
+- **One frame.** The list of Agents, the conversation and the side panel are one frame with a line
+  between them, in place of three cards with gaps, and the workspace has no line under the top
+  bar. See [the web interface](/docs/web-interface/).
+- **A conversation has more room:** at 1440 × 900, 85 more pixels of height, and 66 of width
+  beside the open side panel. The message box is one row, with the window meter before **Send**;
+  what the keys do is the box's tooltip.
+- **An idle Agent takes one line in the list.** A second line says what an Agent is doing when it
+  is not idle.
+- **The Overview and a Team's page** are two columns where there is room, an Agent a line each.
+- **Manage and Setup** have their tabs beside the page's name, and lower rows: the first Agent on
+  Manage starts 208 pixels higher, and Setup's first page fits a 1440 × 900 window.
+
+### Corners of one family
+
+- 12 px for the frame, a card, a dialog and a menu; 10 px for what is inside one; a pill for what
+  names an Agent, a Team or a place to go to.
+- Colours, type, icons and both themes are as they were.
+
+### Upgrading
+
+- Nothing to do: settings, Agents and conversations are untouched, and the database stays at
+  schema 21, so 0.99.6 opens the home again.
+
+### Limits
+
+- There is one look: no setting brings the roomier one back.
 
 ## Bazilion 0.99.6
 
@@ -452,54 +499,3 @@ a home 0.98.1 has run.
   video, music and speech do. An Agent could then show it again with `deliver_file`. Its answer
   now says that you see it. A picture made in the background is shown by the Agent when it is
   ready, as before. See [image generation](/docs/tools/#image-generation).
-
-## Bazilion 0.98.0
-
-Published **2026-12-21**. The ninth release candidate for 1.0: a local server's list of models is
-read again when you ask, and multi-gufo, which runs chat, pictures, speech, transcription, video
-and music models behind one address, is a provider of its own. The embedded Pi engine stays at
-1.10.0 and the database schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.98.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.98.0`. The schema is the same as 0.94.0's, so 0.94.0 to 0.97.6 open
-a home 0.98.0 has run.
-
-### Added
-
-- **A local server's list of models, read again.** **Refresh** in the settings of LM Studio,
-  Ollama, llama.cpp or multi-gufo, beside **Choose models**, and on its part of **Chat models**,
-  asks the server again and keeps the ticks. Its settings then say what it lists that is not in
-  Chat. A model in Chat that the server no longer lists stays there until you take it out, marked
-  "No longer listed by the server", and `bazilion provider models <id>` marks it too. See
-  [Chat models](/docs/configuration/#chat-models).
-- **multi-gufo.** It runs Gufo's models behind llama-swap, and connects under **Add a provider**
-  or **On this computer**. Bazilion goes by what its listing says each model makes: **Chat** offers
-  its chat models, and **Images**, **Video**, **Music and sound**, **Speech** and
-  **Transcription** each offer the models it lists for them, as `multi-gufo:<model>`. Memory
-  search can use its embedding model. A tool says when the model it calls is still loading, and no
-  request has a time limit of its own. See [multi-gufo](/docs/configuration/#multi-gufo).
-
-### Fixed
-
-- **A picture made in the background** now goes the way of a video or a sound: an update waits
-  for it, stopping Bazilion ends it, and its Agent is told at the next start that it was not made.
-- **A long recording was refused for a transcription model that states no limit.** Without Docker,
-  a file over 25 MiB for Mistral's model was refused as "larger than the 0 MB … takes". It is now
-  read whole, and the provider says if it is too large.
-
-### Limits
-
-- A multi-gufo video can be lost when llama-swap swaps its model out for another request while it
-  renders; the Agent is told the job was not found. Gufo now says when a job runs, which a busy
-  check proposed for llama-swap would read.
-- Sound effects need a music model that makes them, and speech models that make a voice from words
-  or a recording are not offered yet. multi-gufo's speech is WAV, which Telegram shows as a file.
