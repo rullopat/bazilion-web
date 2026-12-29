@@ -33,7 +33,7 @@ The home screen is one workspace: your Teams and their Agents on the left, the o
 conversation in the middle, and everything about the work on the right. Agents and Teams have no
 pages of their own.
 
-![The workspace: the list of Teams and Agents with a state each, Dev's conversation with its steps, and the Changes tab with a diff.](/screenshots/workspace.webp)
+![The workspace: the list of Teams and Agents with what each is doing, Dev's conversation with its steps, and the Changes tab with a diff.](/screenshots/workspace.webp)
 
 The top bar has **Jump to** (Ctrl+K, or ⌘K on a Mac), then three places: **Attention**, with the
 number of open items, kept current on every page; **Manage**; and **Setup**. The person icon at the
@@ -55,7 +55,8 @@ Team is for and offers **Add an Agent**; its views wait until it has Agents.
 
 ### The list
 
-Every Team is listed with its Agents, and every Agent has a line that says what it is doing:
+Every Team is listed with its Agents. Under an Agent's name, one line says what it is doing; an
+idle Agent has its name alone:
 
 | Line | Meaning |
 | --- | --- |
@@ -64,7 +65,6 @@ Every Team is listed with its Agents, and every Agent has a line that says what 
 | `Working: writing theme.js` | A turn is running; the line follows its latest step |
 | `Follow-ups paused` | Its [follow-up queue](/docs/follow-up-queue/) is paused with messages waiting |
 | `2 new files`, `New activity` | Something happened since this browser last had its conversation open |
-| `Idle`, `No conversation yet` | Nothing is running |
 
 A Team's name opens its page, and the arrow beside it folds its Agents away and back. Its line
 sums its Agents up (`1 waiting · 2 working`). **New** spawns an Agent from an Agent template or a
@@ -119,8 +119,9 @@ The middle pane streams the open Agent's conversation.
 - Composer commands: `/new` (a new conversation, with what you type after it waiting in its
   message box), `/compact` (summarise older history; what you type after it says what to keep)
   and `/context` (what the next turn would carry).
-- Under the message box, at the right, a meter says how full the model's window is (`41k /
-  272k`, amber past 80%), whole at every width, on a phone too.
+- Beside the message box, before **Send**, a meter says how full the model's window is (`41k /
+  272k`, amber past 80%). Its figures are never cut: on a phone the meter and **Send** go under
+  the box.
 
 The bar above the conversation names the Agent, its Team and its model. Its menu lists the
 Agent's [conversations](/docs/conversations/), the newest first with **Show older** at the end:
@@ -378,7 +379,7 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   the conversation menu. The cost is what the provider billed when it says, otherwise the
   catalog price, marked as an estimate. From a terminal: `bazilion usage`.
 
-![Manage, Usage: $96.57 spent in the last 30 days, 23M tokens of which 5.8M on a subscription, a bar per day, and the totals by Team.](/screenshots/usage.webp)
+![Manage, Usage: $96.29 spent in the last 30 days, 23M tokens of which 5.8M on a subscription, a bar per day, and the totals by Team and by Agent.](/screenshots/usage.webp)
 
 ## Setup (`/config`)
 
