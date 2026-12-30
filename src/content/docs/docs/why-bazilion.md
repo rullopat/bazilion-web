@@ -30,9 +30,9 @@ A **Team template** spawns a whole Team at once.
 
 ### Memory that is shared and searchable
 
-Team memory is Markdown indexed with **qmd**, searched by meaning on a model that runs on your
-computer. One member writes a decision down; another finds it later, asked in other words. It is
-a Team resource, not a per-Agent transcript.
+Team memory is Markdown in an index of Bazilion's own, searched by meaning with an embedding
+model of one of your providers, a local server's included. One member writes a decision down;
+another finds it later, asked in other words. It is a Team resource, not a per-Agent transcript.
 
 ### A mailbox and a scheduler
 

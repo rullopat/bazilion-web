@@ -82,25 +82,27 @@ How Agents find their Team's notes is **Memory search** on **Setup → What Agen
 - **By their words** (`keywords`): the notes that hold every word of the search first, then those
   that hold some of them, the rarer words counting more.
 - **By meaning** (`meaning`): also the notes that say it in other words ("the train leaves on
-  Friday" for "when do we travel"), found by an embedding model of about 330 MB.
-- **By meaning, reranked** (`reranked`): two more models (about 1.9 GB) widen the question with
-  other wordings and put what is found in order of how well it answers. Quick with a graphics
-  processor; on a computer without one a search can take many seconds.
+  Friday" for "when do we travel"), found by an embedding model.
+- **By meaning, reranked** (`reranked`): a reranker then reads what was found and puts first the
+  note that answers best. One more model to ask at every search.
 
-A home searches by meaning until you choose otherwise. Its model downloads by itself into
-`models/` in the home, once; **How notes are found now**, under the card, shows how far, and
-offers **Try again** when a download failed. Until it is there, notes are found by their words.
-The card also says whether your computer has a graphics processor the models can use (Apple's
-Metal, CUDA or Vulkan): with one it offers **Turn on reranking**; without one it says reranking
-would take tens of seconds a search. Models a search no longer uses stay until you
-**Remove them**; **By their words** removes every model. A note written a moment ago is found by
-its words before its meaning is embedded.
+The models are your providers': Bazilion runs none itself and downloads none. Name them on the
+same page, as `provider:model`:
 
-The models run on your computer, and the notes never leave it. Under **Advanced**, the card can
-name a provider's embedding model instead (`BAZILION_MEMORY_EMBEDDINGS`, as `provider:model`):
-OpenAI or Mistral with the key saved for them, or Ollama, LM Studio, llama.cpp or multi-gufo at
-their addresses. The notes are then sent to it to be embedded. Another embedding model embeds every
-note again; until it has, and while a provider does not answer, notes are found by their words.
+- **Embedding model** (`BAZILION_MEMORY_EMBEDDINGS`): of OpenAI, Google Gemini or Mistral with the
+  key saved for them (`openai:text-embedding-3-small`), or of LM Studio, Ollama, llama.cpp
+  (llama-server started with `--embeddings`) or multi-gufo at their addresses
+  (`ollama:embeddinggemma`, `multi-gufo:embed`).
+- **Reranker** (`BAZILION_MEMORY_RERANKER`): of multi-gufo (`multi-gufo:rerank`) or llama.cpp
+  (llama-server started with `--reranking`).
+
+A home searches by meaning until you choose otherwise, and by words until an embedding model is
+named: **How notes are found now**, under the settings, says what the chosen search still needs
+and offers the models your connected providers have for it. A note's text is sent to the
+embedding model's provider once, and what a search finds to the reranker's; with a local server
+both stay on your computer. Another embedding model embeds every note again. A note written a
+moment ago is found by its words until it is embedded, and so is every note while a provider does
+not answer: the card says why embedding failed and offers **Try again**.
 
 Each hit says the line it was found on, with the lines around it from the note's text (never its
 front matter), where an Agent reads on (`memory_read` with `from_line` and `lines`). A folder can
@@ -110,8 +112,8 @@ say what it holds, and every hit in it says so. A note can start with front matt
 ```sh
 bazilion memory search <team> "gate" --where status=open
 bazilion memory folder set <team> recipes/ "Dishes we cooked and liked"
-bazilion memory status          # how notes are found now, the models, and what this computer has
-bazilion memory remove-models   # removes the models not in use (asks first; --yes)
+bazilion memory status          # how notes are found now, the models, and what is still needed
+bazilion memory embed           # embeds the notes that wait, after a failure was put right
 ```
 
 ## Web research

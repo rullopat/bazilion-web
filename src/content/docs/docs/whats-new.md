@@ -1,11 +1,80 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.100.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.101.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.101.0
+
+Published **2026-12-30**. Memory search on an index of Bazilion's own, with models of your
+providers. qmd is gone, with the llama.cpp it ran inside Bazilion and the model files a home
+downloaded: an install takes 0.3 GB where it took 2 GB, and Bazilion holds no model in its
+memory. The database schema stays at 21; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.101.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.101.0`.
+
+### Memory search, with your providers' models
+
+- **An index of Bazilion's own.** One file in the home, made from the notes, which stay the only
+  truth. Notes are cut into pieces at headings, paragraphs and list lines, and a hit shows the
+  piece that matched. See [memory search](/docs/tools/#memory-search).
+- **The models are your providers'.** **Memory search** on **Setup → What Agents can do** names an
+  **Embedding model** and a **Reranker** as `provider:model`. OpenAI, Google Gemini, Mistral,
+  LM Studio, Ollama, llama.cpp and multi-gufo embed; llama.cpp and multi-gufo rerank. A note's
+  text goes to the provider you named and to no other; with a local server it stays on your
+  computer.
+- **Without an embedding model notes are found by their words.** The page and
+  `bazilion memory status` say what the chosen search still needs, and which models your
+  connected providers have for it.
+- **Notes are found more often.** On a made-up home of 255 notes and 134 questions with a known
+  answer, the right note comes first for 78% by meaning, where qmd had it first for 72%, and for
+  90% with a reranker, where qmd's three models had 60%. With a local server's models a search
+  takes 10 ms, and 0.16 s reranked, where it took 42 ms and 1.3 s.
+
+### A lighter package
+
+- **An install is 320 MB**, where it was 2,004 MB: 282 packages of 441 are left.
+- **Bazilion holds no model.** While it searches by meaning its daemon holds 270 MB of memory,
+  where it held 1,131 MB and 519 MB of graphics memory with its embedding model loaded.
+- `bazilion memory download` and `bazilion memory remove-models` are gone. `bazilion memory embed`
+  embeds what waits after a failure.
+
+### Fixed
+
+- The Memory search page showed its settings twice after a save.
+
+### Upgrading
+
+- At its first start 0.101.0 removes the search index of the releases before it, and the model
+  files they downloaded into `models/` (the folder too, unless you keep something else in it).
+  The notes stay as they are and are indexed again.
+- A home that searched by meaning with the downloaded model finds notes by their words until you
+  name a provider's embedding model. **Attention** says so, and **Memory search** says which
+  providers have one.
+- A home that named a provider's embedding model already keeps searching by meaning; its notes
+  are embedded again. A home that reranked names a reranker of llama.cpp or multi-gufo, or
+  chooses **By meaning**.
+- The database stays at schema 21, so 0.100.0 opens the home again.
+
+### Limits
+
+- Anthropic and a ChatGPT sign-in have no embedding model: a home with those alone finds notes by
+  their words, or names a local server's model.
+- No hosted provider Bazilion knows serves a reranker: reranking needs llama.cpp or multi-gufo.
+- A search by meaning shows its nearest notes also when none of them answers the question.
 
 ## Bazilion 0.100.0
 
@@ -472,30 +541,3 @@ a home 0.98.2 has run.
 ### Limits
 
 - In a turn in Docker, the file tools do not yet try other spellings of a name.
-
-## Bazilion 0.98.1
-
-Published **2026-12-21**. One fix: a picture an Agent
-makes in a conversation is shown once. The embedded Pi engine stays at 1.10.0 and the database
-schema at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.98.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.98.1`. The schema is the same as 0.94.0's, so 0.94.0 to 0.98.0 open
-a home 0.98.1 has run.
-
-### Fixed
-
-- **A picture showed twice.** A picture made during a turn is in the conversation as soon as it
-  is saved, but `image_generate` told the Agent only that it was saved, not that you see it, as
-  video, music and speech do. An Agent could then show it again with `deliver_file`. Its answer
-  now says that you see it. A picture made in the background is shown by the Agent when it is
-  ready, as before. See [image generation](/docs/tools/#image-generation).

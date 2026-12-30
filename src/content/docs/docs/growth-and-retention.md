@@ -12,8 +12,7 @@ description: What grows in a Bazilion home, what is pruned by itself, and what y
 | `agents/<id>/requests/<conversation>/` | The requests sent to the model, each message and tool kept once | Turns, while [Developer tools](/docs/developer-tools/) are on |
 | `teams/<slug>/` | Team work tree | The Agents' work |
 | `memory/<team>/` | A Team's shared memory notes | The Agents' memory tools |
-| `memory/.index.sqlite` | The search index of every Team's notes | Notes written, embedded |
-| `models/` | The models [memory search](/docs/tools/#memory-search) runs on, up to 2.25 GB | Downloaded once, for the search chosen |
+| `memory/.search.sqlite` | The [search index](/docs/tools/#memory-search) of every Team's notes | Notes written, embedded |
 | `profiles/`, `skills/` | Agent templates and installed skills | You |
 | `browsers/<agent-id>/` | Managed browser profiles (cookies, logins) | Browsing |
 
@@ -35,10 +34,8 @@ sqlite3 ~/.bazilion/bazilion.db "SELECT name, SUM(pgsize) FROM dbstat GROUP BY n
   and conversations.
 - Reset an Agent's browser (`bazilion agent browser reset <agent>`).
 - Delete saved results you no longer need.
-- The memory search index, `memory/.index.sqlite` in the home, can be deleted while Bazilion is
+- The memory search index, `memory/.search.sqlite` in the home, can be deleted while Bazilion is
   stopped; the next start makes it again from the Markdown notes, and embeds them again.
-- The models in `models/` go when **Memory search** is set to **By their words**, and those a
-  search no longer uses with **Remove them** (`bazilion memory remove-models`).
 
 Do not delete session files by hand: the database still lists those conversations, and the active
 one's next turn continues from its file. SQLite reuses freed pages, so the database file does not
