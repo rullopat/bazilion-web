@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.100.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.101.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -178,14 +178,14 @@ decides. From multi-gufo 0.5.0 on the menu names the level that is. On a hosted 
 ### multi-gufo
 
 [multi-gufo](https://github.com/rullopat/multi-gufo) runs Gufo's models behind llama-swap at one
-address: chat, pictures, speech, transcription, video, music, and embeddings. Connect it with **Add** on **Accounts and apps**; it needs a key only when llama-swap asks for one. Set
+address: chat, pictures, speech, transcription, video, music, embeddings and reranking. Connect it with **Add** on **Accounts and apps**; it needs a key only when llama-swap asks for one. Set
 it up with `multi-gufo pull extended && multi-gufo gen` to have a model of every kind.
 
 Bazilion goes by what its listing says each model makes, never by a model's name. **Chat** offers
 its chat models, each with its context window and whether it reads pictures, and a new connection starts with `chat`. **Images**, **Video**, **Music and
 sound**, **Speech** and **Transcription** each offer the models it lists for them, as
 `multi-gufo:<model>`, asked when the chooser opens; a speech model is offered when it names its
-voices. Memory search by meaning can use its embedding model (`multi-gufo:embed`). Its page, after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
+voices. [Memory search](/docs/tools/#memory-search) runs on its embedding model (`multi-gufo:embed`) and its reranker (`multi-gufo:rerank`). Its page, after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
 other models.
 
 ```sh
@@ -293,7 +293,8 @@ The settings you are most likely to change:
 | `BAZILION_BASH_SANDBOX_IMAGE` | `debian:bookworm-slim` | the local Docker image |
 | `BAZILION_BASH_APPROVAL` | `off` | `ask` pauses flagged shell commands until you allow them; `review` asks a review model first |
 | `BAZILION_MEMORY_SEARCH` | `meaning` | `keywords` or `reranked`: how Agents find their Team's notes ([memory search](/docs/tools/#memory-search)) |
-| `BAZILION_MEMORY_EMBEDDINGS` | none | a provider's embedding model, as `provider:model`, instead of the one that runs on your computer ([memory search](/docs/tools/#memory-search)) |
+| `BAZILION_MEMORY_EMBEDDINGS` | none | the embedding model a search by meaning runs on, as `provider:model`; without one notes are found by their words ([memory search](/docs/tools/#memory-search)) |
+| `BAZILION_MEMORY_RERANKER` | none | the reranker a reranked search runs on, as `provider:model`, of llama.cpp or multi-gufo |
 | `BAZILION_WEB_SEARCH` | `auto` | `brave`, `searxng`, `tavily`, `exa`, `native` or `off` ([web research](/docs/tools/#web-research)) |
 | `BAZILION_IMAGE_MODEL` | `off` | the image model and account ([image generation](/docs/tools/#image-generation)) |
 | `BAZILION_VIDEO_MODEL` | `off` | the video model and account ([video and sound](/docs/tools/#video-and-sound)) |
@@ -361,8 +362,7 @@ daemon refuses too. See [Upgrade](/docs/getting-started/#upgrade) and
   agents/<id>/                # SOUL.md ROLE.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
   teams/<slug>/               # Team workspace (a directory, or a symlink to a project)
   memory/<team>/              # a Team's memory notes
-  memory/.index.sqlite        # the search index of every Team's notes
-  models/                     # the models memory search runs on, downloaded once
+  memory/.search.sqlite       # the search index of every Team's notes, made again from them
   profiles/<id>/              # Agent templates
   skills/<name>/              # SKILL.md and helper files
   browsers/<agent-id>/        # managed browser profile (cookies, logins)

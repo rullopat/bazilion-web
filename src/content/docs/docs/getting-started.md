@@ -244,7 +244,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.100.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.101.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -283,12 +283,6 @@ its Agents are told what they were told before. Every other Team keeps its text 
 line that both then hold is said twice to those Agents until you or an Agent tidy it; a Team
 that should not be told About you has a switch for that.
 
-0.94.0 searches memory by meaning. After the upgrade the daemon downloads the embedding model
-(about 330 MB) into `models/` once, and each Team's own search index gives way to one for the
-whole home (`memory/.index.sqlite`), made again from the notes. Until the model is there, notes
-are found by their words; **Memory search** on **Setup → What Agents can do** changes how
-([memory search](/docs/tools/#memory-search)).
-
 0.99.0 moved what an Agent does out of `SOUL.md` into `ROLE.md`, which its teammates read as its
 card. At its first start the daemon moves, for each Agent and template, the role at the top of
 `SOUL.md` (**Your role**) and each **How you work** section into `ROLE.md`; the rest stays,
@@ -298,11 +292,21 @@ it is until the link is replaced with the file. The same start gives every messa
 Agents the state its record shows ([Mailbox](/docs/concepts/#mailbox)), and every conversation
 from before stays one with you.
 
+0.101.0 searches memory in an index of its own, with models of your providers
+([memory search](/docs/tools/#memory-search)). At its first start the daemon removes the search
+index of the releases before it, and the model files 0.94.0 to 0.100.0 downloaded into `models/`;
+the notes stay as they are and are indexed again. A home that searched by meaning with the
+downloaded model finds notes by their words until you name a provider's embedding model:
+**Attention** says so, and **Memory search** on **Setup → What Agents can do** says which
+providers have one.
+
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop
 the daemon, copy the file from `upgrades/` over `bazilion.db`, delete `bazilion.db-wal` and
 `bazilion.db-shm`, and install the earlier release. What changed in the database since the upgrade
-is lost; conversations, memory and Team workspaces are files and are not touched.
+is lost; conversations, memory and Team workspaces are files and are not touched. Going back
+before 0.101.0, the earlier release makes its memory index again, and downloads its model again
+(about 330 MB) when it searches by meaning.
 
 Coming from 0.26 or 0.27, the web UI is laid out anew: see the
 [tour of the web interface](/docs/web-interface/). Coming from 0.50 or earlier, providers you had
@@ -332,8 +336,7 @@ pnpm tsx apps/cli/src/index.ts serve          # the daemon from source, no build
 cd apps/web && pnpm dev                       # the web UI on http://127.0.0.1:22945
 ```
 
-From a checkout every `bazilion <cmd>` is `pnpm tsx apps/cli/src/index.ts <cmd>`. After switching
-Node versions, run `pnpm rebuild better-sqlite3` (or `pnpm install --force`).
+From a checkout every `bazilion <cmd>` is `pnpm tsx apps/cli/src/index.ts <cmd>`.
 
 ## Where to next
 
