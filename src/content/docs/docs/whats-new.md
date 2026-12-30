@@ -47,8 +47,8 @@ Or `npm install -g bazilion@0.101.0`.
 ### A lighter package
 
 - **An install is 320 MB**, where it was 2,004 MB: 282 packages of 441 are left.
-- **Bazilion holds no model.** While it searches by meaning its daemon holds 280 MB of memory,
-  where it held 1,532 MB and 519 MB of graphics memory with its embedding model loaded.
+- **Bazilion holds no model.** While it searches by meaning its daemon holds 270 MB of memory,
+  where it held 1,131 MB and 519 MB of graphics memory with its embedding model loaded.
 - `bazilion memory download` and `bazilion memory remove-models` are gone. `bazilion memory embed`
   embeds what waits after a failure.
 
@@ -74,7 +74,7 @@ Or `npm install -g bazilion@0.101.0`.
 - Anthropic and a ChatGPT sign-in have no embedding model: a home with those alone finds notes by
   their words, or names a local server's model.
 - No hosted provider Bazilion knows serves a reranker: reranking needs llama.cpp or multi-gufo.
-- Every search shows its nearest notes, also when nothing answers the question.
+- A search by meaning shows its nearest notes also when none of them answers the question.
 
 ## Bazilion 0.100.0
 
