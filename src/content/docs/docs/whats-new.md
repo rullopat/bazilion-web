@@ -9,7 +9,7 @@ release; the rest of the documentation describes the current one.
 
 ## Bazilion 0.100.0
 
-Published **2026-12-29**. The eleventh release candidate for 1.0: a denser look. The list of
+Published **2026-12-29**. A denser look. The list of
 Agents, the conversation and the side panel are one frame, rows are lower, and corners come in one
 family; nothing works differently. The database schema stays at 21; the embedded Pi engine stays
 at 1.12.0. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.100.0).
@@ -56,7 +56,7 @@ Or `npm install -g bazilion@0.100.0`.
 
 ## Bazilion 0.99.6
 
-Published **2026-12-28**. A fix to the tenth release candidate for 1.0: an Agent's reasoning level
+Published **2026-12-28**. An Agent's reasoning level
 reaches multi-gufo's models, the menu offers the levels each model has, and a model can be left at
 its own default. The database schema moves to 21; the embedded Pi engine stays at 1.12.0. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.6).
@@ -98,7 +98,7 @@ Or `npm install -g bazilion@0.99.6`.
 
 ## Bazilion 0.99.5
 
-Published **2026-12-28**. A fix to the tenth release candidate for 1.0: models on your own computer
+Published **2026-12-28**. Models on your own computer
 or server get the pictures you send them, and a conversation says when its model reads text only.
 The database schema stays at 20 and the embedded Pi engine at 1.12.0. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.5).
@@ -134,7 +134,7 @@ Or `npm install -g bazilion@0.99.5`.
 
 ## Bazilion 0.99.4
 
-Published **2026-12-28**. A fix to the tenth release candidate for 1.0: Setup is rebuilt with one
+Published **2026-12-28**. Setup is rebuilt with one
 line per thing, every ability has a default model and a fallback, and an app that lost its sign-in
 says so and is signed in again from Bazilion. The database schema moves to 20; the embedded Pi
 engine stays at 1.12.0. See the
@@ -195,7 +195,7 @@ a home 0.99.4 has run ([going back](/docs/getting-started/#upgrade)).
 
 ## Bazilion 0.99.3
 
-Published **2026-12-26**. A fix to the tenth release candidate for 1.0: support for multi-gufo
+Published **2026-12-26**. Support for multi-gufo
 0.4.1, Pi 1.12.0, and **Try again** for a failed turn for an update. The embedded Pi engine moves
 to 1.12.0; the database schema stays at 19. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.3).
@@ -261,7 +261,7 @@ open a home 0.99.3 has run.
 
 ## Bazilion 0.99.2
 
-Published **2026-12-24**. A fix to the tenth release candidate for 1.0: a conversation can no
+Published **2026-12-24**. A conversation can no
 longer fill its window with the tools `tool_search` loads and stay full after it is compacted.
 The embedded Pi engine stays at 1.11.0 and the database schema at 19. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.2).
@@ -302,7 +302,7 @@ open a home 0.99.2 has run.
 
 ## Bazilion 0.99.1
 
-Published **2026-12-23**. A fix to the tenth release candidate for 1.0: what failed can be tried
+Published **2026-12-23**. What failed can be tried
 again. A request between Agents whose turn failed is tried again from its conversation, the
 Mailbox or Attention, and so are a failed follow-up and a schedule's failed run. The embedded Pi
 engine stays at 1.11.0 and the database schema at 19. See the
@@ -353,7 +353,7 @@ Or `npm install -g bazilion@0.99.1`. The schema is the same as 0.99.0's, so 0.99
 
 ## Bazilion 0.99.0
 
-Published **2026-12-23**. The tenth release candidate for 1.0: Agents' requests to each other are
+Published **2026-12-23**. Agents' requests to each other are
 tracked from start to end, and an Agent's role moves into a file of its own that its teammates
 read as its card. Both change commands and files that 1.0 keeps, so they come before it. The
 embedded Pi engine stays at 1.11.0; the database schema goes from 18 to 19. See the
@@ -427,7 +427,7 @@ rules from `SOUL.md` into `ROLE.md`; each `SOUL.md` as it was is kept in
 
 ## Bazilion 0.98.2
 
-Published **2026-12-22**. The ninth release candidate for 1.0 with Pi 1.11.0, which brings Claude
+Published **2026-12-22**. Pi 1.11.0, which brings Claude
 Opus 5.6, Claude Sonnet 5.6 and Gemini Helium, and every dependency at its newest patch or minor
 release, two of them with security fixes. The embedded Pi engine is now 1.11.0; the database
 schema stays at 18. See the
@@ -475,7 +475,7 @@ a home 0.98.2 has run.
 
 ## Bazilion 0.98.1
 
-Published **2026-12-21**. One fix to the ninth release candidate for 1.0: a picture an Agent
+Published **2026-12-21**. One fix: a picture an Agent
 makes in a conversation is shown once. The embedded Pi engine stays at 1.10.0 and the database
 schema at 18. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.98.1).
