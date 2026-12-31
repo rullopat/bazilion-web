@@ -47,6 +47,31 @@ A conversation's pictures (screenshots, photos you send, what an Agent looks at)
 whole, however many there are: the page loads each one when it comes into view, so a long
 conversation full of them opens as quickly as one without.
 
+## A turn in progress, everywhere
+
+A turn runs in Bazilion, not in the page that started it. Every page that shows its conversation
+follows it as it goes on: the one that sent the message, another tab, your phone, a page opened
+halfway through; and whatever started the turn, a message of yours, a terminal, Telegram, a
+schedule, a follow-up or something the Agent had left running.
+
+A page that comes to a turn already running is given what was saved since the messages it
+shows, and what is on its way: the reply as far as it is written, the steps that run with what
+each has printed so far and those that have ended beside them, a summary being made, a command
+or a question that waits for you, and what you told the Agent that it has not read yet. From
+there it has every word and step, to the turn's end. **Stop**, the card of a command or a
+question that waits, and [**Tell now**](/docs/follow-up-queue/#tell-a-working-agent-now) work
+from any of them. A page whose connection broke joins the turn again.
+
+In a terminal, `bazilion agent watch <agent>` follows the Agent's running turn to its end
+(`--conversation <id>` for a turn of another conversation than the active one). When no turn
+runs there it says so and ends. A helper's run is not followed this way: the Agent's **Helpers**
+sheet says where each one is.
+
+A turn can say nothing for a long while: it waits for you, or runs a command that prints
+nothing. Its stream is kept open meanwhile, on a page and in a terminal alike. A device whose
+session you revoke under **Setup → From other devices** stops reading the turn at once; the
+turn itself goes on.
+
 If the active conversation's history file is missing or unreadable, the chat says so; start a new
 conversation to continue. Nothing recreates or replaces a missing history.
 
@@ -103,6 +128,7 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   another Agent's conversations. The Agent's memory search finds what its conversations said as
   well, beside its Team's notes
   ([what was said in conversations](/docs/tools/#what-was-said-in-conversations)).
+- A turn need not wait for it: see [summaries ahead of time](#summaries-ahead-of-time).
 - `/compact` in the web chat, or `bazilion agent chat-compact <agent>`, does the same at once. It
   is a model call, like each automatic summary. What you type after it (`/compact keep the budget
   figures`) tells the summary what to keep, as `chat-compact --instructions` does.
@@ -112,6 +138,46 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   each part once: the prompt and the project's `AGENTS.md`, every tool with its description,
   skills, what is written about you and history size, and how full the window is.
 - `bazilion agent chat-trim <agent> --keep N` keeps the first N messages for the next turn.
+
+## Summaries ahead of time
+
+A turn that gets to the end of the window waits while its model writes the summary: minutes,
+with a large window on a model of your own, in the middle of the work. So Bazilion has the
+summary made before that turn, right after the one that brought the conversation near.
+
+After each turn that ran to its end it looks at how the conversation's turns have filled the
+window since its latest summary, which the model says with every reply. When one more turn as
+long as the longest of them would reach the point where the conversation is summarised, and
+nothing waits for the Agent (a follow-up, a schedule's run, a teammate's message), the summary
+is made now, the way `/compact` makes one. The Agent shows as **Working: summarizing the
+conversation** meanwhile, and the next turn starts from the summary. The page shows it as any
+other summary, and what it stands for stays in the conversation: for you, for `recall` and for
+the memory search.
+
+- **A message you send meanwhile waits**, as it would behind a turn, and is read once the
+  summary is there. That wait is the one its turn would have had in its middle.
+- **Stop ends it**, and what waited behind it starts. A change you make to the Agent or its
+  conversation (another conversation, a new one, an edit of your last message, an archive) is
+  not held up by it either: the change ends the summary and takes its place.
+- **A model on your own server** (LM Studio, Ollama, llama.cpp, llama-swap) answers one request
+  after another. There a summary starts only while nothing else runs on that server (no turn, no
+  helper, no other summary), and only with the model the turn left loaded: no model is loaded
+  for a summary. It gives way to whatever starts on that server.
+- **A summary that was ended is not started again by itself**: the conversation's next turn asks
+  for it when it ends. None is made after a turn that failed, that you stopped, or that the
+  fallback model answered.
+- **What it costs.** It is counted in **Usage** like any other summary. One made ahead is made
+  sooner than a turn would have made it, so a long conversation is summarised somewhat more
+  often: up to about twice as often where a single turn takes a large share of a small window.
+  A conversation nobody goes on with is summarised once for nothing.
+- An update does not wait for it, and nothing of it is kept in the home: what is being made when
+  Bazilion stops is given up.
+- A conversation whose model reports no token counts, and a helper's, are summarised only when a
+  turn gets to the end of the window.
+
+**Summarize ahead of time**, under **Setup → System → Long conversations**, switches it off, as
+`bazilion config set BAZILION_SUMMARIES_AHEAD false` does: a conversation is then summarised
+when a turn gets there, and that turn waits meanwhile. It is on unless you switch it off.
 
 ## API
 

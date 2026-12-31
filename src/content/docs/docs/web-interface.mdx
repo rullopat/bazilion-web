@@ -112,8 +112,15 @@ The middle pane streams the open Agent's conversation.
   had not sent still in the composer.
 - Attach files with the button, by pasting or by dragging them in. Images reach the model as
   images; other files are saved for the Agent to read.
-- While a turn runs, **Send** becomes **Queue follow-up** and **Stop** cancels the turn; the
-  reply then ends with `Stopped.`
+- While the Agent works on the conversation on screen, **Send** is **Tell now**: the Agent reads
+  what you send after the step it is at
+  ([tell a working Agent now](/docs/follow-up-queue/#tell-a-working-agent-now)). **Queue
+  follow-up**, beside it, keeps the message for after the turn, and is what **Send** becomes
+  while the Agent works in another conversation. **Stop** cancels the turn; the reply then ends
+  with `Stopped.`
+- A turn shows on every page that has its conversation open, as far as it has got and to its
+  end, whatever started it
+  ([a turn in progress, everywhere](/docs/conversations/#a-turn-in-progress-everywhere)).
 - With `BAZILION_BASH_APPROVAL=ask`, a flagged shell command shows **Allow once** and
   **Deny**.
 - Composer commands: `/new` (a new conversation, with what you type after it waiting in its
@@ -403,7 +410,8 @@ about it on one page.
   [other devices](/docs/private-access/); and the tokens and browsers that are signed in.
 - **System** (`/config/system`): the version Bazilion runs, with **Update now** when a newer one is
   out ([upgrade](/docs/getting-started/#upgrade)); the installation's health; **Backup**, at once or
-  [on a schedule](/docs/backup-recovery/#on-a-schedule); and
+  [on a schedule](/docs/backup-recovery/#on-a-schedule); **Long conversations**, where
+  [summaries ahead of time](/docs/conversations/#summaries-ahead-of-time) are switched off; and
   [Developer tools](/docs/developer-tools/).
 
 ![Setup, What Agents can do: one line per ability, from Chat and Web search to Images and Speech, each with what does it and whether it is on.](/screenshots/abilities.webp)
@@ -413,8 +421,8 @@ A key is shown as saved, never in full. Replacing or removing one is its own act
 ## Attention (`/attention`)
 
 What needs you. First what an Agent is waiting on right now: its question, or a command waiting for
-your approval, soonest to expire first, each with the time it stops waiting; **Answer** and
-**Decide** open the conversation. Then an app that is
+your approval, the one that has waited longest first, since each waits until you answer;
+**Answer** and **Decide** open the conversation. Then an app that is
 signed out, until it is signed in again; schedule failures,
 exchanges between Agents that stopped, queues paused by a restart, and failed background turns: a
 follow-up or a turn for new mail, one item per Agent and cause, so an expired key is one line
@@ -422,4 +430,4 @@ however many turns it stopped. Each item links to the Agent's
 conversation or sheet in the workspace. The page follows changes as they happen. See
 [daily operations](/docs/operations/#attention).
 
-![Attention with one open item: Quill is waiting for your answer, with the time it stops waiting and an Answer button.](/screenshots/attention.webp)
+![Attention with one open item: Quill is waiting for your answer, with how long it has waited and an Answer button.](/screenshots/attention.webp)
