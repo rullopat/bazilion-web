@@ -1,11 +1,125 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.103.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.104.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.104.0
+
+Published **2026-12-31**. Turns that last. What you send while an Agent works reaches it during
+the work, a reply being written shows on every page that has its conversation open, what an
+Agent asks you waits as long as it takes, a turn that a stop of Bazilion cut short goes on by
+itself, and a long conversation is summarised between two turns, before it fills its window.
+The database schema moves to 23; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.104.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.104.0`. The schema changes: once 0.104.0 has run a home, 0.103.0
+refuses to open it and leaves it untouched; to go back, put back the copy of the database the
+upgrade keeps in `upgrades/` ([upgrading](/docs/getting-started/#upgrade)). The update adds two
+tables, both empty, and there is nothing to do by hand.
+
+### Tell a working Agent now
+
+- **Send is Tell now** while the Agent works on the conversation on screen. The Agent reads the
+  message after the step it is at, once the reply it is writing and the tools that reply called
+  have ended, and goes on with it in mind: "use the second file" arrives while it still matters.
+  Nothing is cut short for it; to interrupt, there is **Stop**.
+- **The message waits in sight**, at the end of the conversation, with a line that says when it
+  is read, on every page that shows the turn. Once the Agent has it, it is a message like any
+  other.
+- **Queue follow-up**, beside it, keeps the message for after the turn, as Send did until now.
+  Send is that again while the Agent works in another conversation: only a turn of the
+  message's own conversation is told.
+- **From a terminal:** `bazilion agent tell <agent> --message '…'`, with `--file`, `--image` and
+  `--conversation`, says whether the turn took the message or it was queued.
+- **Kept when its turn ends first:** a message the turn ends before it reads waits as a
+  follow-up and is sent next.
+
+See [tell a working Agent now](/docs/follow-up-queue/#tell-a-working-agent-now).
+
+### A reply in progress on every device
+
+- **A turn runs in Bazilion, not in the page that started it.** Open its conversation on your
+  phone, in another tab or after a reload, and the reply is there as far as it is written, with
+  the steps that run and what each has printed, and goes on to its end.
+- **Whatever started it:** a message of yours, a terminal, Telegram, a schedule or a follow-up.
+  Until now such a turn showed on an open page only once it had ended.
+- **Stop, Tell now and the cards that wait for you** work from any of those pages.
+- **From a terminal:** `bazilion agent watch <agent>` follows the Agent's running turn.
+
+See [a turn in progress, everywhere](/docs/conversations/#a-turn-in-progress-everywhere).
+
+### What an Agent asks you waits
+
+- **No time limit.** A command or a tool that asks first was refused after five minutes, and a
+  card of questions closed unanswered after five. Each now waits until you answer it or stop
+  its turn. Attention lists what has waited longest first, and `bazilion approval list` and
+  `bazilion question list` say since when.
+- **Through a restart or an update:** what waits is kept in the home, with the things to do and
+  the secrets an Agent asked for. It is there again when Bazilion has started: in the
+  conversation, in Attention, from a terminal, and posted again in the Agent's Telegram topic.
+- **Your answer goes on with the turn.** The Agent is told what it asked and what you decided;
+  a command you allowed, which had not run, is run again by that turn without asking twice.
+- **An update no longer waits** for a turn that only waits for you.
+
+See [through a restart](/docs/questions/#through-a-restart).
+
+### A cut-off turn goes on by itself
+
+- **A restart no longer ends the work.** Restarting the service, running the installer again or
+  a power cut ended whatever was running: a follow-up was marked failed and its queue paused, a
+  schedule's run failed, a chat's turn just stopped. Now Bazilion goes on with those turns when
+  it starts again: a chat's, a follow-up's, a Telegram message's, a schedule's run.
+- **The Agent is told what happened:** that Bazilion was stopped and has started again, that
+  nothing the conversation holds was lost but the step it was at did not finish, and to check
+  what that step left before doing it again. The conversation shows it as an update,
+  **Bazilion started again**.
+- **Once, not in a loop:** a turn that went on and is cut again before a step of its own ended,
+  or at the very step it was cut at before, is not taken up a second time, since it may be what
+  stops Bazilion. Its follow-up or run then shows as interrupted, as before.
+
+See [what a stop does to running work](/docs/operations/#what-a-stop-does-to-running-work).
+
+### Summaries made ahead of time
+
+- **The wait moves out of the middle of the work.** A turn that gets to the end of the model's
+  window waits while the summary is written: minutes, with a large window on a model of your
+  own. Now, when one more turn would get there, the summary is made right after the turn before,
+  and the next one starts from it.
+- **The Agent shows as Working: summarizing the conversation** meanwhile. A message you send
+  then waits as it would behind a turn, **Stop** ends the summary, and a change to the Agent or
+  its conversation is not held up by it: the change takes its place.
+- **On your own server it takes its turn:** a summary is written there only while nothing else
+  runs on that server and the model is still loaded, and gives way to whatever starts there.
+- **What it costs:** a summary made ahead is made sooner, so a long conversation is summarised
+  somewhat more often, up to about twice where one turn takes a large share of a small window.
+  What it stands for stays in the conversation for you, for `recall` and for the memory search.
+- **Switch it off** under **Setup → System → Long conversations**, or with
+  `bazilion config set BAZILION_SUMMARIES_AHEAD false`.
+
+See [summaries ahead of time](/docs/conversations/#summaries-ahead-of-time).
+
+### Limits
+
+- A message told during a step that takes ten minutes is read in ten minutes. Until the Agent
+  has read it, the running Bazilion holds it: a power cut in that moment loses it.
+- A step that was cut is not undone and not finished: a command half run stays half run. The
+  Agent is told to look before it does it again.
+- Messages sent in an Agent's Telegram topic while it works go to the queue, as before.
+- A helper ends with a stop, as before, and a backup holds no work in progress: a home restored
+  from one goes on with no turn and asks nothing again.
 
 ## Bazilion 0.103.0
 
@@ -519,54 +633,3 @@ open a home 0.99.2 has run.
 
 - A tool's size is estimated before it is loaded, and the estimate leans high, so on some
   providers a search can leave out a tool that would have fitted. A script still calls it.
-
-## Bazilion 0.99.1
-
-Published **2026-12-23**. What failed can be tried
-again. A request between Agents whose turn failed is tried again from its conversation, the
-Mailbox or Attention, and so are a failed follow-up and a schedule's failed run. The embedded Pi
-engine stays at 1.11.0 and the database schema at 19. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.1).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.99.1`. The schema is the same as 0.99.0's, so 0.99.0 opens a home
-0.99.1 has run.
-
-### Added
-
-- **Try again on Attention items.** A failed follow-up goes back in its queue with its text and
-  attachments, the messages a failed turn for new mail was given wait for their Agent again, and
-  a schedule's failed run runs once more now, in its conversation. An item of several failures of
-  one cause tries them all again (**Try all 3 again**). A queue paused by a restart has **Resume
-  queue**. From the CLI: `bazilion attention retry <key>`. See
-  [Attention](/docs/attention-notifications/).
-- **`bazilion inbox retry <message-id>`**, and **Try again** on a failed message in the Mailbox.
-
-### Fixed
-
-- **A request between Agents whose turn failed could not be recovered.** The failure in the
-  conversation the request opened told you to send your message again, but you had not sent one.
-  It now offers **Try again**: the request waits again as if it had just come, and its recipient
-  takes it in that same conversation, where the steps of the failed turn are. If its model is
-  what failed, choose another model for the Agent first. See the
-  [Mailbox](/docs/concepts/#mailbox).
-- The sender of a request that failed is no longer told to send it again itself: it tells you
-  what failed, and the answer comes to it where it asked once you try it again. Bazilion's word
-  that it failed is taken back with the retry while the sender has not read it.
-- On a connection for answers only, Bazilion's word that a turn failed counted as the
-  recipient's one answer, so the real answer was refused after a retry. It no longer counts.
-
-### Limits
-
-- A turn for an update (a job that ended, a picture that is ready) keeps nothing to give again,
-  and a message in an exchange you stopped is not tried again: their items have no **Try again**.
-- A failed turn for new mail is listed in Attention until Bazilion restarts; the message stays
-  failed in the Mailbox, where **Try again** still works.

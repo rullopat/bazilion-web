@@ -111,7 +111,10 @@ A restored home is the home as it was when the backup was taken, access included
 browser sessions revoked after the backup are valid again, so revoke them again
 (`bazilion token revoke`, `bazilion session revoke`). A bootstrap token replaced after the
 backup is the old one again: replace it again (`bazilion token replace`). Follow-ups still waiting in the backup run
-again, and Attention notices sent after the backup may be sent again. Restore only archives you
+again, and Attention notices sent after the backup may be sent again. Work in progress is not in
+a backup: a turn that was running when it was taken is not gone on with, and what an Agent had
+asked you then (a command to allow, a question, something to do, a secret) is not asked again.
+What that turn had written until then is in its conversation. Restore only archives you
 trust: the configuration it brings (MCP server commands, skills, Agent documents) runs as you.
 
 ## Reset and uninstall

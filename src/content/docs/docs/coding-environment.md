@@ -164,8 +164,14 @@ bazilion approval allow <id> --prefix "git push origin"   # a rule for other wor
 bazilion approval deny <id>
 ```
 
-An unanswered request is denied after five minutes. Turns with nobody to ask
-(schedules, inbox wakes, piped CLI) deny flagged commands.
+A request waits for your answer as long as it takes: nothing is denied because time passed.
+**Stop** ends the turn, and the request with it. It is kept in the home while it waits, so it is
+still there after Bazilion restarts or updates: on its card, in Attention, for `bazilion
+approval`, and posted again in the Agent's Telegram topic. Its Agent is held for it as before.
+Allowed then, the command has not run: the turn goes on, is told that you allowed it, and runs
+it again as it was without asking a second time; refused, it is told that and goes on without
+it. An answer sent while Bazilion is stopping is not taken: the request is there again after
+the start. Turns with nobody to ask (schedules, inbox wakes, piped CLI) deny flagged commands.
 
 **Always for this Agent** (on the card; `a` in a terminal chat; `--always` or `--prefix` with
 `bazilion approval allow`; **Always** on Telegram) allows the command and keeps a rule: from then on, that Agent's commands that start with the same words run

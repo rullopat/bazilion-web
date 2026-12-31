@@ -85,8 +85,8 @@ schedule stops future runs, not a turn that is already running.
 ## Attention
 
 **Attention** lists what needs you. First what an Agent is waiting on right now: a
-[question](/docs/questions/) it asked and a command waiting for your approval, soonest to expire
-first, each with the time it stops waiting. Then failed schedules, stopped exchanges between Agents,
+[question](/docs/questions/) it asked and a command waiting for your approval, the one that has
+waited longest first, since each waits until you answer. Then failed schedules, stopped exchanges between Agents,
 Agent queues paused after a daemon restart, and background turns that failed (a follow-up or a turn for new mail, one item per Agent
 and cause). Open the **Attention** page (the count in the top bar stays current, and the browser tab
 counts what waits for you) or:
@@ -104,8 +104,33 @@ background turn opens again when another fails for the same cause. **Try again**
 follow-up, turn for new mail or schedule run gives it once more, once what failed is set right
 ([Attention notifications](/docs/attention-notifications/#failed-background-turns)). Questions,
 commands and paused queues leave the list when you act on them; a question or a command
-also leaves it when it stops waiting, or when the daemon restarts. Attention items can also go to Telegram; see
+also leaves it when its turn is stopped. A restart or an update loses none of them. Attention items can also go to Telegram; see
 [Attention notifications](/docs/attention-notifications/).
+
+## What a stop does to running work
+
+An update waits for the turns that run, all but one that only waits for you. A restart of the
+service, the installer run again or a power cut wait for nothing. Since 0.104.0 that costs
+little:
+
+- **A turn that was running** goes on by itself when Bazilion has started again: a chat's, a
+  follow-up's, a Telegram message's, a schedule's run, and one an Agent's own background work
+  started. The Agent is told that Bazilion was stopped and has started again, that the step it
+  was at did not finish, and to check what it left before carrying on; the conversation shows
+  that as an update, **Bazilion started again**. A page that shows the conversation follows it
+  again.
+- **What waited for you** (a command or a tool to allow, a question, something to do, a
+  secret) is kept and waits again ([through a restart](/docs/questions/#through-a-restart)).
+- **Once, not in a loop.** A turn that already went on once and is cut again before one of its
+  own steps ended, or at the very step it was cut at before, is not taken up a second time,
+  since it may be what stops Bazilion: its follow-up or schedule run then shows as interrupted.
+  One that waits for you is kept all the same.
+- A turn cut before its message was saved in the conversation has nothing to go on with, and
+  ends as it did before.
+- A step that was cut is not undone and not finished: a command half run stays half run. The
+  Agent is told to look before it does it again.
+- A helper ends with the stop, and so does a summary being made ahead of time; a teammate's
+  message that was being read is given to its Agent again.
 
 ## Around a running Agent
 

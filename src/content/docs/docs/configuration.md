@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.103.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.104.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -354,6 +354,7 @@ The settings you are most likely to change:
 | `BAZILION_BROWSER_TAB_GROUPS` | `bazilion` | `team` puts each Team's tabs in your Chrome into a tab group of its own ([your running browser](/docs/tools/#your-running-browser)) |
 | `BAZILION_UPDATE_CHECK` | `true` | `false` stops the daily look for a newer release ([upgrade](/docs/getting-started/#upgrade)) |
 | `BAZILION_BACKUP_SCHEDULE` | `off` | `daily` or `weekly`: Bazilion backs itself up into `BAZILION_BACKUP_DIR`, keeps `BAZILION_BACKUP_KEEP` archives (7) and encrypts them to `BAZILION_BACKUP_RECIPIENT` when one is named ([backup](/docs/backup-recovery/#on-a-schedule)) |
+| `BAZILION_SUMMARIES_AHEAD` | `true` | `false`: a long conversation is summarised only when a turn gets to the end of its model's window, and that turn waits meanwhile ([summaries ahead of time](/docs/conversations/#summaries-ahead-of-time)) |
 | `BAZILION_PUBLIC_ORIGIN` | none | the HTTPS address other devices open Bazilion at, through Tailscale Serve ([private access](/docs/private-access/#set-up)) |
 | `BAZILION_RECORD_REQUESTS` | `false` | Developer tools: each request sent to the model is kept with its conversation ([developer tools](/docs/developer-tools/)) |
 

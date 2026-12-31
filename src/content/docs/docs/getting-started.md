@@ -216,8 +216,11 @@ installs it:
 
 1. After you confirm, Bazilion waits for the turns that are running, and for the videos and
    sounds being made, which the provider bills either way; **Do not update**, or
-   `bazilion update --cancel`, gives it up meanwhile. Background jobs are stopped and their
-   Agents told, as at any restart.
+   `bazilion update --cancel`, gives it up meanwhile. It does not wait for a turn that only
+   waits for you (a command to allow, a question): what it asked is kept, and the turn goes on
+   with your answer after the update
+   ([what a stop does to running work](/docs/operations/#what-a-stop-does-to-running-work)).
+   Background jobs are stopped and their Agents told, as at any restart.
 2. It installs the release beside the one that runs and starts it. Open pages say **Updating
    Bazilion** and come back by themselves, in about a minute.
 3. If the new release does not start, the one before is put back and started, with the database
@@ -244,7 +247,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.103.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.104.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -317,6 +320,12 @@ given in the daemon's environment as `MULTI_GUFO_URL` or `MULTI_GUFO_API_KEY` is
 (`LLAMA_SWAP_URL`, `LLAMA_SWAP_API_KEY`), and a script that names a model as `multi-gufo:<model>`
 names a provider that is no longer there. A home that searches memory by meaning on this server
 embeds its notes and messages once more.
+
+0.104.0 adds two tables to the database, both empty: one for the turns that run, one for what
+waits for your answer. There is nothing to do by hand. A turn that was running when the update
+stopped the release before it ended with that release, as turns did until then; from 0.104.0 on
+a stop no longer ends them
+([what a stop does to running work](/docs/operations/#what-a-stop-does-to-running-work)).
 
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop

@@ -175,7 +175,11 @@ A command that needs your [approval](/docs/coding-environment/#dangerous-command
 once**, **Always** and **Deny**: at once when the turn answers a message from the topic, and after
 half a minute when it waits in a chat on the web or in a terminal. **Always** keeps a rule for a
 command; for an MCP tool, the tool asks no more, for every Agent. Only the paired owner can use
-them. Once it is decided, there, on the web or by timing out, the message says how.
+them. Once it is decided, there or on the web, or its turn ends, the message says how. It waits
+as long as it takes. When Bazilion stops meanwhile, the message says that Bazilion was stopped
+before an answer, and the request is posted in the topic again once Bazilion has started, to be
+answered there as before; so are the questions of a card that still waits
+([through a restart](/docs/questions/#through-a-restart)).
 
 ## One topic, many conversations
 
