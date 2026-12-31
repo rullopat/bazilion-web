@@ -11,7 +11,7 @@ creates its home on first start; there is no separate `init` step.
 - **Nothing to install first** with the one-line installer: it brings its own Node.js. With npm,
   **Node.js `^26.12.1`** (26.12.1 or a later 26.x); the CLI refuses any other Node version.
 - **A model provider**: a ChatGPT account, an API key (OpenAI, Anthropic, Google and many others)
-  or a local server (LM Studio, Ollama, llama.cpp, multi-gufo).
+  or a local server (LM Studio, Ollama, llama.cpp, llama-swap).
 - **macOS or Linux**, both tested; the Docker sandbox is tested on Linux only. Or **Windows**,
   in [beta](#install-on-windows-beta).
 
@@ -244,7 +244,7 @@ command: a source checkout, an install that needs `sudo`, a daemon started alone
 
 **By hand,** and from any release before 0.68.0: run the one-line installer again, which updates
 Bazilion and restarts it where it runs in the background; or stop the daemon, run
-`npm install -g bazilion@0.102.0` and start Bazilion again. If you installed with npm first and
+`npm install -g bazilion@0.103.0` and start Bazilion again. If you installed with npm first and
 then ran the installer, the installer's copy runs: remove the old one with
 `npm uninstall -g bazilion`.
 
@@ -307,6 +307,16 @@ the background. A home that searches by meaning embeds every note once more, and
 message of the conversations where the embedding model is on a server of yours, which keeps that
 server busy for a while in a home with long conversations: until a message is embedded it is
 found by its words.
+
+0.103.0 calls the local server that serves many models behind one address by its own name: the
+provider that was `multi-gufo` is [`llama-swap`](/docs/configuration/#llama-swap). The update
+moves what the home holds under the old name: the saved address and key, the provider's chat
+models, and the model and fallback of every Agent, template and ability. Conversations stay as
+they were written and go on. Outside the home the names are yours to change: an address or a key
+given in the daemon's environment as `MULTI_GUFO_URL` or `MULTI_GUFO_API_KEY` is no longer read
+(`LLAMA_SWAP_URL`, `LLAMA_SWAP_API_KEY`), and a script that names a model as `multi-gufo:<model>`
+names a provider that is no longer there. A home that searches memory by meaning on this server
+embeds its notes and messages once more.
 
 **Going back to an earlier release.** A release refuses a home that a later one has already
 upgraded. Releases up to 0.62.0 call it incompatible and suggest a reset: do not reset it. Stop

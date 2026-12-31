@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.102.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.103.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -62,7 +62,7 @@ testing** (`--no-test`) skips the request and leaves the provider "Not tested ye
 | LM Studio | `lmstudio` | `LMSTUDIO_URL` (default `http://127.0.0.1:1234/v1`), optional `LMSTUDIO_API_KEY` |
 | Ollama | `ollama` | `OLLAMA_URL` (default `http://127.0.0.1:11434/v1`) |
 | llama.cpp | `llamacpp` | `LLAMACPP_URL` (default `http://127.0.0.1:9931/v1`, llama-server's own default) |
-| multi-gufo | `multi-gufo` | `MULTI_GUFO_URL` (default `http://127.0.0.1:9931/v1`), optional `MULTI_GUFO_API_KEY`; chat and media models ([multi-gufo](#multi-gufo)) |
+| llama-swap | `llama-swap` | `LLAMA_SWAP_URL` (default `http://127.0.0.1:9931/v1`, where multi-gufo puts it), optional `LLAMA_SWAP_API_KEY`; chat and media models ([llama-swap](#llama-swap)) |
 
 Many more are behind **Add a provider** (`bazilion provider list --all`): Azure OpenAI, Amazon
 Bedrock, Google Vertex AI, GitHub Copilot, DeepSeek, Mistral, xAI, Groq, Cerebras, Fireworks,
@@ -155,7 +155,7 @@ listed and an Agent's own model override are not rewritten; change them with
 #### Pictures
 
 A model that reads pictures gets the ones you attach and those its tools return, such as a browser
-screenshot. Pi's catalog says which models do; a local server (multi-gufo, llama.cpp, LM Studio,
+screenshot. Pi's catalog says which models do; a local server (llama-swap, llama.cpp, LM Studio,
 Ollama) says it for its own, asked at each turn. A model reads text only when its server says so or
 does not say, and so does one the catalog does not know on a hosted provider's endpoint.
 
@@ -166,33 +166,44 @@ send is [turned into words](/docs/tools/#speech) when a transcription model is c
 #### Reasoning levels
 
 An Agent's reasoning level (its **Agent** tab, its template, `--reasoning`) is `off`, `minimal`,
-`low`, `medium`, `high`, `xhigh` or `max`. multi-gufo says which of them each of its models has: the
-**Reasoning** menu then offers those only, and `bazilion provider models multi-gufo` lists them. An
-Agent set to a level its model lacks runs at the next one up the model has, else the next one down;
-for multi-gufo's models the menu says which.
+`low`, `medium`, `high`, `xhigh` or `max`. llama-swap says which of them each of its models has,
+where its configuration states them (multi-gufo's does): the **Reasoning** menu then offers those
+only, and `bazilion provider models llama-swap` lists them. An Agent set to a level its model
+lacks runs at the next one up the model has, else the next one down; the menu says which.
 
 **Model's default** (`--reasoning default`), offered for local models, sends no level: the server
-decides. From multi-gufo 0.5.0 on the menu names the level that is. On a hosted model it means
-`medium`. LM Studio, Ollama and llama.cpp are sent no level, whatever the Agent is set to.
+decides. A stack made by multi-gufo 0.5.0 or later says which level that is, and the menu names
+it. On a hosted model it means `medium`. LM Studio, Ollama and llama.cpp are sent no level,
+whatever the Agent is set to.
 
-### multi-gufo
+### llama-swap
 
-[multi-gufo](https://github.com/rullopat/multi-gufo) runs Gufo's models behind llama-swap at one
-address: chat, pictures, speech, transcription, video, music, embeddings and reranking. Connect it with **Add** on **Accounts and apps**; it needs a key only when llama-swap asks for one. Set
-it up with `multi-gufo pull extended && multi-gufo gen` to have a model of every kind.
+[llama-swap](https://github.com/mostlygeek/llama-swap) puts many local models behind one address
+and loads each when it is asked. [multi-gufo](https://github.com/rullopat/multi-gufo) sets one up
+with Gufo's models of every kind: chat, pictures, speech, transcription, video, music, embeddings
+and reranking. Connect it with **Add** on **Accounts and apps**, at the address multi-gufo gives
+it or at the one you give (`LLAMA_SWAP_URL`): one you start yourself listens on port 8080 unless
+told otherwise. It needs a key only when its configuration asks for one. To have a model of every
+kind, set it up with `multi-gufo pull extended && multi-gufo gen`.
 
-Bazilion goes by what its listing says each model makes, never by a model's name. **Chat** offers
-its chat models, each with its context window and whether it reads pictures, and a new connection starts with `chat`. **Images**, **Video**, **Music and
-sound**, **Speech** and **Transcription** each offer the models it lists for them, as
-`multi-gufo:<model>`, asked when the chooser opens; a speech model is offered when it names its
-voices. [Memory search](/docs/tools/#memory-search) runs on its embedding model (`multi-gufo:embed`) and its reranker (`multi-gufo:rerank`). Its page, after **Refresh**, and `bazilion provider models multi-gufo` say which setting takes each of its
-other models.
+Up to 0.102.0 this provider was called `multi-gufo`. The
+[update](/docs/getting-started/#upgrade) moves what a home holds under that name.
+
+Its list says what each model makes where its configuration says it, as multi-gufo's does, and
+Bazilion goes by that, never by a model's name. **Chat** offers its chat models, each with its
+context window and whether it reads pictures, and a new connection starts with `chat`.
+**Images**, **Video**, **Music and sound**, **Speech** and **Transcription** each offer the models
+it lists for them, as `llama-swap:<model>`, asked when the chooser opens; a speech model is
+offered when it names its voices. [Memory search](/docs/tools/#memory-search) runs on its
+embedding model (`llama-swap:embed`) and its reranker (`llama-swap:rerank`). Its page, after
+**Refresh**, and `bazilion provider models llama-swap` say which setting takes each of its other
+models. A model its configuration says nothing of is a chat model, as on any other local server.
 
 ```sh
-bazilion provider connect multi-gufo
-bazilion provider models multi-gufo
-bazilion config set BAZILION_IMAGE_MODEL multi-gufo:image
-bazilion provider models multi-gufo chat,chat-1m   # both sizes in Chat
+bazilion provider connect llama-swap
+bazilion provider models llama-swap
+bazilion config set BAZILION_IMAGE_MODEL llama-swap:image
+bazilion provider models llama-swap chat,chat-1m   # both sizes in Chat
 ```
 
 From multi-gufo 0.4.1 each model has its own name (`qwen4-35b`), and what it is for is another
@@ -209,11 +220,45 @@ conversation you expect to be very long; the plain one is compacted near its win
 other. A turn reads the window from the listing, so it knows it before the model is loaded.
 
 A model loads when it is first asked, from seconds to a few minutes: a tool says so under its call.
-Bazilion sets no time limit on a multi-gufo request; stopping the turn ends it. What the server
-refuses reaches the Agent in its words. Video needs multi-gufo 0.3.0 or later: it goes to
-llama-swap's own `/v1/videos`, which keeps the video model loaded until the video is downloaded.
-A music or sound job still ends if llama-swap swaps its model out for another request meanwhile,
-and sound effects need a music model that makes them.
+Bazilion sets no time limit on a llama-swap request; stopping the turn ends it. What the server
+refuses reaches the Agent in its words. Video needs a stack made by multi-gufo 0.3.0 or later: it
+goes to llama-swap's own `/v1/videos`, which keeps the video model loaded until the video is
+downloaded. A music or sound job still ends if llama-swap swaps its model out for another request
+meanwhile, and sound effects need a music model that makes them.
+
+#### Whichever model is loaded
+
+Loading a model takes time, and a large one often has to make room first. llama-swap can give
+several models one more name, a selector: asked by it, the server answers with one of them,
+chosen at each request, one already loaded before one it would have to load. An Agent whose work a
+small model does can so be given "a small model, or a larger one": while a large model is loaded
+for other work, that one answers, and nothing is unloaded and loaded again for the Agent.
+
+multi-gufo 0.7.0 or later writes three of them for a stack that sorts its text models by size:
+`at-least-small`, `at-least-medium` and `at-least-large`. In a configuration of your own:
+
+```yaml
+selectors:
+  small-or-larger:
+    strategy: warm
+    targets: [small-model, large-model]
+```
+
+Bazilion lists a selector among the server's chat models when every model it names is a chat
+model the server lists. Its page and `bazilion provider models llama-swap` say which models it
+stands for, and it is chosen like any other model: for an Agent, a template, a fallback. Since any
+of its models may answer the next request:
+
+- its context window is the smallest of theirs, and a conversation is summarized by that one: a
+  single model with a small window makes the whole name that small;
+- it reads pictures only when all of them do;
+- the **Reasoning** menu offers the levels all of them have. When they share none, no level is
+  sent, and each model reasons at its own default.
+
+A reply says which model answered, beside its time, where the server names another model than the
+one asked, as it does for a selector. Which model answers is the server's choice at every request:
+Bazilion does not keep a conversation on the model that began it, and a model that takes one over
+reads it from its start. Selectors of embedding, reranking and media models are not offered.
 
 ### The fallback model
 
@@ -295,7 +340,7 @@ The settings you are most likely to change:
 | `BAZILION_MEMORY_SEARCH` | `meaning` | `keywords` or `reranked`: how Agents find their Team's notes ([memory search](/docs/tools/#memory-search)) |
 | `BAZILION_MEMORY_EMBEDDINGS` | none | the embedding model a search by meaning runs on, as `provider:model`; without one notes are found by their words ([memory search](/docs/tools/#memory-search)) |
 | `BAZILION_MEMORY_EMBEDDINGS_FALLBACK` | none | the embedding model asked when the first one's provider cannot answer; it embeds every note too |
-| `BAZILION_MEMORY_RERANKER` | none | the reranker a reranked search runs on, as `provider:model`, of llama.cpp or multi-gufo |
+| `BAZILION_MEMORY_RERANKER` | none | the reranker a reranked search runs on, as `provider:model`, of llama.cpp or llama-swap |
 | `BAZILION_MEMORY_RERANKER_FALLBACK` | none | the reranker asked when the first one's provider cannot answer |
 | `BAZILION_WEB_SEARCH` | `auto` | `brave`, `searxng`, `tavily`, `exa`, `native` or `off` ([web research](/docs/tools/#web-research)) |
 | `BAZILION_IMAGE_MODEL` | `off` | the image model and account ([image generation](/docs/tools/#image-generation)) |
