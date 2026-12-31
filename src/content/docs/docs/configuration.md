@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.101.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.102.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -294,7 +294,9 @@ The settings you are most likely to change:
 | `BAZILION_BASH_APPROVAL` | `off` | `ask` pauses flagged shell commands until you allow them; `review` asks a review model first |
 | `BAZILION_MEMORY_SEARCH` | `meaning` | `keywords` or `reranked`: how Agents find their Team's notes ([memory search](/docs/tools/#memory-search)) |
 | `BAZILION_MEMORY_EMBEDDINGS` | none | the embedding model a search by meaning runs on, as `provider:model`; without one notes are found by their words ([memory search](/docs/tools/#memory-search)) |
+| `BAZILION_MEMORY_EMBEDDINGS_FALLBACK` | none | the embedding model asked when the first one's provider cannot answer; it embeds every note too |
 | `BAZILION_MEMORY_RERANKER` | none | the reranker a reranked search runs on, as `provider:model`, of llama.cpp or multi-gufo |
+| `BAZILION_MEMORY_RERANKER_FALLBACK` | none | the reranker asked when the first one's provider cannot answer |
 | `BAZILION_WEB_SEARCH` | `auto` | `brave`, `searxng`, `tavily`, `exa`, `native` or `off` ([web research](/docs/tools/#web-research)) |
 | `BAZILION_IMAGE_MODEL` | `off` | the image model and account ([image generation](/docs/tools/#image-generation)) |
 | `BAZILION_VIDEO_MODEL` | `off` | the video model and account ([video and sound](/docs/tools/#video-and-sound)) |
@@ -362,7 +364,7 @@ daemon refuses too. See [Upgrade](/docs/getting-started/#upgrade) and
   agents/<id>/                # SOUL.md ROLE.md IDENTITY.md [BOOTSTRAP.md], sessions/, uploads/, [requests/]
   teams/<slug>/               # Team workspace (a directory, or a symlink to a project)
   memory/<team>/              # a Team's memory notes
-  memory/.search.sqlite       # the search index of every Team's notes, made again from them
+  memory/.search.sqlite       # the search index of notes and conversations, made again from them
   profiles/<id>/              # Agent templates
   skills/<name>/              # SKILL.md and helper files
   browsers/<agent-id>/        # managed browser profile (cookies, logins)

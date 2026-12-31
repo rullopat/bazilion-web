@@ -1,11 +1,85 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.101.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.102.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.102.0
+
+Published **2026-12-31**. Every model an Agent's tools use is chosen from a menu, with a fallback
+beside it, and an Agent's memory search also finds what was said in its own conversations, every
+message of them. The database schema stays at 21; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.102.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.102.0`.
+
+### A menu and a fallback for every model
+
+- **Memory search.** On **Setup → What Agents can do**, the **Embedding model** and the
+  **Reranker** are menus of what your connected accounts have, where they were typed as
+  `provider:model`. See [memory search](/docs/tools/#memory-search).
+- **What a menu holds.** A hosted provider's embedding models once its key is saved; of a local
+  server whose list says what each model is for (multi-gufo), the ones that embed or rerank; of
+  one that does not say (LM Studio, Ollama, llama.cpp), every model it lists. An empty menu names
+  the providers to connect.
+- **Each has a fallback**, asked when the first model's provider cannot answer a search. An
+  embedding fallback embeds every note too, so that it can step in at once, and the two can
+  change places with nothing embedded again.
+- **Commands.** The review model has a fallback, asked when the review model cannot be reached.
+- **Posts on X.** The model that searches X is a menu of xAI's models, with a fallback.
+- **In a terminal.** `bazilion config set` checks a model as Setup does, `bazilion config list`
+  says which models your accounts have, and `bazilion memory status` shows the fallbacks.
+
+### What was said in conversations, in the memory search
+
+- **Every message of an Agent's conversations is in the memory index:** what was written to it
+  and what it replied, in all of its conversations. What tools were called with and what they
+  printed stays out, and the credentials Bazilion keeps are taken out. See
+  [what was said in conversations](/docs/tools/#what-was-said-in-conversations).
+- **`memory_search` lists two groups:** the Team's notes as before, then the messages of the
+  Agent's own conversations that answer, each with its conversation and its number, from which
+  `recall` reads on. Of the conversation it is asked in, it lists what a summary has replaced:
+  the rest is still before the Agent.
+- **Only the Agent whose conversations they are is shown them**, not the rest of its Team.
+- **Only your own servers read them.** What a conversation said goes to an embedding model or a
+  reranker of LM Studio, Ollama, llama.cpp or multi-gufo, never to a hosted one. With an
+  embedding model of OpenAI, Google Gemini or Mistral, notes are found as you chose and
+  conversations by their words.
+- **`recall` takes a sentence.** It lists the messages that hold every word first, then those
+  that hold some of them, the rarer words counting more. Before, a message was found only when
+  it held every word.
+- **How often the right message is found.** On three made-up Agents with 2,146 messages and 36
+  questions with a known answer, it comes first for 44% by words, 78% by meaning and 83% with a
+  reranker, and is among the ten shown for 61%, 92% and 94%.
+
+### Upgrading
+
+- The search index is made again at the first start: the notes are indexed again, and embedded
+  again where the home searches by meaning.
+- Every conversation is read once, in the background. Where the embedding model is on a server
+  of yours, their messages are embedded after the notes, which keeps that server busy for a
+  while in a home with long conversations. Until a message is embedded it is found by its words.
+- The database stays at schema 21, so 0.101.0 opens the home again. It then makes its own index
+  again.
+
+### Limits
+
+- What tools printed is not in the index: `recall` reads it, in the conversation it is in.
+- A search by meaning shows its nearest messages also when none of them answers the question, as
+  it does notes.
+- With a hosted embedding model, conversations are found by their words.
 
 ## Bazilion 0.101.0
 
@@ -493,51 +567,3 @@ rules from `SOUL.md` into `ROLE.md`; each `SOUL.md` as it was is kept in
   something else stays with that turn.
 - The files sent are copies made when the message is sent, and a request worked on again after a
   restart starts over.
-
-## Bazilion 0.98.2
-
-Published **2026-12-22**. Pi 1.11.0, which brings Claude
-Opus 5.6, Claude Sonnet 5.6 and Gemini Helium, and every dependency at its newest patch or minor
-release, two of them with security fixes. The embedded Pi engine is now 1.11.0; the database
-schema stays at 18. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.98.2).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.98.2`. The schema is the same as 0.94.0's, so 0.94.0 to 0.98.1 open
-a home 0.98.2 has run.
-
-### Added
-
-- **New models, from Pi 1.11.0.** Claude Opus 5.6 and Claude Sonnet 5.6 on Anthropic, and through
-  OpenRouter, Vercel AI Gateway and OpenCode, cached for an hour as the other Claude models are.
-  Gemini Helium on Google, GitHub Copilot, Radius and the gateways. Add them under
-  **Setup → Models**; see [Chat models](/docs/configuration/#chat-models).
-
-### Changed
-
-- **What Agents meet with Pi 1.11.0.** A tool that only code mode reaches, called directly, says to
-  call it from a script; `read` names the file of each picture it reads; the file tools keep a
-  leading `@` in a path and, in a turn on the host, find a file whose name spells its spaces
-  another way (a macOS screenshot's); Opus 5.6 and Sonnet 5.6 take a tool whose schema they cannot
-  enforce instead of refusing the request.
-- **Dependencies** at their newest patch and minor releases. Playwright 1.66.1's own Chromium is
-  161; a Chromium Bazilion already downloaded is used as before, so an update downloads no browser.
-
-### Fixed
-
-- **ws 8.23.4** fixes two ways a remote peer could stall a WebSocket server, which the daemon uses
-  for the Chrome extension's connection and an Agent's browser.
-- **Hono 5.0.5** cancels a streaming answer to a HEAD request, which before ran on as for a GET.
-- **DOMPurify 3.5.2** hardens the sanitizer the web UI cleans Markdown with.
-
-### Limits
-
-- In a turn in Docker, the file tools do not yet try other spellings of a name.

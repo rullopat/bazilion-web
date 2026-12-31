@@ -33,6 +33,8 @@ A **Team template** spawns a whole Team at once.
 Team memory is Markdown in an index of Bazilion's own, searched by meaning with an embedding
 model of one of your providers, a local server's included. One member writes a decision down;
 another finds it later, asked in other words. It is a Team resource, not a per-Agent transcript.
+An Agent's own search also finds what was said in its conversations, which no other Agent is
+shown.
 
 ### A mailbox and a scheduler
 
