@@ -92,12 +92,13 @@ takes one as `provider:model`):
 
 - **Embedding model** (`BAZILION_MEMORY_EMBEDDINGS`): of OpenAI, Google Gemini or Mistral with the
   key saved for them (`openai:text-embedding-3-small`), or of LM Studio, Ollama, llama.cpp
-  (llama-server started with `--embeddings`) or multi-gufo at their addresses
-  (`ollama:embeddinggemma`, `multi-gufo:embed`).
-- **Reranker** (`BAZILION_MEMORY_RERANKER`): of multi-gufo (`multi-gufo:rerank`) or llama.cpp
+  (llama-server started with `--embeddings`) or llama-swap at their addresses
+  (`ollama:embeddinggemma`, `llama-swap:embed`).
+- **Reranker** (`BAZILION_MEMORY_RERANKER`): of llama-swap (`llama-swap:rerank`) or llama.cpp
   (llama-server started with `--reranking`).
 
-A server whose list says what each model is for (multi-gufo) has in a menu the models that do it.
+A server whose list says what each model is for (a llama-swap that multi-gufo set up) has in a
+menu the models that do it.
 LM Studio, Ollama and llama.cpp do not say, so a menu has every model they list, and one that
 cannot do it says so when it is asked. A menu with nothing in it names the providers to connect.
 
@@ -141,7 +142,7 @@ Agent. No other Agent is shown them, not one of the same Team either; `bazilion 
 and the Team's memory in the web UI show notes alone.
 
 What a conversation said goes only to models on your own servers: LM Studio, Ollama, llama.cpp or
-multi-gufo, at the address you gave. With an embedding model of OpenAI, Google Gemini or Mistral,
+llama-swap, at the address you gave. With an embedding model of OpenAI, Google Gemini or Mistral,
 notes are found as you chose and conversations by their words. **Conversations** on the Memory
 search page and `bazilion memory status` say how many messages the index holds, how an Agent
 finds its own, and which of the chosen models are not sent them.
@@ -510,7 +511,7 @@ it, or with
 | `openai:gpt-image-2` | `OPENAI_API_KEY`; billed per image by OpenAI |
 | `openrouter:google/gemini-3.1-flash-image` | `OPENROUTER_API_KEY`; billed by OpenRouter |
 | `openrouter:openai/gpt-image-2` | `OPENROUTER_API_KEY`; billed by OpenRouter |
-| `multi-gufo:<model>` | A picture model your [multi-gufo](/docs/configuration/#multi-gufo) server lists; runs on your own hardware |
+| `llama-swap:<model>` | A picture model your [llama-swap](/docs/configuration/#llama-swap) server lists; runs on your own hardware |
 
 A template or an Agent can have a model of its own, and a
 [fallback](/docs/configuration/#a-model-and-a-fallback-for-each-ability) can stand in when the
@@ -520,7 +521,7 @@ The Agent can give pictures to start from (`references`): files in the workspace
 for an edit, a variation or a style. With `background: true` the call answers at once and the
 Agent is woken to show the picture when it is ready.
 
-At most four calls per turn, each waiting up to 180 seconds (a multi-gufo model as long as it
+At most four calls per turn, each waiting up to 180 seconds (a llama-swap model as long as it
 takes to load and draw). Nothing is retried, and a call that
 failed after the request was sent may still have been billed. Set spending limits in the
 provider's own account.
@@ -538,10 +539,10 @@ Agent's Telegram topic. Each is off until you choose a model for
 | `BAZILION_VIDEO_MODEL` | `xai:grok-imagine-video-1.5` | `XAI_API_KEY`; 1 to 15 seconds |
 | | `google:gemini-omni-1.2-flash` | `GEMINI_API_KEY`; 3 to 15 seconds, landscape or portrait |
 | | `minimax:MiniMax-H3` | `MINIMAX_API_KEY`; 4 to 15 seconds |
-| | `multi-gufo:<model>` | A video model your [multi-gufo](/docs/configuration/#multi-gufo) server lists (multi-gufo 0.3.0 or later); on your own hardware |
+| | `llama-swap:<model>` | A video model your [llama-swap](/docs/configuration/#llama-swap) server lists (one set up by multi-gufo 0.3.0 or later); on your own hardware |
 | `BAZILION_AUDIO_MODEL` | `elevenlabs:music_v2_5` | `ELEVENLABS_API_KEY`; music and sound effects |
 | | `google:lyria-3.5` | `GEMINI_API_KEY`; music, with its lyrics |
-| | `multi-gufo:<model>` | A music model your multi-gufo server lists; music, and sound effects where the model makes them |
+| | `llama-swap:<model>` | A music model your llama-swap server lists; music, and sound effects where the model makes them |
 
 A video always runs in the background: the Agent is woken in the same conversation when it is
 saved, or with the provider's reason. Music and sound wait, or run in the background. Bazilion
@@ -566,7 +567,7 @@ voices with a sample, or with `bazilion config set BAZILION_SPEECH_MODEL …` an
 | `google:gemini-3.8-flash-tts` | `GEMINI_API_KEY` (WAV: Telegram shows it as a file) |
 | `xai:tts` | `XAI_API_KEY` |
 | `minimax:speech-2.8-hd` | `MINIMAX_API_KEY` |
-| `multi-gufo:<model>` | A speech model your [multi-gufo](/docs/configuration/#multi-gufo) server lists with its voices (WAV) |
+| `llama-swap:<model>` | A speech model your [llama-swap](/docs/configuration/#llama-swap) server lists with its voices (WAV) |
 
 A **Transcription** model turns speech into words: voice notes and audio you send (before the
 turn), dictation with the microphone beside the paperclip (on `https://` or this computer), and
@@ -574,8 +575,8 @@ turn), dictation with the microphone beside the paperclip (on `https://` or this
 `BAZILION_TRANSCRIPTION_MODEL` is `openai:gpt-transcribe`, `google:gemini-3.5-transcribe`,
 `xai:grok-voice-transcribe-2.0`, `groq:whisper-large-v3-turbo`,
 `mistral:voxtral-mini-transcribe-3` or `elevenlabs:scribe_v3`, each on its provider's key and up
-to the largest file it takes, or `multi-gufo:<model>` for a transcription model your
-[multi-gufo](/docs/configuration/#multi-gufo) server lists.
+to the largest file it takes, or `llama-swap:<model>` for a transcription model your
+[llama-swap](/docs/configuration/#llama-swap) server lists.
 
 ## Files in and out
 

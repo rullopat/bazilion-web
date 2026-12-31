@@ -1,11 +1,88 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.102.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.103.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.103.0
+
+Published **2026-12-31**. The local server that serves many models behind one address is called
+by its own name, llama-swap, and an Agent on it can be given a name that stands for several
+models and is answered by whichever of them is loaded. The database schema moves to 22; the
+embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.103.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.103.0`. The schema changes: once 0.103.0 has run a home, 0.99.6 to
+0.102.0 refuse to open it and leave it untouched; to go back, put back the copy of the database
+the upgrade keeps in `upgrades/` ([upgrading](/docs/getting-started/#upgrade)).
+
+### A model that is whichever one is loaded
+
+- **A selector** is llama-swap's name for several models, among which the server picks at each
+  request, one that is loaded before one it would have to load. An Agent whose work a small model
+  does can be given "a small model, or a larger one": while a large model is loaded for other
+  work it answers, and nothing is unloaded and loaded again. See
+  [whichever model is loaded](/docs/configuration/#whichever-model-is-loaded).
+- **multi-gufo 0.7.0 writes three such names** for a stack that sorts its text models by size:
+  `at-least-small`, `at-least-medium` and `at-least-large`. A llama-swap you configure yourself
+  can name its own.
+- **It is listed among the server's chat models:** on **Setup → Accounts and apps**, in every
+  model menu and in `bazilion provider models llama-swap`, with its name, its description and the
+  models it stands for. Bazilion has no minimum or maximum setting of its own: the sizes are the
+  server's names.
+- **What it can do is what all of its models can.** Its context window is the smallest of theirs,
+  it reads pictures only when all of them do, and the **Reasoning** menu offers the levels they
+  share. When they share none, no level is sent and each reasons at its own default. All of this
+  is read from the server's list, and nothing is loaded to know it.
+- **Which model answered** is on each reply, beside its time, where the server names another
+  model than the one asked, as it does for a selector.
+
+### Changed
+
+- **The provider that was `multi-gufo` is `llama-swap`:** Bazilion reads llama-swap's list of
+  models and sends llama-swap every request, whether multi-gufo wrote its configuration or you
+  did. It is connected with `bazilion provider connect llama-swap`, its settings are
+  `LLAMA_SWAP_URL` and `LLAMA_SWAP_API_KEY`, and its models are named `llama-swap:<model>`. Its
+  default address stays the one multi-gufo uses. See [llama-swap](/docs/configuration/#llama-swap).
+- **A llama-swap whose configuration says nothing of its models is recognized too**, and lists
+  chat models like any other local server.
+
+### Upgrading
+
+- **The update moves what a home holds under the old name:** the saved address and key, the
+  provider's chat models, and the model and fallback of every Agent, template, Team template and
+  ability, with the settings that name one of its models.
+- **Conversations stay as they were written**, and go on. Usage counts what the provider used
+  before and after the update together.
+- **Outside the home, the names are yours to change.** An address or a key given in the daemon's
+  environment as `MULTI_GUFO_URL` or `MULTI_GUFO_API_KEY` is no longer read: name it
+  `LLAMA_SWAP_URL` or `LLAMA_SWAP_API_KEY`. A script that names a model as `multi-gufo:<model>`
+  names a provider that is no longer there.
+- **Memory search:** a home that searches by meaning on this server embeds its notes and messages
+  once more, since a vector is kept by its model's name.
+- **Nothing changes for an Agent until you choose a selector for it:** tick the names under
+  **Setup → Accounts and apps → llama-swap → Choose models**, then pick one as the model of an
+  Agent or a template.
+
+### Limits
+
+- A conversation must fit the smallest model a selector stands for.
+- The model can change from one request to the next, inside a turn too. The one that takes over
+  reads the whole conversation again.
+- Selectors of embedding, reranking or media models are not listed, and stay out of Memory
+  search's menus.
 
 ## Bazilion 0.102.0
 
@@ -364,7 +441,7 @@ open a home 0.99.3 has run.
 - **Two sizes of one model are told apart.** Each chat model shows its window where it is chosen:
   `qwen4-35b` with 524,288 tokens and `qwen4-35b-1m` with 1,048,576. Bazilion never moves a
   conversation from one to the other; choose the `-1m` model for one you expect to be very long.
-  See [multi-gufo](/docs/configuration/#multi-gufo).
+  See [multi-gufo](/docs/configuration/#llama-swap).
 - **A model's other names can be chosen.** From 0.4.1 a model has its own name, and what it is
   for (`chat`, `chat-1m`, `image`, `video`) is another name the server gives it. Both are offered,
   in Chat and in every media chooser, and the other name says which model it is now: `chat`
@@ -493,77 +570,3 @@ Or `npm install -g bazilion@0.99.1`. The schema is the same as 0.99.0's, so 0.99
   and a message in an exchange you stopped is not tried again: their items have no **Try again**.
 - A failed turn for new mail is listed in Attention until Bazilion restarts; the message stays
   failed in the Mailbox, where **Try again** still works.
-
-## Bazilion 0.99.0
-
-Published **2026-12-23**. Agents' requests to each other are
-tracked from start to end, and an Agent's role moves into a file of its own that its teammates
-read as its card. Both change commands and files that 1.0 keeps, so they come before it. The
-embedded Pi engine stays at 1.11.0; the database schema goes from 18 to 19. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.99.0`. The schema changes: once 0.99.0 has run a home, 0.94.0 to
-0.98.2 refuse to open it and leave it untouched; to go back, put back the copy of the database
-the upgrade keeps in `upgrades/` ([upgrading](/docs/getting-started/#upgrade)).
-
-### Added
-
-- **Requests between Agents have a state:** waiting, being worked on, answered, read, failed (with
-  the reason), withdrawn or stopped, kept across a restart. The Mailbox, `bazilion inbox list`
-  and `inbox show` show it. When the turn working on a request fails, its sender is told why,
-  where it asked; a request being worked on when Bazilion stopped is waiting again at the next
-  start. See the [Mailbox](/docs/concepts/#mailbox).
-- **A request opens a conversation of its own** on the Agent that gets it, titled after its sender
-  and its first line ("From Ada: …"), where the rest of that exchange goes. The conversation you
-  have open stays the active one; the menu marks the ones a request opened.
-- **`withdraw_message`** takes back a message: one still waiting is never delivered, and a turn
-  started for it is stopped. **`send_message` takes files**, also across Teams: the recipient
-  gets copies in `uploads/messages/<message-id>/`.
-- **Going on now** and `bazilion team exchange list` show each message still open in an exchange.
-- **An Agent's role in `ROLE.md`, and its card.** What an Agent does and the rules it keeps are
-  in `ROLE.md`, beside `SOUL.md` (who it is) and `IDENTITY.md` (its name and look). `agent_card`
-  and `bazilion agent card` show a teammate `IDENTITY.md` and `ROLE.md`, another Team the role
-  alone, and nobody `SOUL.md`. **Soul and identity** has a ROLE.md tab, and templates have one.
-
-### Changed
-
-- **`wait_for_reply`** returns as soon as something changes and waits as long as the turn lasts,
-  or for `timeout_ms`; the fixed 30 seconds are gone. **`send_message`** says whether the
-  recipient reads the message now or is busy.
-- A role given when an Agent is added, and a rule you give it, go to `ROLE.md`. The built-in
-  `SOUL.md`'s **Vibe** section is now **Voice**.
-- A message an Agent repeats in an exchange is refused and its sender told, as before; the
-  exchange goes on, where the guide said it stopped.
-
-### Fixed
-
-- A schedule you add runs in the conversation that was active when you added it, as the guide
-  says; before, it ran in whichever one was active when it fired.
-- A message's sender is the Agent of the turn that sent it, and the files it lists and the notice
-  that a request failed are the daemon's to write. A quiet message is never told it must be
-  answered, a `reply_to` that names no message is refused, and `bazilion inbox stopped` lists
-  the 50 its help names.
-
-### Upgrading
-
-At the first start every message gets the state its record shows (waiting when unread, answered
-when replied to, stopped when you stopped its exchange, read otherwise), and every conversation
-from before stays one with you. Each Agent and template moves its role and its **How you work**
-rules from `SOUL.md` into `ROLE.md`; each `SOUL.md` as it was is kept in
-`upgrades/role-files-<time>/`.
-
-### Limits
-
-- Withdrawal stops only a turn started for the message; a message taken into a turn about
-  something else stays with that turn.
-- The files sent are copies made when the message is sent, and a request worked on again after a
-  restart starts over.
