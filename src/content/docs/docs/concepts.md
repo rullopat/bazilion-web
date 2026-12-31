@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.101.0 bundles Pi 1.12.0,
+worker processes and the long-lived browser and MCP connections. Version 0.102.0 bundles Pi 1.12.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -177,7 +177,9 @@ too, by an embedding model of one of your providers
 paths such as `notes/topic.md`. A folder can say what it holds, which every search hit in it
 carries, and a search can keep to the notes whose front matter matches. You can search, browse
 and edit the notes, and say what folders hold, under **Team** in the side panel or with
-`bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md` instead.
+`bazilion memory`. Personal notes belong in the Agent's own `IDENTITY.md` instead. An Agent's
+search also lists what was said in its own conversations, which no other Agent is shown
+([what was said in conversations](/docs/tools/#what-was-said-in-conversations)).
 
 ## Mailbox
 

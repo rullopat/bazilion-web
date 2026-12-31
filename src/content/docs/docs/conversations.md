@@ -96,9 +96,13 @@ conversation menu and in `bazilion conversation list`; **Manage → Usage** adds
   conversation.
 - The Agent can reread the summarised messages: when the summary leaves out a detail it needs,
   such as an exact value, a link or your own words, it searches and reads them with `recall`. The
-  step shows as **Searched older messages for …** or **Reread older messages**. The same tool
-  searches the Agent's other conversations, every message of them, and reads one, when you refer
-  to something said or found there; it never sees another Agent's conversations.
+  step shows as **Searched older messages for …** or **Reread older messages**. A search lists the
+  messages that hold every word first, then those that hold some of them, so a question written
+  as a sentence finds something too. The same tool searches the Agent's other conversations, every
+  message of them, and reads one, when you refer to something said or found there; it never sees
+  another Agent's conversations. The Agent's memory search finds what its conversations said as
+  well, beside its Team's notes
+  ([what was said in conversations](/docs/tools/#what-was-said-in-conversations)).
 - `/compact` in the web chat, or `bazilion agent chat-compact <agent>`, does the same at once. It
   is a model call, like each automatic summary. What you type after it (`/compact keep the budget
   figures`) tells the summary what to keep, as `chat-compact --instructions` does.

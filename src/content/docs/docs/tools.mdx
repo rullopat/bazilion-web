@@ -21,7 +21,7 @@ tools, `agent_create` and the ones that ask you something.
 | --- | --- |
 | `bash`, `read`, `edit`, `write`, `grep`, `find`, `ls`, `apply_patch` | Work in the Team directory, on the host or in Docker ([coding](/docs/coding-environment/)) |
 | `job_list`, `job_output`, `job_input`, `job_stop` | Commands started with `bash` in the background: a dev server, a watcher, a long build ([background jobs](/docs/coding-environment/#background-jobs)) |
-| `memory_write`, `memory_read`, `memory_search`, `memory_list`, `memory_folder` | The Team's shared Markdown memory, [searched by meaning](#memory-search); `memory_read` reads part of a long note, `memory_folder` says what a folder holds |
+| `memory_write`, `memory_read`, `memory_search`, `memory_list`, `memory_folder` | The Team's shared Markdown memory, [searched by meaning](#memory-search); `memory_read` reads part of a long note, `memory_folder` says what a folder holds, and `memory_search` also lists [what the Agent's own conversations said](#what-was-said-in-conversations) |
 | `recall` | Searches and rereads the conversation's messages a summary replaced, and the Agent's other conversations ([compact and context](/docs/conversations/#compact-and-context)) |
 | `home_read`, `home_write`, `home_edit`, `home_list`, `bootstrap_done` | The Agent's own `SOUL.md`, `ROLE.md` and `IDENTITY.md`; `home_edit` changes one passage, such as a rule under **How you work** in `ROLE.md`; `bootstrap_done` ends its first conversation and is there until then |
 | `user_md_get`, `user_md_write` | What is written about you: About you, which every Team reads, and the Team's own notes ([About you](/docs/concepts/#about-you-and-memory)) |
@@ -86,8 +86,9 @@ How Agents find their Team's notes is **Memory search** on **Setup → What Agen
 - **By meaning, reranked** (`reranked`): a reranker then reads what was found and puts first the
   note that answers best. One more model to ask at every search.
 
-The models are your providers': Bazilion runs none itself and downloads none. Name them on the
-same page, as `provider:model`:
+The models are your providers': Bazilion runs none itself and downloads none. Choose them on the
+same page, from menus of the models your connected accounts have for it (`bazilion config set`
+takes one as `provider:model`):
 
 - **Embedding model** (`BAZILION_MEMORY_EMBEDDINGS`): of OpenAI, Google Gemini or Mistral with the
   key saved for them (`openai:text-embedding-3-small`), or of LM Studio, Ollama, llama.cpp
@@ -96,13 +97,23 @@ same page, as `provider:model`:
 - **Reranker** (`BAZILION_MEMORY_RERANKER`): of multi-gufo (`multi-gufo:rerank`) or llama.cpp
   (llama-server started with `--reranking`).
 
+A server whose list says what each model is for (multi-gufo) has in a menu the models that do it.
+LM Studio, Ollama and llama.cpp do not say, so a menu has every model they list, and one that
+cannot do it says so when it is asked. A menu with nothing in it names the providers to connect.
+
+Each of the two has a **fallback** beside it (`BAZILION_MEMORY_EMBEDDINGS_FALLBACK`,
+`BAZILION_MEMORY_RERANKER_FALLBACK`), asked when the first one's provider cannot answer a search.
+Two models' vectors cannot be compared, so the embedding fallback embeds every note too, and each
+note's text goes to its provider as well. The two can change places without a note being
+embedded again.
+
 A home searches by meaning until you choose otherwise, and by words until an embedding model is
-named: **How notes are found now**, under the settings, says what the chosen search still needs
-and offers the models your connected providers have for it. A note's text is sent to the
-embedding model's provider once, and what a search finds to the reranker's; with a local server
-both stay on your computer. Another embedding model embeds every note again. A note written a
-moment ago is found by its words until it is embedded, and so is every note while a provider does
-not answer: the card says why embedding failed and offers **Try again**.
+chosen: **How notes are found now**, under the settings, says which models the search asks, how
+many notes still wait for each, and what the chosen search still needs. A note's text is sent to
+the embedding model's provider once, and what a search finds to the reranker's; with a local
+server both stay on your computer. Another embedding model embeds every note again. A note
+written a moment ago is found by its words until it is embedded, and so is every note while no
+provider answers: the card says why embedding failed and offers **Try again**.
 
 Each hit says the line it was found on, with the lines around it from the note's text (never its
 front matter), where an Agent reads on (`memory_read` with `from_line` and `lines`). A folder can
@@ -115,6 +126,25 @@ bazilion memory folder set <team> recipes/ "Dishes we cooked and liked"
 bazilion memory status          # how notes are found now, the models, and what is still needed
 bazilion memory embed           # embeds the notes that wait, after a failure was put right
 ```
+
+### What was said in conversations
+
+The same index holds what each Agent's conversations said: every message written to the Agent and
+every reply of its own, in all of its conversations (a schedule's runs, a helper's and those with
+other Agents among them). What tools were called with and what they printed stays out, and the
+credentials Bazilion keeps are taken out. An Agent's `memory_search` then lists two groups: its
+Team's notes as before, and under **Earlier in your conversations** the messages of its own
+conversations that answer, each with its conversation and its number, from which `recall` reads
+on. Of the conversation it is asked in, it lists what a
+[summary](/docs/conversations/#compact-and-context) has replaced: the rest is still before the
+Agent. No other Agent is shown them, not one of the same Team either; `bazilion memory search`
+and the Team's memory in the web UI show notes alone.
+
+What a conversation said goes only to models on your own servers: LM Studio, Ollama, llama.cpp or
+multi-gufo, at the address you gave. With an embedding model of OpenAI, Google Gemini or Mistral,
+notes are found as you chose and conversations by their words. **Conversations** on the Memory
+search page and `bazilion memory status` say how many messages the index holds, how an Agent
+finds its own, and which of the chosen models are not sent them.
 
 ## Web research
 
@@ -157,8 +187,10 @@ daemon makes the call with the key: Grok searches X, reads the posts and answers
 Agent gets that answer, the links of the posts it cites and how many posts it read. It takes
 `handles` (only these accounts) or `exclude_handles`, and `from`/`to` days (`YYYY-MM-DD`; `to` is
 the first day left out). **Posts on X** on the **Web search** page turns it off
-(`BAZILION_X_SEARCH=false`); **X search model** (`BAZILION_X_SEARCH_MODEL`) picks the Grok model,
-`grok-4.7` by default. xAI bills by the posts it reads, on the xAI account.
+(`BAZILION_X_SEARCH=false`). Its model is `grok-4.7` unless you choose another of xAI's under
+**More settings**, **X search model** (`BAZILION_X_SEARCH_MODEL`); the **fallback** beside it
+(`BAZILION_X_SEARCH_FALLBACK_MODEL`) is asked when xAI cannot take a search with that model: a
+usage limit, an outage, a model that is gone. xAI bills by the posts it reads, on the xAI account.
 
 ## Managed browser
 

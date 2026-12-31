@@ -23,7 +23,7 @@ at that moment may not be, so prefer a moment when no turn runs.
 
 | Included | Left out |
 | --- | --- |
-| `bazilion.db` and `auth.json`, Agent documents and conversations, uploads, Agent templates, skills, Team workspaces and memory notes | Browser profiles (they hold site logins), the memory search index (rebuilt from the notes), the requests to the model [Developer tools](/docs/developer-tools/) recorded, and the pidfile |
+| `bazilion.db` and `auth.json`, Agent documents and conversations, uploads, Agent templates, skills, Team workspaces and memory notes | Browser profiles (they hold site logins), the memory search index (rebuilt from the notes and the conversations), the requests to the model [Developer tools](/docs/developer-tools/) recorded, and the pidfile |
 
 Every Team's memory notes are in the archive (`memory/`), a linked Team's too. A Team registered
 with `--link` is archived as the link only, not the project it points to: back that project up
