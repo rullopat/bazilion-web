@@ -46,7 +46,9 @@ that is.
   the server send anyway. LM Studio, Ollama and the hosted providers say nothing before a
   reply's first word, so there the line stays at `waiting for …` with the seconds.
 - **From a terminal:** `bazilion activity` prints the same, and `bazilion agent chat` and
-  `bazilion agent watch` show it as a line that the next output takes the place of.
+  `bazilion agent watch` show it as a line that the next output takes the place of. For scripts
+  of your own: `GET /api/activity` and `bazilion activity --json` give what a turn is at as
+  `now`, in place of `step`.
 
 See [what an Agent is doing](/docs/web-interface/#what-an-agent-is-doing).
 
