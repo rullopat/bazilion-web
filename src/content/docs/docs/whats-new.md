@@ -1,11 +1,71 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.105.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.106.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.106.0
+
+Published **2027-01-01**. A Team is deleted with the Agents it has, after saying what goes, and
+a Team stands out from its Agents in the list on the left. The database schema stays at 23; the
+embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.106.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.106.0`. The database is not changed.
+
+### Delete a Team with its Agents
+
+- **From where the Team is.** A Team could be removed only once it had no Agents: each had to be
+  moved or deleted first, the archived ones too. **Delete…** is now in a Team's menu in the
+  list, under its settings and in **Manage → Teams**, and it deletes the Team with the Agents it
+  has.
+- **It says what goes first.** The question names every Agent of the Team, the archived ones
+  marked, and what goes with them: their conversations, messages, schedules and private files,
+  and the Team's notes about you, its memory, the files saved for it and its folder in the
+  Bazilion home. A project folder the Team links to is kept. None of it can be undone.
+- **Only what you were shown.** When an Agent joined or left the Team while the question was
+  open, nothing is deleted, and the question lists the Agents again.
+- **Not while one of them works.** The refusal names the Agents that are working: stop them or
+  wait, then delete the Team.
+- **All or nothing.** The Team and its Agents go together or stay together.
+- **From a terminal:** `bazilion team rm <team> --with-agents` asks the same with their names
+  (`--yes` answers). Without the flag a Team that has Agents is refused, as before, now with
+  their names and how to go on.
+- **For scripts of your own:** `DELETE /api/teams/:id` takes `agents`, the ids of all the Agents
+  that go with the Team.
+
+### A Team stands out in the list
+
+- **A band, not a row.** In the list on the left a Team's line was hard to tell from the Agents
+  under it: text of the same size in a lighter colour, and hardly any room between one Team's
+  last Agent and the next Team. Every Team is now a band in the page's colour, with its name in
+  bold and room above it.
+- **Which Team you are in:** its band has an outline, and it is tinted as an open Agent's row is
+  while the Team's own page is what is open.
+- **As many Agents as before:** the rows keep their height and their indent.
+
+### Fixed
+
+- **An Agent that is deleted has its background jobs stopped with it.** They ran on until
+  Bazilion next stopped.
+
+### Limits
+
+- A deleted Team is gone: there is no archive for Teams. A [backup](/docs/backup-recovery/) made before
+  holds it.
+- An Agent's Telegram topic stays in the group, as when an Agent is deleted alone.
 
 ## Bazilion 0.105.0
 
@@ -592,69 +652,3 @@ a home 0.99.4 has run ([going back](/docs/getting-started/#upgrade)).
   request that had reached the provider: it may have been made, and billed.
 - Google Workspace's server cannot say whether it is signed in: Bazilion goes by your word, and by
   what its calls answer.
-
-## Bazilion 0.99.3
-
-Published **2026-12-26**. Support for multi-gufo
-0.4.1, Pi 1.12.0, and **Try again** for a failed turn for an update. The embedded Pi engine moves
-to 1.12.0; the database schema stays at 19. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.3).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.99.3`. The schema is the same as 0.99.0's, so 0.99.0 to 0.99.2
-open a home 0.99.3 has run.
-
-### multi-gufo 0.4.1
-
-- **A turn knows the model's context window before the model is loaded.** Bazilion reads it from
-  multi-gufo's model list, which states it for every model, loaded or not. A turn on a model that
-  was not loaded yet, such as a schedule run right after Bazilion started, could fail with
-  "multi-gufo did not say the context window it was started with".
-- **Two sizes of one model are told apart.** Each chat model shows its window where it is chosen:
-  `qwen4-35b` with 524,288 tokens and `qwen4-35b-1m` with 1,048,576. Bazilion never moves a
-  conversation from one to the other; choose the `-1m` model for one you expect to be very long.
-  See [multi-gufo](/docs/configuration/#llama-swap).
-- **A model's other names can be chosen.** From 0.4.1 a model has its own name, and what it is
-  for (`chat`, `chat-1m`, `image`, `video`) is another name the server gives it. Both are offered,
-  in Chat and in every media chooser, and the other name says which model it is now: `chat`
-  follows the stack's default chat model. A chat model saved as `chat` is no longer shown as
-  "No longer listed by the server", nor offered twice.
-- **Video goes to llama-swap's own `/v1/videos`**, which keeps the video model loaded until the
-  video is downloaded, so another request can no longer unload it mid-render and lose the video.
-  Video needs multi-gufo 0.3.0 or later.
-
-### Pi 1.12.0
-
-- Claude Opus 5.6 and Sonnet 5.6 on Amazon Bedrock (by region), Cloudflare AI Gateway, GitHub
-  Copilot and Radius; Kimi K3.2 Flash on Kimi Coding, OpenRouter and Vercel AI Gateway; Qwen4
-  35B-A3B on the Qwen token plans.
-- An update of `semver` against a slow-down in reading version ranges (GHSA-rfgr-cjwv-66j6), and
-  a bash command that ended at once is no longer said to have ended "after 0 seconds".
-- **Models Pi no longer lists:** on Amazon Bedrock the ids without a region
-  (`anthropic.claude-fable-5-2`, `anthropic.claude-sonnet-4-5-20250929-v1:0` and others; the
-  `us.`, `eu.` and `global.` ones stay), and a few on Hugging Face, OpenRouter, Vercel AI Gateway
-  and OpenCode. A turn on one of those is refused because its context window is no longer known:
-  choose another model under **Setup → Models**, or set its window there
-  (`bazilion provider window`).
-
-### Fixed
-
-- **A failed turn for an update can be tried again.** A job that ended, a picture or video that
-  is ready, an answer: when the turn that tells the Agent fails, **Try again** in
-  [Attention](/docs/attention-notifications/) or `bazilion attention retry` gives it the same
-  updates once more, in their conversation.
-
-### Limits
-
-- Music and sound from multi-gufo still go straight to the model's server, where a swap to
-  another model can lose the job.
-- A failed turn for an update is kept in the daemon's memory: after a restart its item has no
-  **Try again**.
