@@ -12,7 +12,7 @@ Bazilion is built on
 [Pi's coding agent](https://www.npmjs.com/package/@earendil-works/pi-coding-agent). Pi runs the
 turn loop and the provider calls, compacts history and writes the JSONL transcript under each
 Agent's `sessions/` directory. Bazilion supplies Agents and Teams, credentials, the tool list, the
-worker processes and the long-lived browser and MCP connections. Version 0.105.0 bundles Pi 1.12.0,
+worker processes and the long-lived browser and MCP connections. Version 0.106.0 bundles Pi 1.12.0,
 with Pi's own discovery of extensions, skills, prompt templates and context files switched off.
 
 ## Agent templates
@@ -89,6 +89,11 @@ bazilion team-template save <team> <new-template>
 A Team's name is unique whatever its case, and can be changed in its settings or with
 `bazilion team edit <team> --name "New name"`; its ID, which commands and its folder use, never
 changes.
+
+A Team is deleted with the Agents it has: **Delete…** in its menu in the list, under its
+settings and in **Manage → Teams** names each of them first, the archived ones too, and says
+what goes with them (`bazilion team rm <team> --with-agents` from a terminal). A project folder
+the Team links to is kept. See [Manage](/docs/web-interface/#manage).
 
 ## Team Policy
 

@@ -55,8 +55,10 @@ Team is for and offers **Add an Agent**; its views wait until it has Agents.
 
 ### The list
 
-Every Team is listed with its Agents. Under an Agent's name, one line says what it is doing; an
-idle Agent has its name alone:
+Every Team is listed with its Agents: a Team is a band with its name in bold, and its Agents are
+the rows under it, each with its picture. The band of the Team you are in has an outline, and it
+is tinted, as an open Agent's row is, while the Team's own page is what is open. Under an Agent's
+name, one line says what it is doing; an idle Agent has its name alone:
 
 | Line | Meaning |
 | --- | --- |
@@ -69,7 +71,8 @@ idle Agent has its name alone:
 A Team's name opens its page, and the arrow beside it folds its Agents away and back. Its line
 sums its Agents up (`1 waiting · 2 working`). **New** spawns an Agent from an Agent template or a
 whole Team from a Team template, or registers a Team. The menu beside an Agent renames or archives
-it; the menu beside a Team opens its **Team settings** in the side panel.
+it; the menu beside a Team opens its **Team settings** in the side panel, or deletes the Team
+with the Agents it has, after saying what goes ([Manage](#manage)).
 
 Teams and Agents are in your order: drag a Team by its name, or an Agent within its Team (a
 row you point at shows a grip), or use **Move up** and **Move down** in their menus. The order is
@@ -132,8 +135,9 @@ The middle pane streams the open Agent's conversation.
   message box), `/compact` (summarise older history; what you type after it says what to keep)
   and `/context` (what the next turn would carry).
 - Beside the message box, before **Send**, a meter says how full the model's window is (`41k /
-  272k`, amber past 80%). Its figures are never cut: on a phone the meter and **Send** go under
-  the box.
+  272k`, amber past 80%). Its figures are never cut. The box keeps the room to write in: where
+  the row does not hold both (a phone, or a working Agent's three buttons beside an open side
+  panel), the meter and the buttons go under the box.
 
 The bar above the conversation names the Agent, its Team and its model. Its menu lists the
 Agent's [conversations](/docs/conversations/), the newest first with **Show older** at the end:
@@ -394,8 +398,15 @@ are behind its **⋯** button, and one Bazilion would refuse is shown disabled, 
   `~/.bazilion/teams/<id>/`, or a project folder it links to) and whether its Agents are told
   [About you](/docs/concepts/#about-you-and-memory). No two Teams have the same name, whatever
   its case; **Name** in a Team's settings (its **Team** tab) renames it, as does `bazilion team
-  edit <team> --name`. A Team can be removed once it has no Agents; removing it removes only the
-  link to a project folder.
+  edit <team> --name`. **Delete…** deletes a Team, here, in its menu in the workspace's list and
+  under its settings, with the Agents it has: the question names each of them first, the archived
+  ones too, and says what goes, which is their conversations, messages, schedules and private
+  files, and the Team's notes about you, its memory, the files saved for it and its folder in the
+  Bazilion home. A project folder it links to is kept. Only the Agents you were shown are
+  deleted: when one joined or left the Team meanwhile, nothing goes and the question lists them
+  again. Nothing goes either while one of them is working: the refusal names it. None of it can
+  be undone. From a terminal: `bazilion team rm <team> --with-agents`, which asks with their
+  names; without the flag a Team that has Agents is refused.
 - **Agent templates** (`/templates/agents`): what a new Agent starts with. A template's page has a
   **Settings** card (name, default model, skills at spawn) and a **Files** card for `SOUL.md`
   (who the Agent is), `ROLE.md` (what it does and the rules it keeps), `IDENTITY.md` and
