@@ -1,11 +1,77 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.104.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.105.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.105.0
+
+Published **2027-01-01**. What an Agent is doing. A working Agent says what it is at, down to
+how far a server of your own has read what it was sent, and a script says what it is for. The
+database schema stays at 23; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.105.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.105.0`. What Agents are told about scripts changed, so the next
+request of each conversation is read anew once by its provider: on a server of your own, the
+first reply of a long conversation takes as long as reading it does, and the line says how far
+that is.
+
+### A working Agent says what it is at
+
+- **Its model, by name.** The green line under a conversation and under an Agent's name said
+  **is working** for most of a turn: all the while its model was asked and had not said a word.
+  Now it says `waiting for qwen4-35b, 12 s`, the seconds counting.
+- **A model that is loaded first** says so on a llama-swap server, with the stage the server
+  reports: `loading qwen4-35b: loading weights, 45 s`.
+- **How far it has read.** A llama.cpp or llama-swap server says how far it has read what it
+  was sent: `reading 18k tokens, 45%, about 40 s left` is how much of it is new to the server,
+  how far it is, and how long the rest takes at that pace.
+- **Then what it writes:** `thinking`, `writing its reply`, and `writing a script` or
+  `writing theme.js` while the model writes a call, which showed nowhere until it was whole.
+- **A call that asks a model of its own** names it: `drawing an image with gpt-image-2`, with
+  its fallback once that has stepped in, and its load on a llama-swap server.
+- **At no cost.** None of it takes a token or a request to a model: it is what the provider and
+  the server send anyway. LM Studio, Ollama and the hosted providers say nothing before a
+  reply's first word, so there the line stays at `waiting for …` with the seconds.
+- **From a terminal:** `bazilion activity` prints the same, and `bazilion agent chat` and
+  `bazilion agent watch` show it as a line that the next output takes the place of. For scripts
+  of your own: `GET /api/activity` and `bazilion activity --json` give what a turn is at as
+  `now`, in place of `step`.
+
+See [what an Agent is doing](/docs/web-interface/#what-an-agent-is-doing).
+
+### A script says what it is for
+
+- **Captioned by its first line.** A script an Agent ran was one step, **Ran a script**,
+  whatever it did. Agents are now asked to start each script with a comment that says what it
+  is for, and the step reads **Ran the script** `Compare the three offers`.
+- **While it runs**, the Agent's line in the list says which of its own calls the script is at:
+  `running the script “Compare the three offers”, reading example.com`.
+- **Without such a line** a script is captioned with the tools it called: **Ran a script that
+  called** `web_fetch ×3, memory_search`.
+- **Opened**, a script's step lists its calls with what each worked on.
+- **What it costs:** a few words the model writes with the script, and about 60 tokens more in
+  each request for the sentence that asks for them.
+
+See [scripts](/docs/tools/#scripts).
+
+### Limits
+
+- How long a load still takes is not said: no server reports it, only the stage it is at.
+- Whether a script starts with its line is the model's doing.
+- A picture, a sound or a voice made in the background names no model on the line.
 
 ## Bazilion 0.104.0
 
@@ -592,44 +658,3 @@ open a home 0.99.3 has run.
   another model can lose the job.
 - A failed turn for an update is kept in the daemon's memory: after a restart its item has no
   **Try again**.
-
-## Bazilion 0.99.2
-
-Published **2026-12-24**. A conversation can no
-longer fill its window with the tools `tool_search` loads and stay full after it is compacted.
-The embedded Pi engine stays at 1.11.0 and the database schema at 19. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.2).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.99.2`. The schema is the same as 0.99.0's, so 0.99.0 and 0.99.1
-open a home 0.99.2 has run.
-
-### Fixed
-
-- **A conversation stuck at its full window.** Every reply was cut at once, so each tool call
-  failed with "the response hit the output token limit", and the context meter stayed above the
-  window after compacting. A connection's tool can have a schema that shares many definitions,
-  which OpenAI writes out in full for its models, so one search could add several hundred
-  thousand tokens. And a tool a search loaded stayed for the rest of the conversation, where
-  compacting could not make room again.
-- **A search loads only the tools that fit** in what the conversation has left before it is
-  compacted, in the order it ranks them, and names the others with their size, for a `codemode`
-  script to call. See [tools found when needed](/docs/tools/#tools-found-when-needed).
-- **A compaction takes away the tools the searches before it loaded**, which frees their room;
-  the Agent searches again for a tool it still needs. Browser tools stay once the browser has
-  been used, as before.
-- A conversation already stuck this way no longer declares those tools at its next message, and
-  goes on.
-
-### Limits
-
-- A tool's size is estimated before it is loaded, and the estimate leans high, so on some
-  providers a search can leave out a tool that would have fitted. A script still calls it.

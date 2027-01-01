@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.104.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.105.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -219,7 +219,11 @@ together, so a conversation that moves is read again from its start. Choose the 
 conversation you expect to be very long; the plain one is compacted near its window like any
 other. A turn reads the window from the listing, so it knows it before the model is loaded.
 
-A model loads when it is first asked, from seconds to a few minutes: a tool says so under its call.
+A model loads when it is first asked, from seconds to a few minutes. The Agent's line says so
+meanwhile, with the stage the server reports (`loading qwen4-35b: loading weights, 45 s`), for
+its chat model and for the model of a picture, a voice or a transcription alike, and then how
+far the model has read what it was sent
+([what an Agent is doing](/docs/web-interface/#what-an-agent-is-doing)).
 Bazilion sets no time limit on a llama-swap request; stopping the turn ends it. What the server
 refuses reaches the Agent in its words. Video needs a stack made by multi-gufo 0.3.0 or later: it
 goes to llama-swap's own `/v1/videos`, which keeps the video model loaded until the video is

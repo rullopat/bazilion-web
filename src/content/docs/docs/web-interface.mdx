@@ -62,7 +62,7 @@ idle Agent has its name alone:
 | --- | --- |
 | `Waiting for you: a question` | The Agent asked a [question](/docs/questions/) and waits for your answer |
 | `Waiting for you: a command to approve` | A flagged shell command waits for **Allow once** or **Deny** |
-| `Working: writing theme.js` | A turn is running; the line follows its latest step |
+| `Working: writing theme.js` | A turn is running; the line says [what it is at](#what-an-agent-is-doing) |
 | `Follow-ups paused` | Its [follow-up queue](/docs/follow-up-queue/) is paused with messages waiting |
 | `2 new files`, `New activity` | Something happened since this browser last had its conversation open |
 
@@ -87,6 +87,9 @@ The middle pane streams the open Agent's conversation.
   the weekday within the last week, or the date, in your browser's language and time zone.
 - Tool calls read as steps in words: `Ran`, `Read`, `Wrote` with the lines added and removed.
   Click a step for its input and output; a running step shows a live tail.
+- A [script](/docs/tools/#scripts) an Agent ran is one step, captioned with what its first line
+  says it is for (**Ran the script** `Compare the three offers`), or with the tools it called
+  when it says nothing.
 - A message to a teammate is a hand-off card with the teammate's name, the message and what that
   teammate is doing now.
 - Delivered files show where they were delivered as what they are, and open in the
@@ -96,6 +99,8 @@ The middle pane streams the open Agent's conversation.
 - A question from the Agent has one button per choice. While an Agent waits on you, its step and
   the line under the conversation say `waiting for you`, in amber, as the list does; green and
   `working` mean it is working.
+- While the Agent works, the green line under the conversation says
+  [what it is at](#what-an-agent-is-doing).
 - **Edit**, under your last message, appears when you point at it and replaces that turn; what
   you had typed comes back afterwards. In a conversation that was summarised it is offered when
   that message is among those the conversation opened with.
@@ -142,6 +147,35 @@ button, none of them cut.
 ![Mira's conversation with a hand-off card for three teammates, and the Connections tab beside it.](/screenshots/handoffs.webp)
 
 ![A question from an Agent with one button per choice, and the Files tab with delivered pictures.](/screenshots/question.webp)
+
+### What an Agent is doing
+
+While an Agent works, the green line under its conversation (`Scout is working: …`) and the one
+under its name in the list (`Working: …`) say what it is at, and change as it goes on:
+
+| The line | What it means |
+| --- | --- |
+| `waiting for qwen4-35b, 12 s` | Its model was asked and has said nothing yet, for that long |
+| `loading qwen4-35b: loading weights, 45 s` | A llama-swap server loads the model first; the stage is the server's own word |
+| `reading 18k tokens, 45%, about 40 s left` | A llama.cpp or llama-swap server reads what it was sent: how much of it is new to it, how far it is, and how long the rest takes at that pace |
+| `thinking`, `writing its reply` | The model reasons, then writes |
+| `writing a script`, `writing theme.js` | The model writes a call, which shows nowhere until it is whole |
+| `running a command`, `running the script “Compare the three offers”, reading example.com` | The call runs; a script says which of its own calls it is at |
+| `drawing an image with gpt-image-2` | A picture, music, a voice or a transcription asks a model of its own: that model, its fallback once that has stepped in, and its load on a llama-swap server |
+| `asking again after a failure (1 of 2)` | The provider failed and the request is made again |
+| `summarizing the conversation` | Older messages are summarised to make room |
+
+Every provider's model is waited for by name, with the seconds, and says when it thinks, writes
+and calls. How far a request has been read is said by the servers that report it when asked:
+llama.cpp's `llama-server`, and llama-swap in front of it or of Gufo. LM Studio, Ollama and the
+hosted providers say nothing before their first word, so there the line stays at `waiting for …`.
+None of it costs a token or a request to a model: it is what the provider and the server send
+anyway.
+
+Under a conversation the line shows while the model is waited for, reads, thinks or writes a
+call; while a step runs, the step itself says so, with a live tail. `bazilion activity` prints
+the same for every Agent, and in a terminal `bazilion agent chat` and `bazilion agent watch`
+show it as a line that the next output takes the place of.
 
 ### The side panel
 

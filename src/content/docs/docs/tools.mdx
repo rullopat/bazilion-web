@@ -464,12 +464,17 @@ tools included, and hands back only what matters, instead of one round trip thro
 call. Scripts run in a sandbox with no network, files or timers of their own: they reach the world
 only through the Agent's tools.
 
-- The conversation shows **Ran a script**, with the calls it made (✓ for each that worked) and the
-  files they saved.
+- The conversation shows a script as one step, captioned with what its first line says it is
+  for: **Ran the script** `Compare the three offers`. Agents are asked to start each script with
+  such a comment; one without it is captioned with the tools it called (**Ran a script that
+  called** `web_fetch ×3, memory_search`). Opened, the step lists the calls it made (✓ for each
+  that worked) with what each worked on, and the files they saved.
+- While a script runs, its Agent's line in the list says which of its own calls it is at:
+  `running the script “Compare the three offers”, reading example.com`.
 - A dangerous command or an MCP tool that asks first still waits for you inside a script.
   Questions to you (`ask_user`, secret requests) and `browser_use` are never made from one.
 - Credentials are taken out of what each call returns, as for any tool result.
-- Code Mode adds about 840 tokens to each request. A script's long output is cut, and the whole of
+- Code Mode adds about 900 tokens to each request. A script's long output is cut, and the whole of
   it written to a file in the system's temporary folder, which a Docker turn cannot read.
 
 ## Helpers
