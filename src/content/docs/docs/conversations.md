@@ -64,8 +64,11 @@ from any of them. A page whose connection broke joins the turn again.
 
 In a terminal, `bazilion agent watch <agent>` follows the Agent's running turn to its end
 (`--conversation <id>` for a turn of another conversation than the active one). When no turn
-runs there it says so and ends. A helper's run is not followed this way: the Agent's **Helpers**
-sheet says where each one is.
+runs there it says so and ends. On a terminal it says
+[what the model is at](/docs/web-interface/#what-an-agent-is-doing) meanwhile
+(`… reading 18k tokens, 45%, about 40 s left`), on a line that the next output takes the place
+of, as `bazilion agent chat` does. A helper's run is not followed this way: the Agent's
+**Helpers** sheet says where each one is.
 
 A turn can say nothing for a long while: it waits for you, or runs a command that prints
 nothing. Its stream is kept open meanwhile, on a page and in a terminal alike. A device whose
