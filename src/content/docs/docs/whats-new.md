@@ -9,9 +9,10 @@ release; the rest of the documentation describes the current one.
 
 ## Bazilion 0.106.0
 
-Published **2027-01-01**. A Team is deleted with the Agents it has, after saying what goes, and
-a Team stands out from its Agents in the list on the left. The database schema stays at 23; the
-embedded Pi engine stays at 1.12.0. See the
+Published **2027-01-01**. A Team is deleted with the Agents it has, after saying what goes; a
+Team stands out from its Agents in the list on the left; and the message box keeps its room
+beside a working Agent's buttons. The database schema stays at 23; the embedded Pi engine stays
+at 1.12.0. See the
 [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.106.0).
 
 ### Install or upgrade
@@ -58,6 +59,14 @@ Or `npm install -g bazilion@0.106.0`. The database is not changed.
 
 ### Fixed
 
+- **The message box keeps its room while an Agent works.** **Tell now**, **Queue follow-up** and
+  **Stop** stood beside the box, and beside an open side panel they left it a few words wide.
+  They now go under the box when they would leave it too little room, as on a phone, and stay
+  beside it where the row holds everything.
+- **The message box is as tall as what is written in it.** A draft that had wrapped into a
+  narrow box kept that height when the turn was over and the box was wider, and after the side
+  panel was closed too, until the next key was typed. The box is now measured whenever its
+  width changes.
 - **An Agent that is deleted has its background jobs stopped with it.** They ran on until
   Bazilion next stopped.
 
