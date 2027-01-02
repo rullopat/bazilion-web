@@ -72,6 +72,15 @@ See [connecting takes all of it](/docs/configuration/#connecting-takes-all-of-it
   meaning**, an embedding model where it has none, and no reranker.
 - **Fallbacks and the Speech voice.**
 
+### Also
+
+- **On a phone, every link has its name.** The bell in the top bar and the views of a Team's
+  full-width page (Connections, Changes, Files) are shown without their words where the page is
+  narrow, and a screen reader read them as links without a name. Each is named now, the bell
+  with how many items are open.
+- **The Tailscale command under Setup → You and your devices → Other devices wraps** where it
+  is too long for the page. It was a box that scrolled sideways, out of a keyboard's reach.
+
 ### Upgrading
 
 - **Nothing changes by itself.** A server you connected before keeps its chat models and your
