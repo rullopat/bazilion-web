@@ -1,11 +1,48 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.108.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.108.1 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.108.1
+
+Published **2027-01-02**. A local model server that asks for an API key is connected from the
+web form, and a chat model taken out of Chat is not in use at once. The database schema stays
+at 24; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.108.1).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.108.1`. The database is not changed.
+
+### Fixed
+
+- **A server that asks for an API key is connected from its form** (#305). llama.cpp
+  started with `--api-key`, or a llama-swap whose configuration lists API keys, lists nothing to
+  a request without the key. The form left a key typed under **More settings** out of the
+  request that reads the list, so the list stayed empty and **Connect** could not be pressed:
+  the key had to be saved from a terminal first. The list is now read with the key as soon as
+  it is typed, and nothing is saved until you connect.
+- **A server that refuses its list is said to ask for a key.** It was said not to answer, with
+  the advice to start it. The form now says that the server asks for an API key, or does not
+  take the one it was sent, and shows the key's field. The server's page says the same after
+  **Refresh**, and so does `bazilion provider models <id> --all`. A key saved under **Settings**
+  on that page has the list asked for again.
+- **A chat model taken out of Chat is not in use at once.** A connected server's page went by
+  the list it read at the last **Refresh** for what is in Chat. A model taken out of Chat
+  afterwards still counted as in use, and was not offered again until the next **Refresh**.
+- **Refresh reads the page's own part too**, so a model added or taken out from a terminal
+  while the page is open is counted as it is.
 
 ## Bazilion 0.108.0
 
@@ -694,50 +731,3 @@ Or `npm install -g bazilion@0.101.0`.
   their words, or names a local server's model.
 - No hosted provider Bazilion knows serves a reranker: reranking needs llama.cpp or multi-gufo.
 - A search by meaning shows its nearest notes also when none of them answers the question.
-
-## Bazilion 0.100.0
-
-Published **2026-12-29**. A denser look. The list of
-Agents, the conversation and the side panel are one frame, rows are lower, and corners come in one
-family; nothing works differently. The database schema stays at 21; the embedded Pi engine stays
-at 1.12.0. See the [GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.100.0).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.100.0`.
-
-### More room for the work
-
-- **One frame.** The list of Agents, the conversation and the side panel are one frame with a line
-  between them, in place of three cards with gaps, and the workspace has no line under the top
-  bar. See [the web interface](/docs/web-interface/).
-- **A conversation has more room:** at 1440 × 900, 85 more pixels of height, and 66 of width
-  beside the open side panel. The message box is one row, with the window meter before **Send**;
-  what the keys do is the box's tooltip.
-- **An idle Agent takes one line in the list.** A second line says what an Agent is doing when it
-  is not idle.
-- **The Overview and a Team's page** are two columns where there is room, an Agent a line each.
-- **Manage and Setup** have their tabs beside the page's name, and lower rows: the first Agent on
-  Manage starts 208 pixels higher, and Setup's first page fits a 1440 × 900 window.
-
-### Corners of one family
-
-- 12 px for the frame, a card, a dialog and a menu; 10 px for what is inside one; a pill for what
-  names an Agent, a Team or a place to go to.
-- Colours, type, icons and both themes are as they were.
-
-### Upgrading
-
-- Nothing to do: settings, Agents and conversations are untouched, and the database stays at
-  schema 21, so 0.99.6 opens the home again.
-
-### Limits
-
-- There is one look: no setting brings the roomier one back.

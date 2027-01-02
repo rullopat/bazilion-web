@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.108.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.108.1 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -71,6 +71,13 @@ own key), Xiaomi MiMo, NVIDIA, zAI, Meta,
 Radius, Hugging Face, Cloudflare, Vercel AI Gateway and OpenCode. `--set NAME=value` sets a
 provider's other fields; `bazilion provider models <id>` lists their names.
 
+A local server that asks for an API key (llama.cpp started with `--api-key`, a llama-swap whose
+configuration lists API keys) lists nothing to a request without it. Its form says that it asks
+for one and shows the key's field under **More settings**: the list is read with the key once it
+is typed there, and nothing is saved until you connect. From a terminal, `--key` gives it. A
+server given another key later says on its page that it does not list its models: save the new
+key under **Settings** there, and the page asks for the list again.
+
 Claude (through Anthropic, Bedrock, OpenRouter, Vercel, Cloudflare or Radius) and Kimi K3 (through
 Moonshot) keep a conversation cached for five minutes after each use, or for an hour when asked.
 Bazilion asks for an hour in the turns you start and in others within an hour of the model's last
@@ -114,7 +121,9 @@ come from Pi's catalog; a model the catalog does not know is listed by its id, a
 lists what it has loaded, asked when the list opens. **Refresh** on its part of the list, and in
 its own page beside **Choose models**, asks it again, the ticks kept. Its page then says what it
 lists that is not in Chat, and marks a model in Chat it no longer lists (it stays there until you
-take it out); `bazilion provider models <id>` asks it each time and marks such a model too.
+take it out); `bazilion provider models <id>` asks it each time and marks such a model too. What
+is in Chat is what the page shows there: a model you take out is among those not in Chat at once,
+and **Refresh** also reads what a terminal changed since the page was opened.
 
 ```sh
 bazilion provider models anthropic       # in use, and offered
