@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.106.1 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.107.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -194,7 +194,10 @@ Bazilion goes by that, never by a model's name. **Chat** offers its chat models,
 context window and whether it reads pictures, and a new connection starts with `chat`.
 **Images**, **Video**, **Music and sound**, **Speech** and **Transcription** each offer the models
 it lists for them, as `llama-swap:<model>`, asked when the chooser opens; a speech model is
-offered when it names its voices. [Memory search](/docs/tools/#memory-search) runs on its
+offered when it names its voices. Five abilities are done by its models alone, and their lines
+show once it lists a model for them: **Voice design**, **Voice cloning**, **Picture to SVG**,
+**Decisions** and **Moderation** ([more kinds of models](/docs/tools/#more-kinds-of-models)).
+[Memory search](/docs/tools/#memory-search) runs on its
 embedding model (`llama-swap:embed`) and its reranker (`llama-swap:rerank`). Its page, after
 **Refresh**, and `bazilion provider models llama-swap` say which setting takes each of its other
 models. A model its configuration says nothing of is a chat model, as on any other local server.
@@ -299,7 +302,12 @@ fallback behind it, and a choice of its own for any Agent template or Agent.
 | One Agent | the same page, or **Pictures, sound and speech** in its **Agent** tab | `bazilion agent edit mira --ability images=… --ability-fallback images=…` |
 
 The abilities are `images`, `video`, `audio`, `transcription` and `speech`; the settings are
-`BAZILION_<IMAGE|VIDEO|AUDIO|TRANSCRIPTION|SPEECH>_MODEL` and `…_FALLBACK_MODEL`.
+`BAZILION_<IMAGE|VIDEO|AUDIO|TRANSCRIPTION|SPEECH>_MODEL` and `…_FALLBACK_MODEL`. The five that
+only a llama-swap server's models do are `voice-design`, `voice-cloning`, `svg`, `decisions` and
+`moderation`, with `BAZILION_<VOICE_DESIGN|VOICE_CLONING|SVG|DECISIONS|MODERATION>_MODEL` and
+`…_FALLBACK_MODEL` ([more kinds of models](/docs/tools/#more-kinds-of-models)); in an Agent's
+tab and a template's settings the last two are in a group of their own, **Decisions and
+moderation**.
 
 - An Agent follows its template, and a template follows Setup, each for the model and for the
   fallback apart, until you choose. **None** (`off`) is a choice too: that Agent does not have the
@@ -353,6 +361,9 @@ The settings you are most likely to change:
 | `BAZILION_SPEECH_MODEL` | `off` | the speech model and account ([speech](/docs/tools/#speech)) |
 | `BAZILION_SPEECH_VOICE` | the model's first voice | the speech model's voice id (`bazilion speech voices` lists them; changing the model forgets it) |
 | `BAZILION_TRANSCRIPTION_MODEL` | `off` | what turns speech into words: voice notes and audio you send, dictation, `transcribe` ([speech](/docs/tools/#speech)) |
+| `BAZILION_VOICE_DESIGN_MODEL`, `BAZILION_VOICE_CLONING_MODEL` | `off` | the llama-swap speech models that make a voice from a description and from a recording ([more kinds of models](/docs/tools/#more-kinds-of-models)) |
+| `BAZILION_SVG_MODEL` | `off` | the llama-swap model that draws a picture again as SVG |
+| `BAZILION_DECISIONS_MODEL`, `BAZILION_MODERATION_MODEL` | `off` | the small llama-swap models that answer questions with how sure they are, and that say whether a text is safe |
 | `BAZILION_BROWSER_ENABLED` | `true` | the managed browser ([browser](/docs/tools/#managed-browser)) |
 | `BAZILION_BROWSER` | `own` | `chrome` makes Agents work in [your running browser](/docs/tools/#your-running-browser) |
 | `BAZILION_BROWSER_TAB_GROUPS` | `bazilion` | `team` puts each Team's tabs in your Chrome into a tab group of its own ([your running browser](/docs/tools/#your-running-browser)) |

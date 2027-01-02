@@ -1,11 +1,94 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.106.1 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.107.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.107.0
+
+Published **2027-01-02**. More kinds of models. A llama-swap server of your own serves models
+Bazilion had no place for: a voice made from a description or from a recording, a picture drawn
+again as SVG, a small model that decides, and one that checks a text. Each kind has its line in
+Setup now, and a tool for your Agents. The database schema moves to 24; the embedded Pi engine
+stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.107.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.107.0`. The schema changes: once 0.107.0 has run a home, 0.106.1
+refuses to open it and leaves it untouched; to go back, put back the copy of the database the
+upgrade keeps in `upgrades/` ([upgrading](/docs/getting-started/#upgrade)). The update lets a
+template's and an Agent's own models name the five new abilities and keeps every choice there
+is: there is nothing to do by hand.
+
+### Five more abilities, on a model server of your own
+
+- **Voice design** (#301). An Agent describes a voice in words, "an old man with a low, warm
+  voice", and `speak` reads a text out in it.
+- **Voice cloning.** Give an Agent a short WAV recording of one person speaking, and `speak`
+  reads a text out in that voice. Told what is said in the recording, the model matches the
+  voice more closely.
+- **Picture to SVG.** `picture_to_svg` draws a logo, an icon or a diagram again as shapes you
+  can scale and edit. The drawing is saved as a result and shown in the conversation.
+- **Decisions.** `decide` asks a small, quick model yes-or-no, choice and score questions about
+  a text or pictures, and each answer says how sure the model is: for sorting or checking many
+  things alike.
+- **Moderation.** `moderate` asks a safety model whether a text is safe, alone or as the reply
+  to a message.
+
+See [more kinds of models](/docs/tools/#more-kinds-of-models).
+
+### In Setup
+
+- **A line for each** on **Setup → What Agents can do**, once a connected server lists a model
+  for it. Each works as Images and Speech do: a model for every Agent, a fallback behind it, and
+  a choice of its own for a template or an Agent. All are off until you choose.
+- **The models of its kind, and no other.** A menu holds the models the server's list says are
+  of that kind, under their own names and under the names the server gives them
+  (`speech-clone`, `decide`). Bazilion goes by what the list says of a model, never by its name.
+- **A speech model under every way it speaks.** One that speaks in named voices, in a described
+  one and in a recording's is offered under Speech, Voice design and Voice cloning.
+- **Which model goes where** is on the account's page, and `bazilion provider models llama-swap`
+  prints it with the setting for each.
+- **An Agent's tab and a template's settings** list Decisions and Moderation in a group of their
+  own, under the pictures, sound and speech.
+- **From a terminal:** `BAZILION_VOICE_DESIGN_MODEL`, `BAZILION_VOICE_CLONING_MODEL`,
+  `BAZILION_SVG_MODEL`, `BAZILION_DECISIONS_MODEL` and `BAZILION_MODERATION_MODEL`, each with
+  its `…_FALLBACK_MODEL`; for a template or an Agent, `--ability` takes `voice-design`,
+  `voice-cloning`, `svg`, `decisions` and `moderation`.
+
+### Also
+
+- **A picture too large for a model to read** (over 25 MiB) is refused in the same plain words
+  whether an Agent's commands run on this computer or in Docker.
+
+### Upgrading
+
+- **Nothing changes until you choose.** The five are off, and an Agent is told of a new tool
+  only once its model is chosen. With a Speech model alone, `speak` is described to the model
+  word for word as before, so what a provider has cached of your conversations stays good.
+- **A server set up by multi-gufo needs 0.9.0 or later** for Voice cloning, Picture to SVG,
+  Decisions and Moderation: an earlier one does not say what those models are for. Voice design
+  is read from a speech model's voices with any version.
+
+### Limits
+
+- Only models of a llama-swap server do these. No hosted account gives them.
+- A recording is WAV. One in another format, a voice note or an M4A, is the Agent's to convert
+  first, with a command such as `ffmpeg`.
+- Moderation is a tool an Agent calls. Bazilion does not run it by itself over what Agents read
+  or write.
+- None of these is a turn, so Usage does not count them.
 
 ## Bazilion 0.106.1
 
@@ -588,39 +671,3 @@ Or `npm install -g bazilion@0.99.6`.
 
 - LM Studio, Ollama and llama.cpp are still sent no level, and reason as they do by default.
 - On a hosted model, **Model's default** means `medium`.
-
-## Bazilion 0.99.5
-
-Published **2026-12-28**. Models on your own computer
-or server get the pictures you send them, and a conversation says when its model reads text only.
-The database schema stays at 20 and the embedded Pi engine at 1.12.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.5).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.99.5`.
-
-### Local models see pictures
-
-- **Pictures reach the model.** A model of multi-gufo, llama.cpp, LM Studio or Ollama was taken to
-  read text only, so the pictures you attached and the screenshots its tools took were left out.
-  Bazilion now asks the server which models read pictures, at each turn, and sends them.
-- **Setup, the model menus and `bazilion provider models`** say **sees images** or **text only**
-  for each model the server tells about.
-- **A model that reads text only** gets the message without its pictures, and the conversation says
-  so under the message, also when you open it later. The terminal and Telegram say it too. See
-  [pictures](/docs/configuration/#pictures).
-
-### Limits
-
-- A model is taken to read text only when its server does not say what it reads, as older servers
-  may not, and when it is one Pi's catalog does not know on a hosted provider's own endpoint.
-- Chat models get text and pictures, no sound or video. Audio you send is turned into words when a
-  [transcription model](/docs/tools/#speech) is chosen.

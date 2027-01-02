@@ -40,7 +40,8 @@ tools, `agent_create` and the ones that ask you something.
 | `codemode` | Runs one short script that calls several of the Agent's tools and hands back only what matters ([scripts](#scripts)) |
 | `image_generate` | [Image generation](#image-generation), when a model is set |
 | `video_generate`, `audio_generate` | [Video and sound](#video-and-sound), when a model is set |
-| `speak`, `transcribe` | [Speech](#speech): reads text out in a voice; turns a recording of the workspace into timed text |
+| `speak`, `transcribe` | [Speech](#speech): reads text out in a voice, one named, [described in words or taken from a recording](#more-kinds-of-models); turns a recording of the workspace into timed text |
+| `picture_to_svg`, `decide`, `moderate` | [More kinds of models](#more-kinds-of-models), when a model of your llama-swap server is chosen: a picture drawn again as SVG, questions a small model answers with how sure it is, and whether a text is safe |
 | `progress`, `screen`, `theme`, `canvas` | The Agent in the workspace: a progress card updated in place, opening a panel tab, view or sheet in the tabs on its conversation, the theme, and a small HTML page or SVG drawing in the chat ([web interface](/docs/web-interface/#the-conversation)) |
 | `deliver_file` | Saves a file of the workspace or of the Agent's uploads as a [result](/docs/results/), or shows a saved one again |
 | `ask_user` | Asks you questions, or to do something only you can do, when someone is watching ([questions](/docs/questions/)) |
@@ -582,6 +583,75 @@ turn), dictation with the microphone beside the paperclip (on `https://` or this
 `mistral:voxtral-mini-transcribe-3` or `elevenlabs:scribe_v3`, each on its provider's key and up
 to the largest file it takes, or `llama-swap:<model>` for a transcription model your
 [llama-swap](/docs/configuration/#llama-swap) server lists.
+
+## More kinds of models
+
+Five abilities are done only by models of a [llama-swap](/docs/configuration/#llama-swap) server
+of your own, as [multi-gufo](https://github.com/rullopat/multi-gufo) 0.9.0 or later sets one up:
+no hosted account gives them. Each has a line on **Setup → What Agents can do** once the
+connected server lists a model for it, with a model for every Agent, a fallback behind it, and a
+choice of its own for any template or Agent, as the
+[other abilities](/docs/configuration/#a-model-and-a-fallback-for-each-ability) have. All are off
+until you choose.
+
+| Setup | Setting | The Agent's tool |
+| --- | --- | --- |
+| **Voice design** | `BAZILION_VOICE_DESIGN_MODEL` | `speak` with `describe` |
+| **Voice cloning** | `BAZILION_VOICE_CLONING_MODEL` | `speak` with `like` |
+| **Picture to SVG** | `BAZILION_SVG_MODEL` | `picture_to_svg` |
+| **Decisions** | `BAZILION_DECISIONS_MODEL` | `decide` |
+| **Moderation** | `BAZILION_MODERATION_MODEL` | `moderate` |
+
+![Setup, What Agents can do, with a llama-swap server connected: Decisions and Moderation under Think and act, Picture to SVG under Make, Voice design and Voice cloning under Listen and speak, each with the model chosen for it.](/screenshots/more-kinds-of-models.webp)
+
+```sh
+bazilion provider models llama-swap     # which setting takes each of the server's models
+bazilion config set BAZILION_VOICE_CLONING_MODEL llama-swap:speech-clone
+bazilion agent edit mira --ability decisions=llama-swap:decide
+```
+
+**A voice described, a voice cloned.** `speak` is told its voice in one of three ways, and
+offers each way that has a model:
+
+- **By name**, with the [Speech](#speech) model.
+- **In words** (`describe`), with the Voice design model: "An old man with a low, warm voice,
+  speaking slowly."
+- **From a recording** (`like`), with the Voice cloning model: a WAV file in the Agent's
+  workspace or uploads, some seconds of one person speaking. With what is said in it
+  (`like_text`) the voice is matched more closely; without, the model goes by the sound of the
+  voice alone, which some models refuse.
+
+Send an Agent a recording and ask it to say a text in that voice. The servers take a recording as
+WAV only: another format (a voice note, an M4A) is the Agent's to convert first, with a command
+such as `ffmpeg`, which has to be installed where its commands run. Bazilion sends the file as it
+is and sets no length: a recording the model finds too long is refused in the model's words. A
+speech model is under each of Speech, Voice design and Voice cloning that its server says it
+speaks in, so one model can be under all three. Read aloud and voice replies on Telegram stay
+with Speech.
+
+**Picture to SVG.** `picture_to_svg` draws a PNG, JPEG or WebP picture again as shapes: a logo,
+an icon, a diagram. The SVG is saved as a [result](/docs/results/) and shown in the
+conversation. The model writes until the drawing is done; one that runs out of room first is
+said to have failed, and nothing is saved of half a drawing.
+
+**Decisions.** `decide` asks a small, quick model questions about a text, or about pictures, and
+gets each answer with how sure the model is: yes or no (`noul`), one of the options the Agent
+names (`choice`), a level from low to high (`score`). Some models also find the place in the
+text an answer comes from (`locate`) or places in a picture (`box`, `boxes`). An Agent uses it
+to sort, check or score many things alike, usually from a [script](#scripts). Which kinds of
+question a model answers is in the server's list: one it does not name is refused before the
+model is loaded for it.
+
+**Moderation.** `moderate` asks a safety model whether a text is safe, alone or as the reply to
+a message. It answers with its word for it (Safe, Unsafe, for some models one in between), what
+is wrong, and how likely each is. An Agent calls it when it sees fit, before it publishes a text
+or passes it on: Bazilion does not run it by itself over what Agents read or write.
+
+The fallback steps in when the server cannot take a request, or no longer lists the model for
+that setting; not when the model refuses what was asked. A server set up by multi-gufo before
+0.9.0 does not say what its decision models are for, nor which speech models take a recording:
+only Voice design is offered from it. None of these is a turn, so
+[Usage](/docs/web-interface/#manage) does not count them.
 
 ## Files in and out
 
