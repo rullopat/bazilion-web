@@ -10,7 +10,7 @@ CLI and the web UI are clients of its HTTP API.
 
 Models are written `provider:model`, for example `anthropic:claude-fable-5-2`,
 `openai-codex:gpt-6.2-sol` or `lmstudio:my-loaded-model`. Model ids come from Pi's bundled
-catalog; Bazilion 0.107.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
+catalog; Bazilion 0.108.0 bundles Pi 1.12.0. An id that is not in the catalog is refused as
 "Unknown model" unless the provider has an endpoint you configured, so a typo never sends a key to
 another vendor.
 
@@ -191,7 +191,8 @@ Up to 0.102.0 this provider was called `multi-gufo`. The
 
 Its list says what each model makes where its configuration says it, as multi-gufo's does, and
 Bazilion goes by that, never by a model's name. **Chat** offers its chat models, each with its
-context window and whether it reads pictures, and a new connection starts with `chat`.
+context window and whether it reads pictures, and a new connection
+[takes all of them](#connecting-takes-all-of-it), `chat` first.
 **Images**, **Video**, **Music and sound**, **Speech** and **Transcription** each offer the models
 it lists for them, as `llama-swap:<model>`, asked when the chooser opens; a speech model is
 offered when it names its voices. Five abilities are done by its models alone, and their lines
@@ -200,14 +201,68 @@ show once it lists a model for them: **Voice design**, **Voice cloning**, **Pict
 [Memory search](/docs/tools/#memory-search) runs on its
 embedding model (`llama-swap:embed`) and its reranker (`llama-swap:rerank`). Its page, after
 **Refresh**, and `bazilion provider models llama-swap` say which setting takes each of its other
-models. A model its configuration says nothing of is a chat model, as on any other local server.
+models. A model its configuration says nothing of is a chat model, as on any other local server,
+and so is one its list says calls tools or reasons, and nothing of what it writes. Where
+llama-swap works out by itself what a model reads and writes once it has loaded it, it takes a
+llama.cpp model for one that writes text: say `embeddings` or `reranker` among the capabilities
+of a model that embeds or reranks, in the server's configuration, or it is listed, and offered,
+as a chat model.
+
+#### Connecting takes all of it
+
+The form that connects a llama-swap server has everything it lists ticked, and saves nothing
+until you connect:
+
+- **Models your Agents can use**: every name its list says is for chat, which is each chat
+  model, the other names the server gives them and its
+  [selectors](#whichever-model-is-loaded). `chat` comes first: the test asks that one, so no
+  other model is loaded to try the connection, and on a first run the Default template starts
+  with it. A model the list says nothing of (a llama-swap whose configuration states nothing
+  about it) is not ticked with them, since it may be one that embeds or transcribes: it is
+  offered as on any other server of your own.
+- **What else your Agents can do with it**: each line of **What Agents can do** that has no
+  model yet and that the server has a model for, with the model it gets. That is the name the
+  stack gives the use (`image`, `svg`, `video`, `music`, `transcribe`, `speech`,
+  `speech-design`, `speech-clone`, `decide`, `moderation`), which follows whichever model the
+  stack puts there, or the first model listed for it where the server has no such name.
+  **Memory search** is one line for its embedding model (`embed`) and its reranker (`rerank`),
+  and turns on **By meaning, reranked** in a home where how notes are found was never chosen.
+
+![The form that connects a llama-swap server: its chat names ticked, chat first, and a ticked line for each of Images, Picture to SVG, Video, Music and sound, Transcription, Speech, Voice design, Voice cloning, Decisions, Moderation and Memory search, each with the model it gets.](/screenshots/connect-llama-swap.webp)
+
+Untick what you want to leave out. A line that has something is not offered and stays as it
+is: a model of this server or of another account, a saved **None**, a value in the daemon's
+environment. A memory search you set to **By their words** is given nothing, and one set to
+**By meaning** no reranker. Fallbacks and the Speech voice are not set. Every line can be
+changed on its own page later.
+
+What is ticked is held against the server's list and your settings once more when it is saved.
+A line that got a model meanwhile, in another window or from a terminal, keeps it: nothing is
+saved then, the form says which line it was and reads the list again.
+
+A server that was connected before, or that lists more since, is taken from its page: after
+**Refresh** it says what is not in use yet, its chat names that are not in Chat and the lines
+that still have no model, and **Add everything** opens them with the same ticks and adds them
+together to what is there, replacing nothing. Models its list says nothing of are named apart:
+**Choose models** adds the ones that are chat models.
 
 ```sh
-bazilion provider connect llama-swap
-bazilion provider models llama-swap
+bazilion provider connect llama-swap                 # all of it; prints what it set
+bazilion provider connect llama-swap --models chat --no-abilities   # one chat model, nothing else
+bazilion provider models llama-swap                  # in use, offered, and what is not in use yet
+bazilion provider models llama-swap --all            # add what is not in use yet
+bazilion provider models llama-swap chat,chat-1m     # exactly these in Chat
 bazilion config set BAZILION_IMAGE_MODEL llama-swap:image
-bazilion provider models llama-swap chat,chat-1m   # both sizes in Chat
 ```
+
+`provider connect` takes all of it on a first connection, and fills nothing when it connects a
+server again; `--models` names the chat models, and `--no-abilities` leaves the other settings
+alone. `provider models --all` adds to what is in Chat, and names the models it did not take
+because the list says nothing of them. Disconnecting the server takes its models out of the
+lines that chose them, and a memory search that was **By meaning, reranked** with its
+reranker is again what it is before anything is chosen.
+
+#### Its names and its windows
 
 From multi-gufo 0.4.1 each model has its own name (`qwen4-35b`), and what it is for is another
 name the server gives it (`chat`, `image`, `video`). Both can be chosen, and the choosers say

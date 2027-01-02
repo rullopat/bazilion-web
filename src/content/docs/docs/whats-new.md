@@ -1,11 +1,123 @@
 ---
 title: What's new
-description: The latest ten Bazilion releases, newest first; Bazilion 0.107.0 bundles Pi 1.12.0.
+description: The latest ten Bazilion releases, newest first; Bazilion 0.108.0 bundles Pi 1.12.0.
 ---
 
 The latest ten releases, newest first. Older releases are in
 [GitHub Releases](https://github.com/rullopat/bazilion/releases). Each section describes its own
 release; the rest of the documentation describes the current one.
+
+## Bazilion 0.108.0
+
+Published **2027-01-02**. Connecting takes all of it. The form that connects a llama-swap
+server of your own now has everything the server lists ticked: every chat model, and the
+server's model for each line of Setup that has none. One connection, and your Agents make
+pictures, speak, transcribe and search their memory by meaning with it. The database schema
+stays at 24; the embedded Pi engine stays at 1.12.0. See the
+[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.108.0).
+
+### Install or upgrade
+
+From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
+From an earlier release, or on a new computer:
+
+```sh
+curl -fsSL https://bazilion.com/install.sh | bash
+```
+
+Or `npm install -g bazilion@0.108.0`. The database is not changed.
+
+### The form has everything ticked
+
+- **Every chat model** (#303). **Models your Agents can use** holds every name the server's
+  list says is for chat: its chat models, the other names it gives them, and the names that
+  stand for whichever of several is loaded. `chat` comes first: the test asks that one, so no
+  other model is loaded to try the connection, and on a first run the Default template starts
+  with it.
+- **Every line that has no model.** Below is each line of **Setup → What Agents can do** that
+  has no model yet and that the server has one for, with the model it gets: Images, Picture to
+  SVG, Video, Music and sound, Transcription, Speech, Voice design, Voice cloning, Decisions,
+  Moderation and Memory search.
+- **The server's own name for the use.** A line gets the name the server's stack gives that use
+  (`image`, `speech`, `transcribe`, `embed`), which follows whichever model the stack puts
+  there. Where a server has no such name, the line gets the first model it lists for that use.
+  A name counts only on a model the list says is for that use.
+- **Memory search is one tick**, for its embedding model and its reranker. Notes are then found
+  by meaning and reranked, in a home where you never chose how they are found.
+- **Nothing is saved until you connect.** Untick what you want to leave out; it stays as it is.
+
+See [connecting takes all of it](/docs/configuration/#connecting-takes-all-of-it).
+
+### A server that is already connected
+
+- **Its page says what is not in use yet.** Open the server under **Setup → Accounts and apps**
+  and press **Refresh**: under its chat models it names the chat names that are not in Chat and
+  the lines that still have no model. **Add everything** opens them with the same ticks and
+  adds them together to what is there: nothing in Chat is replaced.
+- **The same later on**: for a model you add to the server, and for a line a later release adds.
+
+### From a terminal
+
+- `bazilion provider connect llama-swap` takes all of it on a first connection and prints each
+  setting it set. `--models` names the chat models, and `--no-abilities` leaves every other
+  setting alone.
+- `bazilion provider models llama-swap` ends with what is not in use yet, and
+  `bazilion provider models llama-swap --all` adds it to what is in Chat.
+
+### What a connection leaves alone
+
+- **A line that has something**: a model of this server or of another account, a saved
+  **None**, a value the daemon's environment names. Such a line is not in the list, so a tick
+  never replaces a choice you made.
+- **Memory search you set yourself.** Set to **By their words**, it gets nothing; set to **By
+  meaning**, an embedding model where it has none, and no reranker.
+- **A choice made while the form was open.** What is ticked is held against the server's list
+  and your settings once more when it is saved. A line that got a model meanwhile, in another
+  window or from a terminal, keeps it: nothing is saved then, the form says which line it was
+  and reads the list again.
+- **A model the list says nothing of.** A llama-swap whose configuration states nothing about a
+  model lists it without what it is for. Such a model is offered for chat as before and is not
+  ticked with the rest, since it may be one that embeds or transcribes; the server's page and
+  `--all` name the ones they did not take.
+- **Fallbacks and the Speech voice.**
+
+Disconnecting the server takes its models out of the lines that chose them, as before, and a
+memory search that was **By meaning, reranked** with its reranker is again what it is before
+anything is chosen.
+
+### Also
+
+- **A llama-swap model that calls tools is a chat model.** A model whose configuration says
+  that it calls tools or reasons, and not what it reads and writes, was not offered for chat
+  until the server had loaded it once. It is listed with the other chat models now.
+- **On a phone, every link has its name.** The bell in the top bar and the views of a Team's
+  full-width page (Connections, Changes, Files) are shown without their words where the page is
+  narrow, and a screen reader read them as links without a name. Each is named now, the bell
+  with how many items are open.
+- **The Tailscale command under Setup → You and your devices → Other devices wraps** where it
+  is too long for the page. It was a box that scrolled sideways, out of a keyboard's reach.
+
+### Upgrading
+
+- **Nothing changes by itself.** A server you connected before keeps its chat models and your
+  settings as they are. Press **Refresh** on its page, or run
+  `bazilion provider models llama-swap --all`, to take what it lists since.
+- **A script that connects a server** now sets more than it did: on a first connection
+  `bazilion provider connect llama-swap` also gives each line without a model the server's. Add
+  `--no-abilities` to connect as before.
+
+### Limits
+
+- Only a llama-swap server is taken whole. LM Studio, Ollama and llama.cpp do not say what their
+  models are for, so their forms are as before.
+- The form takes the server's model for a line. Another model of that kind is chosen on the
+  line's own page.
+- A chat model with a small context window is ticked like the others: untick one your Agents
+  should not be given.
+- Where llama-swap works out by itself what a model reads and writes once it has loaded it, it
+  takes a llama.cpp model for one that writes text. A model that embeds or reranks is then
+  listed, and ticked, as a chat model: say `embeddings` or `reranker` among its capabilities in
+  the server's configuration, or untick it.
 
 ## Bazilion 0.107.0
 
@@ -629,45 +741,3 @@ Or `npm install -g bazilion@0.100.0`.
 ### Limits
 
 - There is one look: no setting brings the roomier one back.
-
-## Bazilion 0.99.6
-
-Published **2026-12-28**. An Agent's reasoning level
-reaches multi-gufo's models, the menu offers the levels each model has, and a model can be left at
-its own default. The database schema moves to 21; the embedded Pi engine stays at 1.12.0. See the
-[GitHub release](https://github.com/rullopat/bazilion/releases/tag/v0.99.6).
-
-### Install or upgrade
-
-From 0.68.0 or later, press **Update now** under **Setup → System**, or run `bazilion update`.
-From an earlier release, or on a new computer:
-
-```sh
-curl -fsSL https://bazilion.com/install.sh | bash
-```
-
-Or `npm install -g bazilion@0.99.6`.
-
-### Reasoning levels for multi-gufo's models
-
-- **The level reaches the model.** An Agent's reasoning level was never sent to a multi-gufo model,
-  which reasoned as its server does by default. Bazilion now reads from the server which levels
-  each model has and sends the Agent's.
-- **The Reasoning menu** of Agents and templates offers the model's own levels, and says which one
-  is used in place of a saved level the model lacks.
-- **Model's default** (`--reasoning default`), offered for local models, leaves it to the server.
-  With multi-gufo 0.5.0 or later the menu names the level that is.
-- **`max`** is a new level above `xhigh`, for the models that have it. See
-  [reasoning levels](/docs/configuration/#reasoning-levels).
-
-### Upgrading
-
-- Agents, Agent templates and Team templates' places that run on multi-gufo move to **Model's
-  default**, so they reason as they did, also where a level was chosen: it had no effect until now.
-  What runs on other providers keeps its level.
-- An earlier release refuses the upgraded database, which is copied before the upgrade.
-
-### Limits
-
-- LM Studio, Ollama and llama.cpp are still sent no level, and reason as they do by default.
-- On a hosted model, **Model's default** means `medium`.
