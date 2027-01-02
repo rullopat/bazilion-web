@@ -201,7 +201,12 @@ show once it lists a model for them: **Voice design**, **Voice cloning**, **Pict
 [Memory search](/docs/tools/#memory-search) runs on its
 embedding model (`llama-swap:embed`) and its reranker (`llama-swap:rerank`). Its page, after
 **Refresh**, and `bazilion provider models llama-swap` say which setting takes each of its other
-models. A model its configuration says nothing of is a chat model, as on any other local server.
+models. A model its configuration says nothing of is a chat model, as on any other local server,
+and so is one its list says calls tools or reasons, and nothing of what it writes. Where
+llama-swap works out by itself what a model reads and writes once it has loaded it, it takes a
+llama.cpp model for one that writes text: say `embeddings` or `reranker` among the capabilities
+of a model that embeds or reranks, in the server's configuration, or it is listed, and offered,
+as a chat model.
 
 #### Connecting takes all of it
 
@@ -254,8 +259,8 @@ bazilion config set BAZILION_IMAGE_MODEL llama-swap:image
 server again; `--models` names the chat models, and `--no-abilities` leaves the other settings
 alone. `provider models --all` adds to what is in Chat, and names the models it did not take
 because the list says nothing of them. Disconnecting the server takes its models out of the
-lines that chose them, and a memory search that was **By meaning, reranked** with its two
-models is again what it is before anything is chosen.
+lines that chose them, and a memory search that was **By meaning, reranked** with its
+reranker is again what it is before anything is chosen.
 
 #### Its names and its windows
 

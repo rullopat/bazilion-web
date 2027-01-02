@@ -82,11 +82,14 @@ See [connecting takes all of it](/docs/configuration/#connecting-takes-all-of-it
 - **Fallbacks and the Speech voice.**
 
 Disconnecting the server takes its models out of the lines that chose them, as before, and a
-memory search that was **By meaning, reranked** with its two models is again what it is before
+memory search that was **By meaning, reranked** with its reranker is again what it is before
 anything is chosen.
 
 ### Also
 
+- **A llama-swap model that calls tools is a chat model.** A model whose configuration says
+  that it calls tools or reasons, and not what it reads and writes, was not offered for chat
+  until the server had loaded it once. It is listed with the other chat models now.
 - **On a phone, every link has its name.** The bell in the top bar and the views of a Team's
   full-width page (Connections, Changes, Files) are shown without their words where the page is
   narrow, and a screen reader read them as links without a name. Each is named now, the bell
@@ -111,6 +114,10 @@ anything is chosen.
   line's own page.
 - A chat model with a small context window is ticked like the others: untick one your Agents
   should not be given.
+- Where llama-swap works out by itself what a model reads and writes once it has loaded it, it
+  takes a llama.cpp model for one that writes text. A model that embeds or reranks is then
+  listed, and ticked, as a chat model: say `embeddings` or `reranker` among its capabilities in
+  the server's configuration, or untick it.
 
 ## Bazilion 0.107.0
 
