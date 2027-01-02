@@ -208,10 +208,13 @@ models. A model its configuration says nothing of is a chat model, as on any oth
 The form that connects a llama-swap server has everything it lists ticked, and saves nothing
 until you connect:
 
-- **Models your Agents can use**: every name it lists for chat, which is each chat model, the
-  other names the server gives them and its [selectors](#whichever-model-is-loaded). `chat`
-  comes first: the test asks that one, so no other model is loaded to try the connection, and on
-  a first run the Default template starts with it.
+- **Models your Agents can use**: every name its list says is for chat, which is each chat
+  model, the other names the server gives them and its
+  [selectors](#whichever-model-is-loaded). `chat` comes first: the test asks that one, so no
+  other model is loaded to try the connection, and on a first run the Default template starts
+  with it. A model the list says nothing of (a llama-swap whose configuration states nothing
+  about it) is not ticked with them, since it may be one that embeds or transcribes: it is
+  offered as on any other server of your own.
 - **What else your Agents can do with it**: each line of **What Agents can do** that has no
   model yet and that the server has a model for, with the model it gets. That is the name the
   stack gives the use (`image`, `svg`, `video`, `music`, `transcribe`, `speech`,
@@ -228,10 +231,15 @@ environment. A memory search you set to **By their words** is given nothing, and
 **By meaning** no reranker. Fallbacks and the Speech voice are not set. Every line can be
 changed on its own page later.
 
+What is ticked is held against the server's list and your settings once more when it is saved.
+A line that got a model meanwhile, in another window or from a terminal, keeps it: nothing is
+saved then, the form says which line it was and reads the list again.
+
 A server that was connected before, or that lists more since, is taken from its page: after
 **Refresh** it says what is not in use yet, its chat names that are not in Chat and the lines
-that still have no model, and **Add everything** opens them with the same ticks and saves them
-together.
+that still have no model, and **Add everything** opens them with the same ticks and adds them
+together to what is there, replacing nothing. Models its list says nothing of are named apart:
+**Choose models** adds the ones that are chat models.
 
 ```sh
 bazilion provider connect llama-swap                 # all of it; prints what it set
@@ -244,7 +252,10 @@ bazilion config set BAZILION_IMAGE_MODEL llama-swap:image
 
 `provider connect` takes all of it on a first connection, and fills nothing when it connects a
 server again; `--models` names the chat models, and `--no-abilities` leaves the other settings
-alone.
+alone. `provider models --all` adds to what is in Chat, and names the models it did not take
+because the list says nothing of them. Disconnecting the server takes its models out of the
+lines that chose them, and a memory search that was **By meaning, reranked** with its two
+models is again what it is before anything is chosen.
 
 #### Its names and its windows
 

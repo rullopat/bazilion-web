@@ -29,10 +29,11 @@ Or `npm install -g bazilion@0.108.0`. The database is not changed.
 
 ### The form has everything ticked
 
-- **Every chat model** (#303). **Models your Agents can use** holds every name the server lists
-  for chat: its chat models, the other names it gives them, and the names that stand for
-  whichever of several is loaded. `chat` comes first: the test asks that one, so no other model
-  is loaded to try the connection, and on a first run the Default template starts with it.
+- **Every chat model** (#303). **Models your Agents can use** holds every name the server's
+  list says is for chat: its chat models, the other names it gives them, and the names that
+  stand for whichever of several is loaded. `chat` comes first: the test asks that one, so no
+  other model is loaded to try the connection, and on a first run the Default template starts
+  with it.
 - **Every line that has no model.** Below is each line of **Setup → What Agents can do** that
   has no model yet and that the server has one for, with the model it gets: Images, Picture to
   SVG, Video, Music and sound, Transcription, Speech, Voice design, Voice cloning, Decisions,
@@ -52,7 +53,7 @@ See [connecting takes all of it](/docs/configuration/#connecting-takes-all-of-it
 - **Its page says what is not in use yet.** Open the server under **Setup → Accounts and apps**
   and press **Refresh**: under its chat models it names the chat names that are not in Chat and
   the lines that still have no model. **Add everything** opens them with the same ticks and
-  saves them together.
+  adds them together to what is there: nothing in Chat is replaced.
 - **The same later on**: for a model you add to the server, and for a line a later release adds.
 
 ### From a terminal
@@ -61,7 +62,7 @@ See [connecting takes all of it](/docs/configuration/#connecting-takes-all-of-it
   setting it set. `--models` names the chat models, and `--no-abilities` leaves every other
   setting alone.
 - `bazilion provider models llama-swap` ends with what is not in use yet, and
-  `bazilion provider models llama-swap --all` adds it.
+  `bazilion provider models llama-swap --all` adds it to what is in Chat.
 
 ### What a connection leaves alone
 
@@ -70,7 +71,19 @@ See [connecting takes all of it](/docs/configuration/#connecting-takes-all-of-it
   never replaces a choice you made.
 - **Memory search you set yourself.** Set to **By their words**, it gets nothing; set to **By
   meaning**, an embedding model where it has none, and no reranker.
+- **A choice made while the form was open.** What is ticked is held against the server's list
+  and your settings once more when it is saved. A line that got a model meanwhile, in another
+  window or from a terminal, keeps it: nothing is saved then, the form says which line it was
+  and reads the list again.
+- **A model the list says nothing of.** A llama-swap whose configuration states nothing about a
+  model lists it without what it is for. Such a model is offered for chat as before and is not
+  ticked with the rest, since it may be one that embeds or transcribes; the server's page and
+  `--all` name the ones they did not take.
 - **Fallbacks and the Speech voice.**
+
+Disconnecting the server takes its models out of the lines that chose them, as before, and a
+memory search that was **By meaning, reranked** with its two models is again what it is before
+anything is chosen.
 
 ### Also
 
